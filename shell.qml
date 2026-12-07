@@ -12,7 +12,6 @@ PanelWindow {
     anchors.centerIn: parent
   }
 
-
   AudioPill{
     anchors.right: parent.right
   }
