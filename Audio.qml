@@ -10,4 +10,9 @@ Singleton {
   PwObjectTracker {
     objects: [ Pipewire.defaultAudioSink ]
   }
+
+  function setVolume(v) {
+    const audio = Pipewire.defaultAudioSink?.audio
+    audio.volume = v;
+  }
 }
