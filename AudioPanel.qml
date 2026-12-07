@@ -14,8 +14,8 @@ PopupWindow {
 
   Rectangle {
     anchors.fill: parent
-    color: "#1e1e2e"
-    border.color: "white"
+    color: Theme.bg
+    border.color: Theme.fg
     border.width: 1
     radius: 5
 
@@ -34,13 +34,13 @@ PopupWindow {
         width: slider.availableWidth
         height: 14
         radius: 5
-        color: "#313244"
+        color: Theme.bg
 
         Rectangle {
           width: slider.visualPosition * parent.width
           height: parent.height
           radius: 5
-          color: "white"
+          color: Theme.fg
         }
       }
 
