@@ -22,4 +22,13 @@ RowLayout {
     if (Audio.volume > 0.33 && Audio.volume <= 0.66) return "\u{f0580}"
     return "\u{f057e}"
   }
-}
+
+  MouseArea {
+    onClicked: audio_panel.visible = !audio_panel.visible
+    anchors.fill: parent
+  }
+
+  AudioPanel {
+    id: audio_panel
+  }
+ }
