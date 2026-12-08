@@ -8,7 +8,7 @@ RowLayout {
   id: root
   BarSection {
     section_color: Theme.ui.cyan
-    icon: "\u{f00af}"
+    icon: getIcon(BluetoothService.active)
   }
 
   MouseArea {
@@ -19,6 +19,11 @@ RowLayout {
   BluetoothPanel {
     id: bluetooth_panel
     anchor.item: root
+  }
+
+  function getIcon(bluetooth_state) {
+    if (bluetooth_state) return "\u{f00af}";
+    return "\u{f00b2}";
   }
 
   function activatePanel(visible_name) {
