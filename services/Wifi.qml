@@ -10,6 +10,7 @@ Singleton {
   property var wifi_device: Networking.devices.values.filter(n => n.type === DeviceType.Wifi)[0]
   // The wifi i'm connected
   property var wifi_connected_network: wifi_device?.networks.values.find(n => n.connected)
+  // scanning devices or not. Can change with below function
   property var scannerEnabled: wifi_device?.scannerEnabled
 
   function scan_networks() {
@@ -22,5 +23,40 @@ Singleton {
 
   function change_scanning_state() {
     Wifi.wifi_device.scannerEnabled = !Wifi.wifi_device.scannerEnabled;
+  }
+
+  function connectToNetwork(network, psk) {
+    if (network.connected) {
+      network.disconnect();
+      return;
+    }
+
+    if (network.known) {
+      network.connect();
+      return;
+    }
+
+    switch(network.security) {
+      case (WifiSecurityType.Open):
+        network.connect();
+        return;
+      case (WifiSecurityType.Open):
+        network.connect();
+        return;
+      case (WifiSecurityType.Open):
+        network.connectWithPsk(psk);
+        return;
+      case (WifiSecurityType.Open):
+        network.connectWithPsk(psk);
+        return;
+      case (WifiSecurityType.Open):
+        network.connectWithPsk(psk);
+        return;
+    }
+    // El resto no soportado!
+  }
+
+  function getNetworkSecurityType(network) {
+    return WifiSecurityType.toString(network.security);
   }
 }

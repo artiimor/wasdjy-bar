@@ -56,7 +56,6 @@ PopUpPanel {
     Repeater {
       model: Wifi.wifi_device.networks
 
-      
       Rectangle {
         required property var modelData
         Layout.fillWidth: true
@@ -69,6 +68,12 @@ PopUpPanel {
           acceptedDevices: PointerDevice.mouse | PointerDevice.TouchPad
         }
 
+        MouseArea {
+          anchors.fill: parent
+          cursorShape: Qt.PointingHandCursor
+          onClicked: Wifi.connectToNetwork(modelData, "");
+        }
+
         RowLayout {
           id: row
           anchors.fill: parent
@@ -77,10 +82,24 @@ PopUpPanel {
           spacing: 8
 
           Text {
+            visible: modelData.connected
+            Layout.fillWidth: true
+            text: "\uf0c1"
+            color: Theme.ui.fg
+          }
+
+          Text {
             Layout.fillWidth: true
             text: modelData.name
             color: Theme.ui.fg
           }
+
+          Text {
+            Layout.fillWidth: true
+            text: Wifi.getNetworkSecurityType(modelData);
+            color: Theme.ui.fg
+          }
+
         }
       }
     }
