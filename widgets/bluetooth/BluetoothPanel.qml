@@ -5,6 +5,7 @@ import QtQuick.Controls
 import Quickshell.Widgets
 import qs.config
 import qs.services
+import qs.widgets
 
 PopUpPanel {
   visible_name: "bluetooth"
