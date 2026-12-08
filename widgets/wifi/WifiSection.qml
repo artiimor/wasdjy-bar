@@ -7,7 +7,7 @@ import qs.widgets
 RowLayout {
   id: root
   BarSection {
-    section_color: Theme.ui.fg
+    section_color: Theme.ui.butter
     icon: getIcon()
   }
 
