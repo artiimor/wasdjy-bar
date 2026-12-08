@@ -21,14 +21,4 @@ RowLayout {
     color: root.section_color
     font.family: "JetBrainsMono Nerd Font"
   }
-
-  MouseArea {
-    onClicked: bluetooth_panel.visible = !bluetooth_panel.visible
-    anchors.fill: parent
-  }
-
-  BluetoothPanel {
-    id: bluetooth_panel
-    anchor.item: root
-  }
 }
