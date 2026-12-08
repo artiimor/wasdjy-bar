@@ -1,10 +1,59 @@
 import Quickshell
 import QtQuick
+import QtQuick.Layouts
 import QtQuick.Controls
+import Quickshell.Widgets
 import qs.config
 import qs.services
 
 PopUpPanel {
   visible_name: "bluetooth"
+  implicitHeight: column.implicitHeight + 32
+
+  ColumnLayout {
+    id: column
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.margins: 10
+    anchors.topMargin: 16
+    spacing: 8
+
+    Repeater {
+      model: BluetoothService.connected_devices
+
+      Rectangle {
+        required property var modelData
+        Layout.fillWidth: true
+        implicitHeight: row.implicitHeight + 21
+
+        color: mouse.hovered? Theme.ui.surface : Theme.ui.launcherBg
+
+        HoverHandler {
+          id: mouse
+          acceptedDevices: PointerDevice.mouse | PointerDevice.TouchPad
+        }
+
+        RowLayout {
+          id: row
+          anchors.fill: parent
+          anchors.leftMargin: 10
+          anchors.rightMargin: 10
+          spacing: 8
+
+          IconImage {
+            implicitSize: 16
+            source: Quickshell.iconPath(modelData.icon, "bluetooth")
+          }
+
+          Text {
+            Layout.fillWidth: true
+            text: modelData.name
+            color: Theme.ui.fg
+          }
+        }
+      }
+    }
+  }
 }
 
