@@ -4,55 +4,39 @@ import QtQuick.Controls
 import qs.config
 import qs.services
 
-PopupWindow {
-  color: "transparent"
-  anchor.margins.bottom: -15
-  anchor.edges: Edges.Bottom
-  anchor.gravity: Edges.Bottom
-  implicitWidth: 300
-  implicitHeight: 120
-  visible: false
-
-  Rectangle {
+PopUpPanel {
+  Slider {
+    id: slider
     anchors.fill: parent
-    color: Theme.ui.bg
-    border.color: Theme.ui.fg
-    border.width: 1
-    radius: 5
+    anchors.margins: 10
+    from: 0
+    to: 1
+    value: Audio.volume
+    onMoved: Audio.setVolume(value)
 
-    Slider {
-      id: slider
-      anchors.fill: parent
-      anchors.margins: 10
-      from: 0
-      to: 1
-      value: Audio.volume
-      onMoved: Audio.setVolume(value)
+    background: Rectangle {
+      x: slider.leftPadding
+      y: slider.topPadding + (slider.availableHeight - height) / 2
+      width: slider.availableWidth
+      height: 14
+      radius: 5
+      color: Theme.ui.bg
 
-      background: Rectangle {
-        x: slider.leftPadding
-        y: slider.topPadding + (slider.availableHeight - height) / 2
-        width: slider.availableWidth
-        height: 14
+      Rectangle {
+        width: slider.visualPosition * parent.width
+        height: parent.height
         radius: 5
-        color: Theme.ui.bg
-
-        Rectangle {
-          width: slider.visualPosition * parent.width
-          height: parent.height
-          radius: 5
-          color: Theme.ui.fg
-        }
+        color: Theme.ui.fg
       }
+    }
 
-      handle: Rectangle {
-        x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
-        y: slider.topPadding + (slider.availableHeight - height) / 2
-        width: 14
-        height: 14
-        radius: 5
-        color: "white"
-      }
+    handle: Rectangle {
+      x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
+      y: slider.topPadding + (slider.availableHeight - height) / 2
+      width: 14
+      height: 14
+      radius: 5
+      color: "white"
     }
   }
 }

@@ -22,7 +22,8 @@ PanelWindow {
   Pill {
     anchors.centerIn: parent
 
-    AudioPill {}
+    AudioSection {}
+    BluetoothSection {}
   }
 
   Pill {

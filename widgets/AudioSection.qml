@@ -6,17 +6,10 @@ import qs.services
 
 RowLayout {
   id: root
-  property string icon: ""
-
-  Text {
-    text: getIcon()
-    color: Theme.ui.fg
-    font.family: "JetBrainsMono Nerd Font"
-  }
-
-  Text {
+  BarSection {
+    section_color: Theme.ui.fg
+    icon: getIcon()
     text: Math.round(Audio.volume * 100) + " %"
-    color: Theme.ui.fg
   }
 
   function getIcon() {
@@ -35,4 +28,4 @@ RowLayout {
     id: audio_panel
     anchor.item: root
   }
- }
+}
