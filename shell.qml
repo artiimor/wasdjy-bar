@@ -11,14 +11,27 @@ PanelWindow {
   color: "white"
   margins.top: 10
 
-  Pill{
+  Pill {
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.leftMargin: 5
+    anchors.left: parent.left
+    Workspaces {}
+  }
+
+  Pill {
     anchors.centerIn: parent
 
-    Workspaces {}
+    AudioPill {}
+  }
 
-    AudioPill{}
+  Pill {
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    anchors.rightMargin: 5
 
-    Clock{}
+    Clock {}
   }
 
   // Workspaces {

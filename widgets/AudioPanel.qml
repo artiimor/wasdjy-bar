@@ -5,14 +5,13 @@ import qs.config
 import qs.services
 
 PopupWindow {
-   anchor.item: parent
-   color: "transparent"
-   anchor.margins.top: 10
-   anchor.rect.x: parentWindow.implicitWidth
-   anchor.rect.y: parentWindow.implicitHeight
-   implicitWidth: 300
-   implicitHeight: 120
-   visible: false
+  color: "transparent"
+  anchor.margins.bottom: -15
+  anchor.edges: Edges.Bottom
+  anchor.gravity: Edges.Bottom
+  implicitWidth: 300
+  implicitHeight: 120
+  visible: false
 
   Rectangle {
     anchors.fill: parent

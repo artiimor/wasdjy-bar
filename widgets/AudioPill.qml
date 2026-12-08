@@ -5,6 +5,7 @@ import qs.config
 import qs.services
 
 RowLayout {
+  id: root
   property string icon: ""
 
   Text {
@@ -32,5 +33,6 @@ RowLayout {
 
   AudioPanel {
     id: audio_panel
+    anchor.item: root
   }
  }
