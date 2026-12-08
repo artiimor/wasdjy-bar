@@ -8,7 +8,7 @@ Rectangle {
     color: Theme.ui.bg
     implicitWidth: holder.implicitWidth + 20
     implicitHeight: holder.implicitHeight + 10
-    radius: 4
+    radius: height / 2
 
     RowLayout {
         id: holder

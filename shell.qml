@@ -10,7 +10,7 @@ PanelWindow {
 
   anchors { top: true; left: true; right: true }
   implicitHeight: 30
-  color: "white"
+  color: "transparent"
   margins.top: 10
 
   Pill {
@@ -25,17 +25,9 @@ PanelWindow {
     anchors.centerIn: parent
 
     AudioSection {}
+    Clock {}
     BluetoothSection {}
     WifiSection {}
-  }
-
-  Pill {
-    anchors.top: parent.top
-    anchors.bottom: parent.bottom
-    anchors.right: parent.right
-    anchors.rightMargin: 5
-
-    Clock {}
   }
 
   // Workspaces {

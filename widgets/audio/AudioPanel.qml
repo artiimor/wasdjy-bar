@@ -1,45 +1,66 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Layouts
 import qs.config
 import qs.services
 import qs.widgets
 
 PopUpPanel {
   visible_name: "audio"
+  implicitHeight: 60
 
-  Slider {
-    id: slider
-    anchors.fill: parent
+  RowLayout {
+    id: column
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    anchors.right: parent.right
     anchors.margins: 10
-    from: 0
-    to: 1
-    value: Audio.volume
-    onMoved: Audio.setVolume(value)
+    spacing: 8
 
-    background: Rectangle {
-      x: slider.leftPadding
-      y: slider.topPadding + (slider.availableHeight - height) / 2
-      width: slider.availableWidth
-      height: 14
-      radius: 5
-      color: Theme.ui.bg
-
-      Rectangle {
-        width: slider.visualPosition * parent.width
-        height: parent.height
+    Text {
+      text: Audio.getIcon()
+      font.family: "JetBrainsMono Nerd Font"
+      color: Theme.ui.accent
+    }
+  
+    Slider {
+      id: slider
+      Layout.fillWidth: true
+      implicitHeight: 14
+      from: 0
+      to: 1
+      value: Audio.volume
+      onMoved: Audio.setVolume(value)
+  
+      background: Rectangle {
+        x: slider.leftPadding
+        y: slider.topPadding + (slider.availableHeight - height) / 2
+        width: slider.availableWidth
+        height: 14
         radius: 5
-        color: Theme.ui.fg
+        color: Theme.ui.bg
+  
+        Rectangle {
+          width: slider.visualPosition * parent.width
+          height: parent.height
+          radius: 5
+          color: Theme.ui.accent
+        }
+      }
+  
+      handle: Rectangle {
+        x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
+        y: slider.topPadding + (slider.availableHeight - height) / 2
+        width: 14
+        height: 14
+        radius: 5
+        color: "white"
       }
     }
 
-    handle: Rectangle {
-      x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
-      y: slider.topPadding + (slider.availableHeight - height) / 2
-      width: 14
-      height: 14
-      radius: 5
-      color: "white"
+    Text {
+      text: Math.round(Audio.volume * 100) + " %"
+      color: Theme.ui.accent2
     }
   }
 }
-
