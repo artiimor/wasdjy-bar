@@ -20,7 +20,7 @@ PopUpPanel {
     spacing: 8
 
     Repeater {
-      model: BluetoothService.connected_devices
+      model: BluetoothService.paired_devices
 
       Rectangle {
         required property var modelData
@@ -50,6 +50,39 @@ PopUpPanel {
             Layout.fillWidth: true
             text: modelData.name
             color: Theme.ui.fg
+          }
+
+          Rectangle {
+            implicitWidth: 22
+            implicitHeight: 22
+            radius: 11
+            color: closeHover.hovered ? getColor() : "transparent"
+
+            Text {
+              anchors.centerIn: parent
+              text: "\u{f06a5}"
+              color: closeHover.hovered ? getColor() : Theme.ui.fg
+              font.family: "JetBrainsMono Nerd Font"
+            }
+
+            HoverHandler {
+              id: closeHover
+              cursorShape: Qt.PointingHandCursor
+            }
+
+            MouseArea {
+              anchors.fill: parent
+              cursorShape: Qt.PointingHandCursor
+              onClicked: BluetoothService.toggleDevice(modelData)
+            }
+
+            function getColor() {
+              if (modelData.connected) {
+                return Theme.ui.red;
+              } else {
+                return Theme.ui.mint;
+              }
+            }
           }
         }
       }
