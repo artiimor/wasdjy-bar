@@ -7,13 +7,13 @@ RowLayout {
 
   Text {
     text: getIcon()
-    color: "white"
+    color: Theme.ui.fg
     font.family: "JetBrainsMono Nerd Font"
   }
 
   Text {
     text: Math.round(Audio.volume * 100) + " %"
-    color: "white"
+    color: Theme.ui.fg
   }
 
   function getIcon() {

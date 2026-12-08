@@ -6,16 +6,16 @@ PopupWindow {
    anchor.item: parent
    color: "transparent"
    anchor.margins.top: 10
-   anchor.rect.x: parentWindow.width
-   anchor.rect.y: parentWindow.height
-   width: 300
-   height: 120
+   anchor.rect.x: parentWindow.implicitWidth
+   anchor.rect.y: parentWindow.implicitHeight
+   implicitWidth: 300
+   implicitHeight: 120
    visible: false
 
   Rectangle {
     anchors.fill: parent
-    color: Theme.bg
-    border.color: Theme.fg
+    color: Theme.ui.bg
+    border.color: Theme.ui.fg
     border.width: 1
     radius: 5
 
@@ -34,13 +34,13 @@ PopupWindow {
         width: slider.availableWidth
         height: 14
         radius: 5
-        color: Theme.bg
+        color: Theme.ui.bg
 
         Rectangle {
           width: slider.visualPosition * parent.width
           height: parent.height
           radius: 5
-          color: Theme.fg
+          color: Theme.ui.fg
         }
       }
 
