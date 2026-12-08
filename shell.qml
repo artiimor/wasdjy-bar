@@ -6,7 +6,7 @@ PanelWindow {
 
   anchors { top: true; left: true; right: true }
   implicitHeight: 30
-  color: Theme.bg
+  color: Theme.ui.bg
 
   Clock{
     anchors.centerIn: parent

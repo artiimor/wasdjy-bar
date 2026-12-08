@@ -3,5 +3,5 @@ import QtQuick
 
 Text {
   text: Time.time
-  color: Theme.fg
+  color: Theme.ui.fg
 }

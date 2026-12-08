@@ -8,7 +8,7 @@ Row {
       Text {
         required property HyprlandWorkspace modelData
         text: modelData.id
-        color: modelData.active ?  Theme.accent : Theme.fg
+        color: modelData.active ?  Theme.ui.accent : Theme.ui.fg
         MouseArea {
           onClicked: modelData.activate()
           anchors.fill: parent
