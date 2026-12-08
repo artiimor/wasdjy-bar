@@ -20,8 +20,6 @@ Singleton {
         console.warn("Theme: theme.json no válido:", e);
       }
     }
-    watchChanges: true
-    onFileChanged: reload()
   }
 
   IpcHandler {
