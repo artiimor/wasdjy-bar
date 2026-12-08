@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import qs.config
 
 Rectangle {
@@ -9,10 +10,9 @@ Rectangle {
     implicitHeight: holder.implicitHeight + 10
     radius: height / 2
 
-    Item {
+    RowLayout {
         id: holder
         anchors.centerIn: parent
-        implicitWidth: childrenRect.width
-        implicitHeight: childrenRect.height
+        spacing: 15
     }
 }
