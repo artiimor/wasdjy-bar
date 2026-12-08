@@ -1,8 +1,5 @@
-import Quickshell
 import QtQuick
 import QtQuick.Layouts
-import qs.config
-import qs.services
 
 RowLayout {
   id: root
