@@ -6,13 +6,15 @@ import qs.services
 
 PopupWindow {
   default property alias content: background.data
+  property var visible_name: ""
+
   color: "transparent"
   anchor.margins.bottom: -15
   anchor.edges: Edges.Bottom
   anchor.gravity: Edges.Bottom
   implicitWidth: 300
   implicitHeight: 120
-  visible: false
+  visible: getVisibility()
 
   Rectangle {
     id: background
@@ -21,6 +23,10 @@ PopupWindow {
     border.color: Theme.ui.fg
     border.width: 1
     radius: 5
+  }
+
+  function getVisibility() {
+    return Panel.active_section === visible_name;
   }
 }
 

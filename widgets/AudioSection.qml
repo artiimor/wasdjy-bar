@@ -20,12 +20,20 @@ RowLayout {
   }
 
   MouseArea {
-    onClicked: audio_panel.visible = !audio_panel.visible
+    onClicked: activatePanel(audio_panel.visible_name)
     anchors.fill: parent
   }
 
   AudioPanel {
     id: audio_panel
     anchor.item: root
+  }
+
+  function activatePanel(visible_name) {
+    if (Panel.active_section == visible_name) {
+      Panel.active_section = "";
+    } else {
+      Panel.active_section = visible_name
+    }
   }
 }

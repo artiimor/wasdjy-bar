@@ -5,6 +5,8 @@ import qs.config
 import qs.services
 
 PopUpPanel {
+  visible_name: "audio"
+
   Slider {
     id: slider
     anchors.fill: parent
