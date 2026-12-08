@@ -27,6 +27,12 @@ RowLayout {
   }
 
   function activatePanel(visible_name) {
+    // debug shit
+    Wifi.scan_networks();
+    console.log(Wifi.wifi_network.networks.values.find(n => n.connected)?.signalStrength);
+
+
+    // end of debug shit
     if (Panel.active_section == visible_name) {
       Panel.active_section = "";
     } else {
