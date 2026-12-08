@@ -14,14 +14,12 @@ PanelWindow {
   Pill{
     anchors.centerIn: parent
 
-    Clock{
-      anchors.centerIn: parent
-    }
-  }
+    Workspaces {}
 
-  // AudioPill{
-  //   anchors.right: parent.right
-  // }
+    AudioPill{}
+
+    Clock{}
+  }
 
   // Workspaces {
   //   anchors.left: parent.left
