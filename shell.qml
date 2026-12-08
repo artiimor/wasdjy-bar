@@ -1,24 +1,31 @@
 import Quickshell
 import QtQuick
+import qs.components
+import qs.widgets
 
 PanelWindow {
   id: toplevel
 
   anchors { top: true; left: true; right: true }
   implicitHeight: 30
-  color: Theme.ui.bg
+  color: "white"
+  margins.top: 10
 
-  Clock{
+  Pill{
     anchors.centerIn: parent
+
+    Clock{
+      anchors.centerIn: parent
+    }
   }
 
-  AudioPill{
-    anchors.right: parent.right
-  }
+  // AudioPill{
+  //   anchors.right: parent.right
+  // }
 
-  Workspaces {
-    anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
-    anchors.leftMargin: 20
-  }
+  // Workspaces {
+  //   anchors.left: parent.left
+  //   anchors.verticalCenter: parent.verticalCenter
+  //   anchors.leftMargin: 20
+  // }
 }
