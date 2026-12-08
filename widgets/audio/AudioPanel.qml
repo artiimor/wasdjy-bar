@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Controls
 import qs.config
 import qs.services
+import qs.widgets
 
 PopUpPanel {
   visible_name: "audio"

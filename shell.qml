@@ -2,6 +2,8 @@ import Quickshell
 import QtQuick
 import qs.components
 import qs.widgets
+import qs.widgets.audio
+import qs.widgets.bluetooth
 
 PanelWindow {
   id: toplevel
