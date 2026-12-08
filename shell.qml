@@ -4,6 +4,7 @@ import qs.widgets
 import qs.widgets.audio
 import qs.widgets.bluetooth
 import qs.widgets.wifi
+import qs.widgets.bright
 
 PanelWindow {
   id: toplevel
@@ -24,6 +25,7 @@ PanelWindow {
   Pill {
     anchors.centerIn: parent
 
+    BrightSection {}
     AudioSection {}
     Clock {}
     BluetoothSection {}
