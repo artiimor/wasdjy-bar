@@ -1,9 +1,9 @@
 import Quickshell
-import QtQuick
 import qs.components
 import qs.widgets
 import qs.widgets.audio
 import qs.widgets.bluetooth
+import qs.widgets.wifi
 
 PanelWindow {
   id: toplevel
@@ -26,6 +26,7 @@ PanelWindow {
 
     AudioSection {}
     BluetoothSection {}
+    WifiSection {}
   }
 
   Pill {
