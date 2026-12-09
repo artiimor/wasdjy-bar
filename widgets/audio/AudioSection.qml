@@ -4,12 +4,18 @@ import qs.config
 import qs.services
 import qs.widgets
 
-RowLayout {
+Item {
   id: root
-  BarSection {
-    section_color: Theme.ui.fg
-    icon: Audio.getIcon()
-    text: Math.round(Audio.volume * 100) + "%"
+  implicitWidth: row.implicitWidth
+  implicitHeight: row.implicitHeight
+
+  RowLayout {
+    id: row
+    BarSection {
+      section_color: Theme.ui.fg ?? ""
+      icon: Audio.getIcon()
+      text: Math.round(Audio.volume * 100) + "%"
+    }
   }
   
   MouseArea {

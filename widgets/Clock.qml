@@ -4,5 +4,5 @@ import qs.services
 
 Text {
   text: Time.time
-  color: Theme.ui.fg
+  color: Theme.ui.fg ?? ""
 }

@@ -5,11 +5,17 @@ import qs.services
 import qs.widgets
 import Quickshell.Networking
 
-RowLayout {
+Item {
   id: root
-  BarSection {
-    section_color: Theme.ui.butter
-    icon: getIcon()
+  implicitWidth: row.implicitWidth
+  implicitHeight: row.implicitHeight
+
+  RowLayout {
+    id: row
+    BarSection {
+      section_color: Theme.ui.butter ?? ""
+      icon: getIcon()
+    }
   }
 
   function getIcon() {

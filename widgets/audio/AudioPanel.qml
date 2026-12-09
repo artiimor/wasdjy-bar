@@ -20,7 +20,7 @@ PopUpPanel {
     Text {
       text: Audio.getIcon()
       font.family: "JetBrainsMono Nerd Font"
-      color: Theme.ui.accent
+      color: Theme.ui.accent ?? ""
     }
   
     Slider {
@@ -44,7 +44,7 @@ PopUpPanel {
           width: slider.visualPosition * parent.width
           height: parent.height
           radius: 5
-          color: Theme.ui.accent
+          color: Theme.ui.accent ?? ""
         }
       }
   
@@ -60,7 +60,7 @@ PopUpPanel {
 
     Text {
       text: Math.round(Audio.volume * 100) + " %"
-      color: Theme.ui.accent2
+      color: Theme.ui.accent2 ?? ""
     }
   }
 }

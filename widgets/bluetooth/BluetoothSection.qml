@@ -4,11 +4,17 @@ import qs.config
 import qs.services
 import qs.widgets
 
-RowLayout {
+Item {
   id: root
-  BarSection {
-    section_color: Theme.ui.cyan
-    icon: getIcon(BluetoothService.active)
+  implicitWidth: row.implicitWidth
+  implicitHeight: row.implicitHeight
+
+  RowLayout {
+    id: row
+    BarSection {
+      section_color: Theme.ui.cyan ?? ""
+      icon: getIcon(BluetoothService.active)
+    }
   }
 
   MouseArea {
