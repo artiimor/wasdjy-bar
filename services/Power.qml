@@ -2,6 +2,7 @@ pragma Singleton
 
 import Quickshell
 import Quickshell.Services.UPower
+import qs.config
 
 Singleton {
   property bool hasBattery: UPower.displayDevice.isPresent
@@ -15,7 +16,7 @@ Singleton {
     if (powerPercentage <= 0.25) {
       return "orange";
     }
-    return Theme.ui.bg;
+    return Theme.ui.fg;
   }
 
   readonly property var battIdle: ["\uDB80\uDC8E",
