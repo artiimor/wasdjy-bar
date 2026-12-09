@@ -20,7 +20,7 @@ PopUpPanel {
     Text {
       text: Bright.getIcon()
       font.family: "JetBrainsMono Nerd Font"
-      color: Theme.ui.accent
+      color: Theme.ui.accent ?? ""
     }
   
     Slider {
@@ -38,13 +38,13 @@ PopUpPanel {
         width: slider.availableWidth
         height: 14
         radius: 5
-        color: Theme.ui.bg
+        color: Theme.ui.bg ?? ""
   
         Rectangle {
           width: slider.visualPosition * parent.width
           height: parent.height
           radius: 5
-          color: Theme.ui.accent
+          color: Theme.ui.accent ?? ""
         }
       }
   
@@ -54,13 +54,13 @@ PopUpPanel {
         width: 14
         height: 14
         radius: 5
-        color: "white"
+        color: "white" ?? ""
       }
     }
 
     Text {
       text: Math.round(Bright.getActualBright() * 100) + " %"
-      color: Theme.ui.accent2
+      color: Theme.ui.accent2 ?? ""
     }
   }
 }

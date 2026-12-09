@@ -44,7 +44,7 @@ PopUpPanel {
 
         Text {
           text: row.getScannerText();
-          color: Theme.ui.fg
+          color: Theme.ui.fg ?? ""
         }
 
         function getScannerText() {
@@ -54,7 +54,7 @@ PopUpPanel {
     }
 
     Repeater {
-      model: Wifi.wifi_device.networks
+      model: Wifi.wifi_device?.networks
 
       Rectangle {
         required property var modelData

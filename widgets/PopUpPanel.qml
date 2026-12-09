@@ -18,8 +18,8 @@ PopupWindow {
   Rectangle {
     id: background
     anchors.fill: parent
-    color: Theme.ui.launcherBg
-    border.color: Theme.ui.fg
+    color: Theme.ui.launcherBg ?? ""
+    border.color: Theme.ui.fg ?? ""
     border.width: 1
     radius: 5
   }
