@@ -20,6 +20,7 @@ PopUpPanel {
     anchors.topMargin: 16
     spacing: 8
 
+    // TODO get in to a common component!
     Switch {
       id: sw
       text: qsTr("On/Off")
