@@ -7,6 +7,7 @@ Singleton {
   id: root
   property int maxBright: 0
   property int actualBright: 0
+  Process { id: setter }
  
   FileView {
     id: maxBright
@@ -36,7 +37,7 @@ Singleton {
   }
 
   function getActualBright() {
-    return root.actualBright / root.maxBright * 100;
+    return root.actualBright / root.maxBright;
   }
 
   function getIcon() {
@@ -45,5 +46,10 @@ Singleton {
     if (actualBright <= 0.33) return "\u{f00de}"
     if (actualBright > 0.33 && actualBright <= 0.66) return "\u{f00df}"
     return "\u{f00e0}"
+  }
+
+  function setBrightByPercentaje(brightPercentaje) {
+    setter.command = ["brightnessctl", "set", Math.round(brightPercentaje * 100) + "%"];
+    setter.running = true
   }
 }

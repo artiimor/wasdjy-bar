@@ -9,16 +9,16 @@ RowLayout {
   BarSection {
     section_color: Theme.ui.fg
     icon: Bright.getIcon()
-    text: Math.round(Bright.getActualBright()) + "%"
+    text: Math.round(Bright.getActualBright() * 100) + "%"
   }
   
-  // MouseArea {
-  //   onClicked: activatePanel(audio_panel.visible_name)
-  //   anchors.fill: parent
-  // }
+  MouseArea {
+    onClicked: Panel.activatePanel(bright_panel.visible_name)
+    anchors.fill: parent
+  }
 
-  // AudioPanel {
-  //   id: audio_panel
-  //   anchor.item: root
-  // }
+  BrightPanel {
+    id: bright_panel
+    anchor.item: root
+  }
 }
