@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import Quickshell.Wayland
 import Quickshell.Hyprland 
 import qs.components
 import qs.widgets
@@ -12,6 +13,8 @@ import qs.services
 
 PanelWindow {
   id: topLevel
+  WlrLayershell.keyboardFocus: Panel.active_section !== "shell"
+    ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
   anchors { top: true; left: true; right: true }
   implicitHeight: 300
