@@ -37,6 +37,9 @@ PopUpPanel {
       clip: true
       spacing: 8
       model: Wifi.wifi_device?.networks
+      ScrollBar.vertical: ScrollBar {
+        policy: ScrollBar.AsNeeded   // AlwaysOn para que se vea siempre
+      }
 
       delegate: ColumnLayout {
         id: entry
