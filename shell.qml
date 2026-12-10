@@ -16,8 +16,8 @@ PanelWindow {
   WlrLayershell.keyboardFocus: Panel.active_section !== "shell"
     ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
+  implicitHeight: screen.height
   anchors { top: true; left: true; right: true }
-  implicitHeight: 300
   color: "transparent"
   margins.top: 10
   exclusiveZone: 30
