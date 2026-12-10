@@ -44,7 +44,18 @@ PopUpPanel {
         text1: modelData.connected? "\uf0c1" : ""
         text2: modelData.name
         text3: Wifi.getNetworkSecurityType(modelData);
-        clickFunction: function() { Wifi.connectToNetwork(modelData, "") }
+        // clickFunction: function() { Wifi.connectToNetwork(modelData, passwordField.text) }
+        clickFunction: {
+          pendingNetwork = modelData
+          passwordField.forceActiveFocus()
+        }
+        TextField {
+          id: passwordField
+          visible: Wifi.requirePsk(modelData)
+          placeholderText: qsTr("Enter password")
+          echoMode: TextInput.Password
+          onAccepted: Wifi.connectToNetwork(modelData, passwordField.text)
+        }
       }
     }
   }
