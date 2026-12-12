@@ -104,6 +104,6 @@ PanelWindow {
     id: grab
     active: !Panel.panelActiveSectionIsInIdleMode()
     windows: [ topLevel ]
-    onCleared: Panel.active_section = Panel.activeMode
+    onCleared: Panel.activeSection = Panel.activeMode
   }
 }

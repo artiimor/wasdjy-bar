@@ -14,7 +14,7 @@ Singleton {
     onNotification: function(notification) { 
       notification.tracked = true
       message = notification.summary + " | " + notification.body
-      backupPanel = Panel.active_section
+      backupPanel = Panel.activeSection
 
       Panel.activatePanel("singleNotification") 
       timer.start()
