@@ -25,7 +25,7 @@ Singleton {
   }
 
   function nextActiveMode() {
-    if (idleIndex == idleModes.length - 1) {
+    if (idleIndex == idleModes.length - 2) { // TODO is 2 to not get singleNotification. I'm so fucking tired so it will work rn. keep this fucker an the end atm
       idleIndex = 0;
       return ;
     }
