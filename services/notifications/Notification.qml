@@ -18,7 +18,9 @@ Singleton {
       notification.tracked = true
       if (!showNotifications) return;
       message = notification.summary + " | " + notification.body
-      backupPanel = Panel.activeSection
+      if (Panel.activeSection != "singleNotification") {
+        backupPanel = Panel.activeSection
+      }
 
       Panel.activatePanel("singleNotification") 
       timer.restart()

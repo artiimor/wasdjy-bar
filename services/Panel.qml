@@ -13,7 +13,7 @@ Singleton {
 
 
   function activatePanel(visible_name) {
-    if (activeSection == visible_name) {
+    if (activeSection == visible_name && activeSection != singleNotification) {
       activeSection = activeMode;
     } else {
       activeSection = visible_name
