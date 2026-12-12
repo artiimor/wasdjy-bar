@@ -11,8 +11,6 @@ Singleton {
     id: themeFile
     path: Quickshell.env("HOME") + "/.config/themes/current/theme.json"
     blockLoading: true
-    watchChanges: true
-    onFileChanged: reload()
     onLoaded: {
       try {
         const t = JSON.parse(text());
@@ -24,7 +22,7 @@ Singleton {
   }
 
   IpcHandler {
-    target: "theme"
+    target: "bartheme"
     function reload(): void { themeFile.reload() }
   }
 }
