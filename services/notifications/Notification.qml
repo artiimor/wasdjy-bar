@@ -4,7 +4,6 @@ import Quickshell
 import Quickshell.Services.Notifications
 import QtQml
 import qs.services
-import qs.modules.notifications
 
 Singleton {
   property string test: "asd"
