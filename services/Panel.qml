@@ -8,6 +8,7 @@ Singleton {
   property var idleIndex: 0
   property var idleModes: ["shell", "music"]
   property var activeMode: idleModes[idleIndex]
+  property var temporalBackupMode: ""
 
 
   function activatePanel(visible_name) {
