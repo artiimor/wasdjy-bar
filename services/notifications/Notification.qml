@@ -21,7 +21,7 @@ Singleton {
       backupPanel = Panel.activeSection
 
       Panel.activatePanel("singleNotification") 
-      timer.start()
+      timer.restart()
     }
   }
 
