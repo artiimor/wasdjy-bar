@@ -1,7 +1,6 @@
 import QtQuick
 import qs.config
 import qs.services
-import qs.components
 
 Text {
   // TODO remove repeated code
