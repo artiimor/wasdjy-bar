@@ -32,8 +32,10 @@ Section {
       id: container
       Layout.preferredWidth: 400
       Layout.fillHeight: true
+      implicitHeight: label.implicitHeight
 
       Text {
+        id: label
         text: MprisService.activePlayer != null? MprisService.displayName(MprisService.activePlayer) : "No track reproducing"
         color: Theme.ui.fg
         font.family: "JetBrainsMono Nerd Font"
