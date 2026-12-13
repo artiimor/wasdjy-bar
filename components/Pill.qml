@@ -1,9 +1,11 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.config
+import qs.services
 
 Rectangle {
   default property alias content: holder.data
+
   // animation
   clip: true
   Behavior on implicitWidth {
@@ -17,9 +19,9 @@ Rectangle {
   }
 
   color: Theme.ui.bg
-  implicitWidth: holder.implicitWidth + 20
+  implicitWidth: holder.implicitWidth + 10
   implicitHeight: holder.implicitHeight + 10
-  radius: Math.min(height / 2, 15)
+  radius: Panel.globalRadius // Math.min(height / 2, 15)
 
   RowLayout {
     id: holder
