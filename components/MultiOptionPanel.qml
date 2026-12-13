@@ -1,11 +1,11 @@
-import QtQuick;
+import QtQuick
 import QtQuick.Layouts
 import qs.widgets
 
 PopUpPanel {
   id: root
-  required property var enabledCheck;
-  required property var changingFunction;
+  property var enabledCheck: undefined;
+  property var changingFunction: null;
   default property alias content: column.data
 
   implicitHeight: column.implicitHeight + 32
@@ -20,6 +20,7 @@ PopUpPanel {
     spacing: 8
 
     SwitchButton {
+      visible: root.enabledCheck !== undefined
       enabledCheck: root.enabledCheck
       changingFunction: root.changingFunction
     }
