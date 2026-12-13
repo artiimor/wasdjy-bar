@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import Quickshell.Wayland
 import Quickshell.Hyprland
+import qs.config
 import qs.components
 import qs.widgets
 import qs.widgets.audio
@@ -14,6 +15,7 @@ import qs.modules
 import qs.widgets.controllers
 import qs.modules.notifications
 import qs.widgets.notifications
+import qs.widgets.theme
 
 PanelWindow {
   id: topLevel
@@ -90,6 +92,10 @@ PanelWindow {
     BluetoothPanel {
       id: bluetooth_panel
       visible_name: "bluetooth"
+    }
+    ThemePanel {
+      id: themePanel
+      visible_name: "themes"
     }
     WifiPanel {
       id: wifi_panel

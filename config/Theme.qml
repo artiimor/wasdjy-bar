@@ -6,6 +6,7 @@ import Quickshell.Io
 Singleton {
   id: root
   property var ui: ({})
+  property var allThemesDataJson: []
  
   FileView {
     id: themeFile
@@ -24,5 +25,19 @@ Singleton {
   IpcHandler {
     target: "bartheme"
     function reload(): void { themeFile.reload() }
+  }
+
+  Process {
+    id: themeList
+    command: ["wasdjy-theme", "--list"]
+    running: true
+
+    stdout: SplitParser {
+      onRead: data => root.allThemesDataJson = root.allThemesDataJson.concat([data])
+    }
+  }
+
+  function changeTheme(themeName) {
+    Quickshell.execDetached(["wasdjy-theme", themeName])
   }
 }
