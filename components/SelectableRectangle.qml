@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.config
+import qs.services
 
 Rectangle {
   required property string text1;
@@ -15,6 +16,7 @@ Rectangle {
   implicitHeight: row.implicitHeight + 21
 
   color: (mouse.hovered || selected)? Theme.ui.surface : Theme.ui.launcherBg
+  radius: Panel.globalRadius
 
   HoverHandler {
     id: mouse
