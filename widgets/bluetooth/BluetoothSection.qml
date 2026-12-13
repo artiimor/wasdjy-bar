@@ -19,7 +19,7 @@ Section {
   }
 
   MouseArea {
-    onClicked: Panel.activatePanel(themePanel.visible_name)
+    onClicked: Panel.activatePanel(bluetooth_panel.visible_name)
     anchors.fill: parent
   }
 
