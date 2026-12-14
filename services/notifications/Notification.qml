@@ -14,7 +14,7 @@ Singleton {
 
   NotificationServer {
     id: notifications
-    onNotification: function(notification) { 
+    onNotification: function(notification) {
       notification.tracked = true
       if (!showNotifications) return;
       message = notification.summary + " | " + notification.body

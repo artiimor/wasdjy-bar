@@ -8,7 +8,7 @@ Singleton {
   property int maxBright: 0
   property int actualBright: 0
   Process { id: setter }
- 
+
   FileView {
     id: maxBright
     path: "/sys/class/backlight/amdgpu_bl1/max_brightness"
