@@ -12,7 +12,7 @@ Item {
   function getVisibility() {
     const section = Panel.sectionFor(QsWindow.window?.screen?.name);
     if (controlSection) {
-      return Panel.idleModes.includes(section);
+      return Panel.idleModes.includes(section) && !Panel.nonSelectableIdleModes.includes(section);
     }
     return section === visible_name;
   }
