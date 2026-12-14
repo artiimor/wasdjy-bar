@@ -86,22 +86,30 @@ MultiOptionPanel {
           color: Theme.ui.fg
         }
 
-        Row {
+        Rectangle {
           anchors.horizontalCenter: parent.horizontalCenter
-          spacing: 4
+          width: dots.implicitWidth + 16
+          height: dots.implicitHeight + 10
+          radius: height / 2
+          color: entry.jsonData.bg
+          border.width: 1
+          border.color: Theme.ui.muted
 
-          Repeater {
-            model: [entry.jsonData.bg].concat(entry.jsonData.colors)
+          Row {
+            id: dots
+            anchors.centerIn: parent
+            spacing: 4
 
-            Rectangle {
-              required property string modelData
-              required property int index
-              width: 10
-              height: 10
-              radius: 5
-              color: modelData
-              border.width: index === 0 ? 1 : 0
-              border.color: Theme.ui.muted
+            Repeater {
+              model: entry.jsonData.colors
+
+              Rectangle {
+                required property string modelData
+                width: 10
+                height: 10
+                radius: 5
+                color: modelData
+              }
             }
           }
         }
