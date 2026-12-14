@@ -45,7 +45,7 @@ Rectangle {
     Text {
       Layout.fillWidth: true
       text: text2 ?? ""
-      color: Theme.ui.fg
+      color: text? Theme.ui.fg : ""
     }
 
     Text {

@@ -1,7 +1,6 @@
 import QtQuick;
 import QtQuick.Layouts
 import qs.components
-import qs.widgets
 import qs.config
 import qs.services.notifications
 

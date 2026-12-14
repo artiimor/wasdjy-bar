@@ -12,6 +12,7 @@ Switch {
   onClicked: changingFunction()
   contentItem: Text {
     text: sw.text
+    color: Theme.ui.fg
     leftPadding: sw.indicator.width + 8
     verticalAlignment: Text.AlignVCenter
   }
