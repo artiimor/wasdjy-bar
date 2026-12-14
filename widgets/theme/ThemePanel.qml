@@ -91,14 +91,17 @@ MultiOptionPanel {
           spacing: 4
 
           Repeater {
-            model: entry.jsonData.colors
+            model: [entry.jsonData.bg].concat(entry.jsonData.colors)
 
             Rectangle {
               required property string modelData
+              required property int index
               width: 10
               height: 10
               radius: 5
               color: modelData
+              border.width: index === 0 ? 1 : 0
+              border.color: Theme.ui.muted
             }
           }
         }
