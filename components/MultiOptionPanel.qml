@@ -20,8 +20,8 @@ PopUpPanel {
 
     SwitchButton {
       visible: root.enabledCheck !== undefined
-      enabledCheck: root.enabledCheck
-      changingFunction: root.changingFunction
+      enabledCheck: root.enabledCheck ?? true
+      changingFunction: root.changingFunction ?? function() { return; }
     }
   }
 }

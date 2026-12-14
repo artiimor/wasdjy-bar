@@ -82,7 +82,7 @@ MultiOptionPanel {
         Text {
           anchors.horizontalCenter: parent.horizontalCenter
           text: entry.jsonData.name
-          color: Theme.ui.fg
+          color: Theme.ui.fg ?? ""
         }
 
         Rectangle {
@@ -92,7 +92,7 @@ MultiOptionPanel {
           radius: height / 2
           color: entry.jsonData.bg
           border.width: 1
-          border.color: Theme.ui.muted
+          border.color: Theme.ui.muted ?? ""
 
           Row {
             id: dots

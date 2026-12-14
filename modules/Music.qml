@@ -36,7 +36,7 @@ Section {
       Text {
         id: label
         text: MprisService.activePlayer != null? MprisService.displayName(MprisService.activePlayer) : "No track reproducing"
-        color: Theme.ui.fg
+        color: Theme.ui.fg ?? ""
         font.family: "JetBrainsMono Nerd Font"
         anchors.fill: parent
         horizontalAlignment: Text.AlignHCenter
@@ -58,7 +58,7 @@ Section {
             Layout.alignment: Qt.AlignBottom // grow from the bottom
             opacity: 0.1
             z: -1
-            color: Theme.ui.fg
+            color: Theme.ui.fg ?? ""
           }
         }
       }

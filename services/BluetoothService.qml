@@ -5,7 +5,7 @@ import Quickshell.Bluetooth
 
 Singleton {
   property bool active: Bluetooth.defaultAdapter?.enabled ?? false
-  property bool discovering: Bluetooth.defaultAdapter?.discovering
+  property bool discovering: Bluetooth.defaultAdapter?.discovering ?? false
   property var paired_devices: Bluetooth.defaultAdapter?.devices.values.filter(d => d.paired) ?? []
   property var discovered_devices: Bluetooth.defaultAdapter?.devices.values.filter(d => !d.paired) ?? []
 

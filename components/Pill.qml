@@ -18,7 +18,7 @@ Rectangle {
     NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
   }
 
-  color: Theme.ui.bg
+  color: Theme.ui.bg ?? ""
   implicitWidth: holder.implicitWidth + 10
   implicitHeight: holder.implicitHeight + 10
   radius: Panel.globalRadius // Math.min(height / 2, 15)

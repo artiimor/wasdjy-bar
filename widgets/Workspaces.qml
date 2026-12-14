@@ -13,7 +13,7 @@ Row {
     Text {
       required property HyprlandWorkspace modelData
       text: modelData.id % 10
-      color: modelData.focused ?  Theme.ui.accent : Theme.ui.fg
+      color: modelData.focused ?  Theme.ui.accent ?? "" : Theme.ui.fg ?? ""
       MouseArea {
         onClicked: modelData.activate()
         anchors.fill: parent
