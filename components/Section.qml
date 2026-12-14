@@ -1,4 +1,5 @@
 import QtQuick;
+import Quickshell
 import qs.services
 
 // TODO add shared functionality
@@ -9,9 +10,10 @@ Item {
   visible: getVisibility()
 
   function getVisibility() {
+    const section = Panel.sectionFor(QsWindow.window?.screen?.name);
     if (controlSection) {
-      return Panel.panelActiveSectionIsInIdleMode();
+      return Panel.idleModes.includes(section);
     }
-    return Panel.activeSection === visible_name;
+    return section === visible_name;
   }
 }

@@ -25,7 +25,9 @@ Variants {
     required property var modelData
     screen: modelData
     id: topLevel
-    WlrLayershell.keyboardFocus: !Panel.panelActiveSectionIsInIdleMode()
+    readonly property bool panelOpenHere: !Panel.panelActiveSectionIsInIdleMode()
+      && Panel.activeScreen === modelData.name
+    WlrLayershell.keyboardFocus: panelOpenHere
       ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
   
     implicitHeight: screen.height
@@ -128,7 +130,7 @@ Variants {
   
     HyprlandFocusGrab {
       id: grab
-      active: !Panel.panelActiveSectionIsInIdleMode()
+      active: topLevel.panelOpenHere
       windows: [ topLevel ]
       onCleared: Panel.activeSection = Panel.activeMode
     }

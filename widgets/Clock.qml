@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import qs.config
 import qs.services
 
@@ -15,7 +16,7 @@ Text {
 
 
   function getVisibility() {
-    return Panel.activeSection === visible_name;
+    return Panel.sectionFor(QsWindow.window?.screen?.name) === visible_name;
   }
 
   text: Time.time

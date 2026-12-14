@@ -2,6 +2,7 @@ pragma Singleton
 
 import Quickshell
 import Quickshell.Io
+import Quickshell.Hyprland
 
 Singleton {
   property var activeSection: "shell"
@@ -10,6 +11,17 @@ Singleton {
   property var activeMode: idleModes[idleIndex]
   property var temporalBackupMode: ""
   property int globalRadius: 10
+  property string activeScreen: ""
+
+  onActiveSectionChanged: activeScreen = panelActiveSectionIsInIdleMode()
+    ? "" : (Hyprland.focusedMonitor?.name ?? "")
+
+  function sectionFor(screenName) {
+    if (panelActiveSectionIsInIdleMode() || screenName === activeScreen) {
+      return activeSection;
+    }
+    return activeMode;
+  }
 
 
   function activatePanel(visible_name) {
