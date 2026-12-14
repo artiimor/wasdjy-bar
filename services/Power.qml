@@ -16,7 +16,7 @@ Singleton {
     if (powerPercentage <= 0.25) {
       return "orange";
     }
-    return Theme.ui.fg;
+    return Theme.ui.fg ?? "";
   }
 
   readonly property var battIdle: ["\uDB80\uDC8E",

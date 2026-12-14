@@ -53,7 +53,7 @@ Variants {
       anchors.top: parent.top
       anchors.horizontalCenter: parent.horizontalCenter
       border.width: 1
-      border.color: Theme.ui.accent
+      border.color: Theme.ui.accent ?? ""
   
   
       Launcher {

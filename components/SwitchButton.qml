@@ -12,15 +12,15 @@ Switch {
   onClicked: changingFunction()
   contentItem: Text {
     text: sw.text
-    color: Theme.ui.fg
+    color: Theme.ui.fg ?? "white"
     leftPadding: sw.indicator.width + 8
     verticalAlignment: Text.AlignVCenter
   }
 
   indicator: Rectangle {
     implicitWidth: 38; implicitHeight: 22; radius: 11
-    color: sw.checked ? Theme.ui.accent : Theme.ui.surface
-    border.color: Theme.ui.border
+    color: sw.checked ? Theme.ui.accent ?? "" : Theme.ui.surface ?? ""
+    border.color: Theme.ui.border ?? "white"
     Behavior on color { ColorAnimation { duration: 120 } }
     Rectangle {
       width: 18
@@ -28,7 +28,7 @@ Switch {
       radius: 9
       y: 2
       x: sw.checked ? parent.width - width - 2 : 2
-      color: Theme.ui.fg
+      color: Theme.ui.fg ?? ""
       Behavior on x { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
     }
   }

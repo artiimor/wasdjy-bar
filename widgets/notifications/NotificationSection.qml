@@ -14,7 +14,7 @@ Section {
   RowLayout {
     id: row
     BarSection {
-      section_color: Theme.ui.fg
+      section_color: Theme.ui.fg ?? ""
       icon: "\uf0f3"
     }
   }
