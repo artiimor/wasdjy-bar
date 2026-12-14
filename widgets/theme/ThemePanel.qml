@@ -8,6 +8,34 @@ MultiOptionPanel {
   visible_name: "themes"
   customWidth: 1200
 
+  onVisibleChanged: if (visible) themeList.forceActiveFocus()
+  function closeThemeSelector(){
+    themeList.currentIndex = 0
+    Panel.activatePanel("shell")
+  }
+
+
+  // TODO Move to a common place with launcher! 
+  Keys.onPressed: (event) => {
+    if (event.key == Qt.Key_H) {
+      console.log(themeList.currentIndex)
+      themeList.currentIndex = Math.max(0, themeList.currentIndex - 1)
+      event.accepted = true;
+    }
+    if (event.key == Qt.Key_L) {
+      themeList.currentIndex = Math.min(themeList.count + 1, themeList.currentIndex + 1)
+      event.accepted = true;
+    }
+    if (event.key == Qt.Key_Return) {
+      console.log(themeList.currentItem.modelData)
+      Theme.changeTheme(themeList.currentItem.modelData.dir)
+    }
+    if (event.key == Qt.Key_Escape) {
+      closeLauncher()
+    }
+  }
+
+  // TODO extract to common component if possible. With launcher
   ListView {
     id: themeList
     Layout.fillWidth: true
@@ -15,20 +43,23 @@ MultiOptionPanel {
     orientation: ListView.Horizontal
     clip: true
     spacing: 8
+    currentIndex: 0
+    highlightFollowsCurrentItem: true
+    focus: true
     boundsBehavior: Flickable.StopAtBounds
     model: Theme.allThemesDataJson
 
-    delegate: Rectangle {
+    delegate: SelectableRectangle {
       id: entry
       required property var modelData
       property var jsonData: JSON.parse(modelData)
+      text1: ""
 
       width: content.implicitWidth + 24
       height: ListView.view.height
-      radius: Panel.globalRadius
-      color: (hover.hovered) ? Theme.ui.launcherSel : Theme.ui.launcherBg
-
-      HoverHandler { id: hover }
+      selected: entry.ListView.isCurrentItem
+      hoverFunction: function() { themeList.currentIndex = entry.index }
+      clickFunction: function() { Theme.changeTheme(entry.jsonData.dir) }
 
       Column {
         id: content
