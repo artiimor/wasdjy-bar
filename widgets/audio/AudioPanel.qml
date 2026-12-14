@@ -5,6 +5,7 @@ import qs.services
 PopUpPanel {
   visible_name: "audio"
   implicitHeight: 60
+  property var backupSection
 
   IconSlider {
     anchors.verticalCenter: parent.verticalCenter
@@ -14,5 +15,28 @@ PopUpPanel {
     icon: Audio.getIcon()
     value: Audio.volume
     onMoved: (value) => Audio.setVolume(value)
+  }
+
+  Connections { // This little fucker is a listener
+    target: Audio
+
+    function onVolumeChanged() {
+      if (Panel.activeSection != "audio") {
+        backupSection = Panel.activeSection
+        Panel.activatePanel("audio")
+      }
+
+      timer.restart()
+    }
+  }
+
+  Timer {
+    id: timer
+    interval: 1500; running: false; repeat: false
+    onTriggered: {
+      if (backupSection && Panel.activeSection == "audio")
+        Panel.activeSection = backupSection
+      backupSection = undefined
+    }
   }
 }
