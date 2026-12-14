@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import qs.services
 import qs.components
 import qs.config
+import qs.services
 
 MultiOptionPanel {
   visible_name: "themes"
@@ -18,7 +19,6 @@ MultiOptionPanel {
   // TODO Move to a common place with launcher! 
   Keys.onPressed: (event) => {
     if (event.key == Qt.Key_H) {
-      console.log(themeList.currentIndex)
       themeList.currentIndex = Math.max(0, themeList.currentIndex - 1)
       event.accepted = true;
     }
