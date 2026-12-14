@@ -27,6 +27,7 @@ Variants {
     id: topLevel
     readonly property bool panelOpenHere: !Panel.panelActiveSectionIsInIdleMode()
       && Panel.activeScreen === modelData.name
+      && !Panel.passive
     WlrLayershell.keyboardFocus: panelOpenHere
       ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
   

@@ -13,6 +13,7 @@ Singleton {
   property var temporalBackupMode: ""
   property int globalRadius: 10
   property string activeScreen: ""
+  property bool passive: false
 
   onActiveSectionChanged: activeScreen = panelActiveSectionIsInIdleMode()
     ? "" : (Hyprland.focusedMonitor?.name ?? "")

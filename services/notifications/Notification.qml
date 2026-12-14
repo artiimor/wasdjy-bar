@@ -26,7 +26,7 @@ Singleton {
         Panel.activatePanel("singleNotification")
       }
 
-      timer.restart()
+      // timer.restart()
     }
   }
 

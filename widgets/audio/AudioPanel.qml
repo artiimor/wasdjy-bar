@@ -23,6 +23,7 @@ PopUpPanel {
     function onVolumeChanged() {
       if (Panel.activeSection != "audio") {
         backupSection = Panel.activeSection
+        Panel.passive = true
         Panel.activatePanel("audio")
       }
 
@@ -37,6 +38,7 @@ PopUpPanel {
       if (backupSection && Panel.activeSection == "audio")
         Panel.activeSection = backupSection
       backupSection = undefined
+      Panel.passive = false
     }
   }
 }
