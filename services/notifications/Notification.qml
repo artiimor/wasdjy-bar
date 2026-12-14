@@ -33,7 +33,7 @@ Singleton {
   Timer {
     id: timer
     interval: 5000; running: false; repeat: false
-    onTriggered: Panel.activatePanel(backupPanel)
+    onTriggered: if (Panel.activeSection == "singleNotification") Panel.activatePanel(backupPanel)
   }
 
   function onOffShowNotifications() {
