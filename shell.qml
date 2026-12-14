@@ -18,113 +18,119 @@ import qs.widgets.notifications
 import qs.widgets.theme
 import qs.widgets.powerMenu
 
-PanelWindow {
-  id: topLevel
-  WlrLayershell.keyboardFocus: !Panel.panelActiveSectionIsInIdleMode()
-    ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+Variants {
+  model: Quickshell.screens
 
-  implicitHeight: screen.height
-  anchors { top: true; left: true; right: true }
-  color: "transparent"
-  margins.top: 10
-  exclusiveZone: 30
-  mask: Region {
-    Region { item: workspacesPill }
-    Region { item: centerPill }
-  }
-
-  Pill {
-    id: workspacesPill
-    anchors.top: parent.top
-    anchors.leftMargin: 5
-    anchors.left: parent.left
-    Workspaces {}
-  }
-
-  Pill {
-    id: centerPill
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    border.width: 1
-    border.color: Theme.ui.accent
-
-
-    Launcher {
-      id: launcher
-      visible_name: "launcher"
+  PanelWindow {
+    required property var modelData
+    screen: modelData
+    id: topLevel
+    WlrLayershell.keyboardFocus: !Panel.panelActiveSectionIsInIdleMode()
+      ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+  
+    implicitHeight: screen.height
+    anchors { top: true; left: true; right: true }
+    color: "transparent"
+    margins.top: 10
+    exclusiveZone: 30
+    mask: Region {
+      Region { item: workspacesPill }
+      Region { item: centerPill }
     }
-
-    Music {
-      id: music
-      visible_name: "music"
+  
+    Pill {
+      id: workspacesPill
+      anchors.top: parent.top
+      anchors.leftMargin: 5
+      anchors.left: parent.left
+      Workspaces {}
     }
-
-    SingleNotificationMessage {
-      id: singleNotification
-      visible_name: "singleNotification"
+  
+    Pill {
+      id: centerPill
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      border.width: 1
+      border.color: Theme.ui.accent
+  
+  
+      Launcher {
+        id: launcher
+        visible_name: "launcher"
+      }
+  
+      Music {
+        id: music
+        visible_name: "music"
+      }
+  
+      SingleNotificationMessage {
+        id: singleNotification
+        visible_name: "singleNotification"
+      }
+  
+      PowerSection {
+        visible_name: "shell"
+      }
+      BrightSection {
+        visible_name: "shell"
+      }
+      AudioSection {
+        visible_name: "shell"
+      }
+      Clock {
+        visible_name: "shell"
+      }
+      BluetoothSection {
+        visible_name: "shell"
+      }
+      WifiSection {
+        visible_name: "shell"
+      }
+      NotificationSection{
+        visible_name: "shell"
+      }
+  
+      AudioPanel {
+        id: audio_panel
+        visible_name: "audio"
+      }
+      BluetoothPanel {
+        id: bluetooth_panel
+        visible_name: "bluetooth"
+      }
+      ThemePanel {
+        id: themePanel
+        visible_name: "themes"
+      }
+      WifiPanel {
+        id: wifi_panel
+        visible_name: "wifi"
+      }
+      BrightPanel {
+        id: bright_panel
+        visible_name: "bright"
+      }
+      NotificationPanel{
+        id: notification_panel
+        visible_name: "notification"
+      }
+      PowerMenuPanel{
+        id: powerMenu
+        visible_name: "powermenu"
+      }
+  
+      AvController {
+        id: avController
+        controlSection: true
+      }
     }
-
-    PowerSection {
-      visible_name: "shell"
+  
+    HyprlandFocusGrab {
+      id: grab
+      active: !Panel.panelActiveSectionIsInIdleMode()
+      windows: [ topLevel ]
+      onCleared: Panel.activeSection = Panel.activeMode
     }
-    BrightSection {
-      visible_name: "shell"
-    }
-    AudioSection {
-      visible_name: "shell"
-    }
-    Clock {
-      visible_name: "shell"
-    }
-    BluetoothSection {
-      visible_name: "shell"
-    }
-    WifiSection {
-      visible_name: "shell"
-    }
-    NotificationSection{
-      visible_name: "shell"
-    }
-
-    AudioPanel {
-      id: audio_panel
-      visible_name: "audio"
-    }
-    BluetoothPanel {
-      id: bluetooth_panel
-      visible_name: "bluetooth"
-    }
-    ThemePanel {
-      id: themePanel
-      visible_name: "themes"
-    }
-    WifiPanel {
-      id: wifi_panel
-      visible_name: "wifi"
-    }
-    BrightPanel {
-      id: bright_panel
-      visible_name: "bright"
-    }
-    NotificationPanel{
-      id: notification_panel
-      visible_name: "notification"
-    }
-    PowerMenuPanel{
-      id: powerMenu
-      visible_name: "powermenu"
-    }
-
-    AvController {
-      id: avController
-      controlSection: true
-    }
-  }
-
-  HyprlandFocusGrab {
-    id: grab
-    active: !Panel.panelActiveSectionIsInIdleMode()
-    windows: [ topLevel ]
-    onCleared: Panel.activeSection = Panel.activeMode
   }
 }
