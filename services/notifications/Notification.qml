@@ -22,7 +22,10 @@ Singleton {
         backupPanel = Panel.activeSection
       }
 
-      Panel.activatePanel("singleNotification") 
+      if (Panel.idleModes.includes(Panel.activeSection)) {
+        Panel.activatePanel("singleNotification")
+      }
+
       timer.restart()
     }
   }
