@@ -36,8 +36,6 @@ Singleton {
     }
 
     switch(network.security) {
-      case (WifiSecurityType.Open):
-        return true;
       case (WifiSecurityType.WpaPsk):
         return true;
       case (WifiSecurityType.Wpa2Psk):
