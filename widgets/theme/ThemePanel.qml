@@ -46,6 +46,8 @@ MultiOptionPanel {
     focus: true
     boundsBehavior: Flickable.StopAtBounds
     model: Theme.allThemesDataJson
+    highlightMoveDuration: 150
+    highlightMoveVelocity: -1
 
     delegate: SelectableRectangle {
       id: entry
