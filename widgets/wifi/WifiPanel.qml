@@ -1,3 +1,4 @@
+import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import qs.services
@@ -16,10 +17,10 @@ MultiOptionPanel {
   ListView {
     id: networkList
     Layout.fillWidth: true
-    Layout.preferredHeight: Math.min(contentHeight, 300) 
+    Layout.preferredHeight: Math.min(contentHeight, 300)
     clip: true
     spacing: 8
-    model: Wifi.wifi_device?.networks
+    model: ScriptModel { values: Wifi.wifi_device?.networks.values ?? [] }
     ScrollBar.vertical: ScrollBar {
       policy: ScrollBar.AsNeeded
     }

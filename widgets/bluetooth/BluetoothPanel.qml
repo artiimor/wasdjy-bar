@@ -1,3 +1,4 @@
+import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import qs.services
@@ -14,7 +15,7 @@ MultiOptionPanel {
   }
 
   Repeater {
-    model: BluetoothService.paired_devices
+    model: ScriptModel { values: BluetoothService.paired_devices }
 
     SelectableRectangle {
       required property var modelData
@@ -27,10 +28,10 @@ MultiOptionPanel {
   ListView {
     id: bluetoothList
     Layout.fillWidth: true
-    Layout.preferredHeight: Math.min(contentHeight, 300) 
+    Layout.preferredHeight: Math.min(contentHeight, 300)
     clip: true
     spacing: 8
-    model: BluetoothService.discovered_devices
+    model: ScriptModel{ values: BluetoothService.discovered_devices }
     ScrollBar.vertical: ScrollBar {
       policy: ScrollBar.AsNeeded
     }
