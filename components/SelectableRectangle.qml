@@ -4,7 +4,7 @@ import qs.config
 import qs.services
 
 Rectangle {
-  required property string text1;
+  property string text1;
   property string text2;
   property string text3;
   property bool selected: false;
@@ -21,7 +21,7 @@ Rectangle {
   HoverHandler {
     id: mouse
     acceptedDevices: PointerDevice.mouse | PointerDevice.TouchPad
-    onHoveredChanged: hoverFunction()
+    onHoveredChanged: if (hoverFunction) hoverFunction()
   }
 
   MouseArea {
