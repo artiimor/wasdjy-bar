@@ -16,6 +16,7 @@ import qs.widgets.controllers
 import qs.modules.notifications
 import qs.widgets.notifications
 import qs.widgets.theme
+import qs.widgets.powerMenu
 
 PanelWindow {
   id: topLevel
@@ -108,6 +109,10 @@ PanelWindow {
     NotificationPanel{
       id: notification_panel
       visible_name: "notification"
+    }
+    PowerMenuPanel{
+      id: powerMenu
+      visible_name: "powermenu"
     }
 
     AvController {
