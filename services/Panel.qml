@@ -8,6 +8,7 @@ Singleton {
   property var activeSection: "shell"
   property var idleIndex: 0
   property var idleModes: ["shell", "music", "singleNotification"]
+  property var nonSelectableIdleModes: ["singleNotification"]
   property var activeMode: idleModes[idleIndex]
   property var temporalBackupMode: ""
   property int globalRadius: 10
