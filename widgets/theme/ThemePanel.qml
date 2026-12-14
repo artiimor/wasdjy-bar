@@ -15,7 +15,6 @@ MultiOptionPanel {
     Panel.activatePanel("shell")
   }
 
-
   // TODO Move to a common place with launcher! 
   Keys.onPressed: (event) => {
     if (event.key == Qt.Key_H) {
@@ -27,7 +26,7 @@ MultiOptionPanel {
       event.accepted = true;
     }
     if (event.key == Qt.Key_Return) {
-      Theme.changeTheme(themeList.currentItem.modelData.jsonData.dir)
+      Theme.changeTheme(themeList.currentItem.jsonData.dir)
     }
     if (event.key == Qt.Key_Escape) {
       closeLauncher()
@@ -50,6 +49,8 @@ MultiOptionPanel {
 
     delegate: SelectableRectangle {
       id: entry
+
+      required property int index
       required property var modelData
       property var jsonData: JSON.parse(modelData)
       text1: ""
