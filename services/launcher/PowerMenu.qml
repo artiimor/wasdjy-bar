@@ -14,10 +14,6 @@ Singleton {
     systemctlFunction("suspend")
   }
 
-  function restart() {
-    systemctlFunction("reboot")
-  }
-
   function turnOff() {
     systemctlFunction("poweroff")
   }

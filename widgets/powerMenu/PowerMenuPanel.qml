@@ -28,11 +28,6 @@ MultiOptionPanel {
   }
 
   SelectableRectangle {
-    text1: "reboot"
-    clickFunction: function() { PowerMenu.reboot() }
-  }
-
-  SelectableRectangle {
     text1: "close session"
     clickFunction: function() { PowerMenu.closeSession() }
   }
