@@ -5,6 +5,7 @@ import qs.components;
 import qs.widgets
 import qs.services.launcher
 import qs.services
+import qs.config
 
 
 PopUpPanel {
@@ -45,6 +46,19 @@ PopUpPanel {
       Layout.fillWidth: true
       placeholderText: qsTr("search...")
       onTextChanged: Desktop.filter = text
+      color: Theme.ui.fg
+      placeholderTextColor: Qt.alpha(Theme.ui.fg, 0.5)
+      font.pixelSize: 15
+      leftPadding: 12
+      rightPadding: 12
+      topPadding: 10
+      bottomPadding: 10
+      background: Rectangle {
+        color: Theme.ui.launcherBg
+        radius: Panel.globalRadius
+        border.width: 1
+        border.color: Theme.ui.accent
+      }
     }
 
     ListView {
