@@ -27,7 +27,6 @@ MultiOptionPanel {
     }
     if (event.key == Qt.Key_Return) {
       Theme.changeTheme(themeList.currentItem.jsonData.dir)
-      closeThemeSelector()
     }
     if (event.key == Qt.Key_Escape) {
       closeThemeSelector()
