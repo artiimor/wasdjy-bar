@@ -17,31 +17,14 @@ PopUpPanel {
     spacing: 8
     onVisibleChanged: if (visible) searchField.forceActiveFocus()
     function closeLauncher(){
-        currentIndex: 0
+        appList.currentIndex = 0
         searchField.text = ""
         Panel.activatePanel("shell")
     }
 
-    Keys.onPressed: (event) => {
-      if (event.key == Qt.Key_Up) {
-        appList.currentIndex = Math.max(0, appList.currentIndex - 1)
-        event.accepted = true;
-      }
-      if (event.key == Qt.Key_Down) {
-        appList.currentIndex = Math.min(appList.count - 1, appList.currentIndex + 1)
-        event.accepted = true;
-      }
-      if (event.key == Qt.Key_Return) {
-        Desktop.runApp(appList.currentItem.modelData)
-        closeLauncher()
-      }
-      if (event.key == Qt.Key_Escape) {
-        closeLauncher()
-      }
-    }
-
     TextField {
       id: searchField
+      Keys.forwardTo: [appList]
       Layout.fillWidth: true
       placeholderText: qsTr("search...")
       onTextChanged: Desktop.filter = text
@@ -60,37 +43,16 @@ PopUpPanel {
       }
     }
 
-    ListView {
+    SelectableList {
       id: appList
       Layout.fillWidth: true
       Layout.fillHeight: true
-      clip: true
-      spacing: 8
       model: Desktop.apps
-      currentIndex: 0
-      highlightFollowsCurrentItem: true
-      focus: true
-      ScrollBar.vertical: ScrollBar {
-        policy: ScrollBar.AsNeeded
+      onActivated: (app) => {
+        Desktop.runApp(app)
+        parent.closeLauncher()
       }
-
-      delegate: ColumnLayout {
-        id: entry
-        required property int index
-        required property var modelData
-        width: ListView.view.width
-        spacing: 4
-
-        SelectableRectangle {
-          text1: ""
-          text2: modelData.name
-          selected: entry.ListView.isCurrentItem
-          clickFunction: function() { Desktop.runApp(modelData)
-          closeLauncher()
-        }
-          hoverFunction: function() { appList.currentIndex = entry.index }
-        }
-      }
+      onDismissed: parent.closeLauncher()
     }
   }
 }
