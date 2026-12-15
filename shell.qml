@@ -26,6 +26,7 @@ ShellRoot {
   id: root
 
   property string errorMessage: ""
+  property int attempts: 0
 
   Wallpaper {}
 
@@ -34,10 +35,12 @@ ShellRoot {
     onCompleted: function(result) {
       if (result == PamResult.Success) {
         root.errorMessage = ""
+        root.attempts = 0
         PowerMenu.locked = false
         lock.locked = false
         return;
       }
+      root.attempts++
       if (result == PamResult.Failed) {
         root.errorMessage = "Contraseña incorrecta"
       } else if (result == PamResult.MaxTries) {
@@ -56,41 +59,19 @@ ShellRoot {
 
  
     WlSessionLockSurface {
-      function submitPassword() {
+      color: "black"
+
+      function submitPassword(password) {
         if (pamContext.responseRequired) {
-          pamContext.respond(passwordField.text)
-          passwordField.text = ""
+          pamContext.respond(password)
         }
       }
 
-      Column {
-        anchors.centerIn: parent
-        spacing: 10
-
-        Row {
-          Button {
-            text: "unlock me"
-            onClicked: function() {
-              submitPassword()
-            }
-          }
-
-          TextField {
-            id: passwordField
-            placeholderText: qsTr("Enter password")
-            implicitWidth: 400
-            echoMode: TextInput.Password
-            onAccepted: {
-              submitPassword()
-            }
-          }
-        }
-
-        Text {
-          text: root.errorMessage
-          color: "red"
-          visible: text !== ""
-        }
+      LockSurface {
+        error: root.errorMessage
+        attempts: root.attempts
+        onSubmitted: password => submitPassword(password)
+        onEdited: root.errorMessage = ""
       }
     }
 
