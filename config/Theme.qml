@@ -8,7 +8,19 @@ Singleton {
   property var ui: ({})
   property var allThemesDataJson: []
 
-  readonly property string wallpaper: "file://" + Quickshell.env("HOME") + "/.config/themes/current/backgrounds/default.jpg"
+  property string wallpaper: "file://" + Quickshell.env("HOME") + "/.config/themes/current/backgrounds/default.jpg"
+
+  Process {
+    id: wallpaperProc
+    command: ["wasdjy-background", "--path"]
+    running: true
+
+    stdout: SplitParser {
+      onRead: data => {
+        if (data.trim() !== "") root.wallpaper = "file://" + data.trim();
+      }
+    }
+  }
  
   FileView {
     id: themeFile
@@ -26,7 +38,10 @@ Singleton {
 
   IpcHandler {
     target: "bartheme"
-    function reload(): void { themeFile.reload() }
+    function reload(): void {
+      themeFile.reload();
+      wallpaperProc.running = true;
+    }
   }
 
   Process {
