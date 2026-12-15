@@ -19,7 +19,7 @@ Variants {
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Background
         WlrLayershell.namespace: "quickshell-wallpaper"
-        color: Theme.bg
+        color: Theme.ui.bg
 
         Image {
             anchors.fill: parent
