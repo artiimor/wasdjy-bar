@@ -1,0 +1,174 @@
+// Lo que se ve en cada pantalla al bloquear: fondo, hora, fecha, usuario,
+// campo de contraseña (puntos) y batería. La lógica de PAM vive en shell.qml.
+import QtQuick
+import QtQuick.Effects
+import Quickshell
+import qs.config
+import qs.services
+
+Item {
+  id: root
+  anchors.fill: parent
+
+  property string error: ""
+  property int attempts: 0
+
+  signal submitted(string password)
+  signal edited()
+
+  readonly property string fontFamily: "JetBrainsMono Nerd Font"
+  readonly property color cFg: Theme.ui.fg ?? "#bebebe"
+  readonly property color cMuted: Theme.ui.muted ?? "#8a8a8d"
+  readonly property color cAccent: Theme.ui.accent ?? "#e68e0d"
+  readonly property color cAccentDim: Theme.ui.accentDim ?? "#4a300a"
+  readonly property color cRed: Theme.ui.red ?? "#d35f5f"
+  readonly property color cBg: Theme.ui.bg ?? "#121212"
+  readonly property int fieldRadius: 12
+  readonly property bool failed: error !== ""
+
+  Image {
+    id: wallpaper
+    anchors.fill: parent
+    source: Theme.wallpaper
+    fillMode: Image.PreserveAspectCrop
+    asynchronous: true
+    visible: false
+  }
+  MultiEffect {
+    anchors.fill: parent
+    source: wallpaper
+    brightness: -0.15
+  }
+
+  // shadow of hour
+  Component {
+    id: shadow
+    MultiEffect {
+      shadowEnabled: true
+      shadowBlur: 0.6
+      shadowOpacity: 0.6
+    }
+  }
+
+  SystemClock {
+    id: clock
+    precision: SystemClock.Minutes
+  }
+
+  // Hour
+  Text {
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.verticalCenterOffset: -180
+    text: Qt.formatTime(clock.date, "HH:mm")
+    color: root.cAccent
+    font.family: root.fontFamily
+    font.pixelSize: 110
+    font.bold: true
+    layer.enabled: true
+    layer.effect: shadow
+  }
+
+  // Date
+  Text {
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.verticalCenterOffset: -105
+    text: clock.date.toLocaleDateString(Qt.locale(), "dddd, d 'de' MMMM")
+    color: root.cMuted
+    font.family: root.fontFamily
+    font.pixelSize: 20
+  }
+
+  // User
+  Text {
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.verticalCenterOffset: -15
+    text: "󰀄  " + Quickshell.env("USER")
+    color: root.cFg
+    font.family: root.fontFamily
+    font.pixelSize: 16
+    font.bold: true
+  }
+
+  // Password
+  Rectangle {
+    id: field
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.verticalCenterOffset: 40
+    width: 300
+    height: 50
+    radius: root.fieldRadius
+
+    gradient: Gradient {
+      orientation: Gradient.Horizontal
+      GradientStop { position: 0; color: root.failed ? root.cRed : root.cAccentDim }
+      GradientStop { position: 1; color: root.failed ? root.cRed : root.cAccent }
+    }
+
+    SequentialAnimation {
+      id: shake
+      running: false
+      loops: 2
+      NumberAnimation { target: field; property: "anchors.horizontalCenterOffset"; to: 10; duration: 40 }
+      NumberAnimation { target: field; property: "anchors.horizontalCenterOffset"; to: -10; duration: 80 }
+      NumberAnimation { target: field; property: "anchors.horizontalCenterOffset"; to: 0; duration: 40 }
+    }
+
+    Rectangle {
+      anchors.fill: parent
+      anchors.margins: 2
+      radius: root.fieldRadius - 2
+      color: root.cBg
+
+      Row {
+        anchors.centerIn: parent
+        spacing: 8
+        Repeater {
+          model: input.text.length
+          Rectangle {
+            width: 10
+            height: 10
+            radius: 5
+            color: root.cFg
+          }
+        }
+      }
+
+      Text {
+        anchors.centerIn: parent
+        visible: input.text === ""
+        text: root.failed ? (root.attempts > 0 ? root.error + " (" + root.attempts + ")" : root.error)
+                          : "Contraseña..."
+        color: root.failed ? root.cRed : root.cMuted
+        font.family: root.fontFamily
+        font.pixelSize: 14
+        font.italic: root.failed
+      }
+    }
+
+    TextInput {
+      id: input
+      anchors.fill: parent
+      opacity: 0
+      focus: true
+      echoMode: TextInput.Password
+      onTextChanged: if (text !== "") root.edited()
+      onAccepted: {
+        root.submitted(text)
+        text = ""
+      }
+      Keys.onPressed: e => {
+        if (e.key === Qt.Key_Escape) {
+          text = ""
+          e.accepted = true
+        }
+      }
+      Component.onCompleted: forceActiveFocus()
+    }
+  }
+
+  onAttemptsChanged: if (attempts > 0) shake.start()
+}
