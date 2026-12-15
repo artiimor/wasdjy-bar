@@ -37,7 +37,6 @@ ShellRoot {
         root.errorMessage = ""
         root.attempts = 0
         PowerMenu.locked = false
-        lock.locked = false
         return;
       }
       root.attempts++
