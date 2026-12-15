@@ -5,7 +5,6 @@ import qs.services
 PopUpPanel {
   visible_name: "bright"
   implicitHeight: 60
-  property var backupSection
 
   IconSlider {
     anchors.verticalCenter: parent.verticalCenter
@@ -23,7 +22,7 @@ PopUpPanel {
 
     function onActualBrightChanged() {
       if (Panel.activeSection != "bright") {
-        backupSection = Panel.activeSection
+        Panel.lastActiveSection = Panel.activeSection
         Panel.passive = true
         Panel.activatePanel("bright")
       }
@@ -36,9 +35,9 @@ PopUpPanel {
     id: timer
     interval: 1500; running: false; repeat: false
     onTriggered: {
-      if (backupSection && Panel.activeSection == "bright")
-        Panel.activeSection = backupSection
-      backupSection = undefined
+      if (Panel.lastActiveSection && Panel.activeSection == "bright")
+        Panel.activeSection = Panel.lastActiveSection
+      Panel.lastActiveSection = undefined
       Panel.passive = false
     }
   }

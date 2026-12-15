@@ -21,20 +21,12 @@ Section {
 
   MouseArea {
     onClicked: function() {
-      activatePanel(notification.visible_name)
+      Panel.activatePanel(notification.visible_name)
     }
     anchors.fill: parent
   }
 
   NotificationPanel {
     id: notification
-  }
-
-  function activatePanel(visible_name) {
-    if (Panel.activeSection == visible_name) {
-      Panel.activeSection = "";
-    } else {
-      Panel.activeSection = visible_name
-    }
   }
 }

@@ -51,19 +51,11 @@ Section {
   }
 
   MouseArea {
-    onClicked: activatePanel(wifi.visible_name)
+    onClicked: Panel.activatePanel(wifi.visible_name)
     anchors.fill: parent
   }
 
   WifiPanel {
     id: wifi
-  }
-
-  function activatePanel(visible_name) {
-    if (Panel.activeSection == visible_name) {
-      Panel.activeSection = "";
-    } else {
-      Panel.activeSection = visible_name
-    }
   }
 }
