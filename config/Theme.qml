@@ -8,7 +8,7 @@ Singleton {
   property var ui: ({})
   property var allThemesDataJson: []
 
-  readonly property string wallpaper: "file://" + Quickshell.env("HOME") + "/.config/themes/current/backgrounds/default.png"
+  readonly property string wallpaper: "file://" + Quickshell.env("HOME") + "/.config/themes/current/backgrounds/default.jpg"
  
   FileView {
     id: themeFile
