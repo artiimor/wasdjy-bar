@@ -1,10 +1,13 @@
 pragma Singleton
 
 import Quickshell
+import Quickshell.Io
 import QtQuick
 
 Singleton {
   id: powerMenu
+
+  property bool locked: false
 
   function lock() {
     Quickshell.execDetached(["loginctl", "lock-session"])
@@ -28,5 +31,11 @@ Singleton {
 
   function closeSession() {
     Quickshell.execDetached(["uwsm", "stop"])
+  }
+
+
+  IpcHandler {
+    target: "lock"
+    function lock(): void { locked = true }
   }
 }
