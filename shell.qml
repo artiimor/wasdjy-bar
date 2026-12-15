@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import Quickshell.Wayland
 import Quickshell.Hyprland
+import Quickshell.Services.Pam
 import qs.config
 import qs.components
 import qs.widgets
@@ -17,9 +18,88 @@ import qs.modules.notifications
 import qs.widgets.notifications
 import qs.widgets.theme
 import qs.widgets.powerMenu
+import qs.services.launcher
+import QtQuick.Controls
+import Quickshell.Wayland
 
 ShellRoot {
+  id: root
+
+  property string errorMessage: ""
+
   Wallpaper {}
+
+  PamContext {
+    id: pamContext
+    onCompleted: function(result) {
+      if (result == PamResult.Success) {
+        root.errorMessage = ""
+        PowerMenu.locked = false
+        lock.locked = false
+        return;
+      }
+      if (result == PamResult.Failed) {
+        root.errorMessage = "Contraseña incorrecta"
+      } else if (result == PamResult.MaxTries) {
+        root.errorMessage = "Demasiados intentos"
+      }
+      start()
+    }
+    onError: {
+      root.errorMessage = "Error de PAM"
+    }
+  }
+
+  WlSessionLock {
+    id: lock
+    locked: PowerMenu.locked
+
+ 
+    WlSessionLockSurface {
+      function submitPassword() {
+        if (pamContext.responseRequired) {
+          pamContext.respond(passwordField.text)
+          passwordField.text = ""
+        }
+      }
+
+      Column {
+        anchors.centerIn: parent
+        spacing: 10
+
+        Row {
+          Button {
+            text: "unlock me"
+            onClicked: function() {
+              submitPassword()
+            }
+          }
+
+          TextField {
+            id: passwordField
+            placeholderText: qsTr("Enter password")
+            implicitWidth: 400
+            echoMode: TextInput.Password
+            onAccepted: {
+              submitPassword()
+            }
+          }
+        }
+
+        Text {
+          text: root.errorMessage
+          color: "red"
+          visible: text !== ""
+        }
+      }
+    }
+
+    onLockedChanged: {
+      if (lock.locked) {
+        pamContext.start()
+      }
+    }
+  }
  
   Variants {
     model: Quickshell.screens
