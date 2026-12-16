@@ -6,6 +6,8 @@ PopUpPanel {
   visible_name: "bright"
   implicitHeight: 60
 
+  property bool first: true
+
   IconSlider {
     anchors.verticalCenter: parent.verticalCenter
     anchors.left: parent.left
@@ -21,6 +23,7 @@ PopUpPanel {
     // commented for development
 
     function onActualBrightChanged() {
+      if (first) { first = false; return }
       if (Panel.activeSection != "bright") {
         Panel.lastActiveSection = Panel.activeSection
         Panel.passive = true
