@@ -6,6 +6,8 @@ PopUpPanel {
   visible_name: "audio"
   implicitHeight: 60
 
+  property bool first: true
+
   IconSlider {
     anchors.verticalCenter: parent.verticalCenter
     anchors.left: parent.left
@@ -20,6 +22,7 @@ PopUpPanel {
     target: Audio
 
     function onVolumeChanged() {
+      if (first) { first = false; return }
       if (Panel.activeSection != "audio") {
         Panel.lastActiveSection = Panel.activeSection
         Panel.passive = true

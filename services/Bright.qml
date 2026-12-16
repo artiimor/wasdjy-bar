@@ -37,6 +37,7 @@ Singleton {
   }
 
   function getActualBright() {
+    if (root.maxBright <= 0) return 0;
     return root.actualBright / root.maxBright;
   }
 
