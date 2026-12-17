@@ -30,4 +30,10 @@ Singleton {
         device.connect()
     }
   }
+
+  function getBatteryLevelText(device) {
+    if (!device.batteryAvailable) return null;
+
+    return Math.round(device.battery * 100) + " %"
+  }
 }

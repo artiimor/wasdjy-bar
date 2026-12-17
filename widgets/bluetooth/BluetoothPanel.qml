@@ -21,6 +21,7 @@ MultiOptionPanel {
       required property var modelData
       text1: modelData.connected ? "\uf0c1" : ""
       text2: modelData.name
+      text3: BluetoothService.getBatteryLevelText(modelData)
       clickFunction: function() { BluetoothService.toggleDevice(modelData) }
     }
   }
@@ -45,6 +46,7 @@ MultiOptionPanel {
       SelectableRectangle {
         text1: modelData.connected? "\uf0c1" : ""
         text2: modelData.name
+        text3: BluetoothService.getBatteryLevelText(modelData)
         clickFunction: function() {
           BluetoothService.toggleDevice(entry.modelData)
         }
