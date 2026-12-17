@@ -5,7 +5,6 @@ import Quickshell.Networking
 
 Singleton {
   // TODO maybe in the future check every posibility of devices. Now i use the first only
-
   property bool wifi_enabled: Networking.wifiEnabled
   // Wifi adaptator
   property var wifi_device: Networking.devices.values.filter(n => n.type === DeviceType.Wifi)[0]
@@ -13,7 +12,7 @@ Singleton {
   property var wifi_connected_network: wifi_device?.networks.values.find(n => n.connected)
   // scanning devices or not. Can change with below function
   property var scannerEnabled: wifi_device?.scannerEnabled
-  property var knownDevices: wifi_device?.networks?.values?.filter(n => n.known)
+  property var knownDevices: wifi_device?.networks?.values?.filter(n => n.known && n.name != pendingNetwork)
 
   function onOffWifi() {
     Networking.wifiEnabled = !Networking.wifiEnabled
@@ -23,8 +22,11 @@ Singleton {
     Networking.checkConnectivity();
   }
 
+  // Network we are currently trying to connect to (keeps its row alive)
+  property string pendingNetwork: ""
+
   function listAvailableNetworks() {
-    return wifi_device.networks.values.filter(n => !n.known)
+    return wifi_device.networks.values.filter(n => !n.known || n.name === pendingNetwork)
   }
 
   function change_scanning_state() {
@@ -52,6 +54,8 @@ Singleton {
       network.disconnect();
       return;
     }
+
+    pendingNetwork = network.name
 
     if (requirePsk(network)) {
       // TODO if it fails dont store password!
