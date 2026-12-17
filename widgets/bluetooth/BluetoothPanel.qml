@@ -71,7 +71,7 @@ MultiOptionPanel {
   }
 
   Rectangle {
-    z: 100
+    z: 1
     anchors.leftMargin: -3
     anchors.rightMargin: -3
 
@@ -84,11 +84,11 @@ MultiOptionPanel {
     Layout.preferredHeight: bluetoothList.height
 
     ListView {
+      id: bluetoothList
       z: -1
       leftMargin: 4
       topMargin: 4
       bottomMargin: 9
-      id: bluetoothList
       width: parent.width - 4
       height: Math.min(contentHeight, 300)
       clip: true
