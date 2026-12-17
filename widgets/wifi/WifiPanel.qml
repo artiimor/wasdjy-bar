@@ -17,63 +17,10 @@ MultiOptionPanel {
     clickFunction: function() { Wifi.change_scanning_state() }
   }
 
-  // TODO repeated code. Extract to common component
-  Repeater {
-    model: ScriptModel { values: Wifi.knownDevices }
-
-    ColumnLayout {
-      id: entry
-      property bool showButtons: false
-      required property var modelData
-      width: ListView.view.width
-      spacing: 4
-      // fix for overlap
-      Layout.topMargin: -3
-      Layout.bottomMargin: 3
-
-
-      Rectangle {
-        anchors.fill: parent
-        color: "transparent"
-        border.color: entry.showButtons? Theme.ui.border : "transparent"
-        border.width: 1
-        anchors.leftMargin: -3
-        anchors.rightMargin: -3
-        anchors.bottomMargin: -10
-        radius: Panel.globalRadius
-        z: 1
-      }
-
-      SelectableRectangle {
-        Layout.leftMargin: 4
-        Layout.rightMargin: 4
-        text1: modelData.connected ? "\uf0c1" : ""
-        text2: modelData.name
-        // Meter la señal
-        // text3: BluetoothService.getBatteryLevelText(modelData)
-        clickFunction: function() { entry.showButtons = !entry.showButtons }
-      }
-
-      RowLayout {
-        visible: entry.showButtons
-        SimpleSelectableRectangle {
-          Layout.fillWidth: true
-
-          Layout.leftMargin: 4
-          Layout.rightMargin: 2
-          text: "Forget"
-          clickFunction: function() { modelData.forget() }
-        }
-
-        SimpleSelectableRectangle {
-          Layout.fillWidth: true
-          Layout.leftMargin: 2
-          Layout.rightMargin: 4
-          text: modelData.connected? "Disconnect" : "Connect"
-          clickFunction: function() { modelData.connected? modelData.disconnect() : modelData.connect() }
-        }
-      }
-    }
+  KnownDevicesList {
+    devices: Wifi.knownDevices
+    subtitleFunction: function(device) { return Wifi.getIconBasedOnSignalStrength(device.signalStrength) }
+    toggleFunction: function(device) { device.connected ? device.disconnect() : device.connect() }
   }
 
   Rectangle {

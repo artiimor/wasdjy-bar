@@ -1,0 +1,66 @@
+import Quickshell
+import QtQuick
+import QtQuick.Layouts
+import qs.components
+import qs.config
+
+Repeater {
+  id: root
+  property var devices: []
+  property var subtitleFunction: function(device) { return; }
+  property var toggleFunction: function(device) { return; }
+
+  model: ScriptModel { values: root.devices }
+
+  ColumnLayout {
+    id: entry
+    property bool showButtons: false
+    required property var modelData
+    width: ListView.view.width
+    spacing: 4
+
+    // fix for overlap
+    Layout.topMargin: -3
+    Layout.bottomMargin: 3
+
+    Rectangle {
+      anchors.fill: parent
+      color: "transparent"
+      border.color: entry.showButtons ? Theme.ui.border : "transparent"
+      border.width: 1
+      anchors.leftMargin: -3
+      anchors.rightMargin: -3
+      anchors.bottomMargin: -10
+      radius: Panel.globalRadius
+      z: 1
+    }
+
+    SelectableRectangle {
+      Layout.leftMargin: 4
+      Layout.rightMargin: 4
+      text1: entry.modelData.connected ? "" : ""
+      text2: entry.modelData.name
+      text3: root.subtitleFunction(entry.modelData)
+      clickFunction: function() { entry.showButtons = !entry.showButtons }
+    }
+
+    RowLayout {
+      visible: entry.showButtons
+      SimpleSelectableRectangle {
+        Layout.fillWidth: true
+        Layout.leftMargin: 4
+        Layout.rightMargin: 2
+        text: "Forget"
+        clickFunction: function() { entry.modelData.forget() }
+      }
+
+      SimpleSelectableRectangle {
+        Layout.fillWidth: true
+        Layout.leftMargin: 2
+        Layout.rightMargin: 4
+        text: entry.modelData.connected ? "Disconnect" : "Connect"
+        clickFunction: function() { root.toggleFunction(entry.modelData) }
+      }
+    }
+  }
+}
