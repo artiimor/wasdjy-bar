@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import qs.services
 import QtQuick.Controls
 import qs.components
+import qs.config
 
 MultiOptionPanel {
   visible_name: "bluetooth"
@@ -17,12 +18,46 @@ MultiOptionPanel {
   Repeater {
     model: ScriptModel { values: BluetoothService.paired_devices }
 
-    SelectableRectangle {
+    ColumnLayout {
+      id: entry
+      property bool showButtons: false
       required property var modelData
-      text1: modelData.connected ? "\uf0c1" : ""
-      text2: modelData.name
-      text3: BluetoothService.getBatteryLevelText(modelData)
-      clickFunction: function() { BluetoothService.toggleDevice(modelData) }
+      width: ListView.view.width
+      spacing: 4
+
+      Rectangle {
+        anchors.fill: parent
+        color: "transparent"
+        border.color: entry.showButtons? Theme.ui.border : "transparent"
+        border.width: 1
+        anchors.leftMargin: -3
+        anchors.rightMargin: -3
+        anchors.bottomMargin: -10
+        radius: Panel.globalRadius
+        z: 1
+      }
+
+      SelectableRectangle {
+        text1: modelData.connected ? "\uf0c1" : ""
+        text2: modelData.name
+        text3: BluetoothService.getBatteryLevelText(modelData)
+        clickFunction: function() { entry.showButtons = !entry.showButtons }
+      }
+
+      RowLayout {
+        visible: entry.showButtons
+        SimpleSelectableRectangle {
+          Layout.fillWidth: true
+          text: "Forget"
+          clickFunction: function() { modelData.forget() }
+        }
+
+        SimpleSelectableRectangle {
+          Layout.fillWidth: true
+          text: modelData.connected? "Disconnect" : "Connect"
+          clickFunction: function() { BluetoothService.toggleDevice(modelData) }
+        }
+      }
     }
   }
 
