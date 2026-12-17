@@ -59,13 +59,33 @@ Singleton {
       return;
     }
 
-    if (network.known) {
-      network.connect();
-      return;
-    }
+    network.connect();
   }
 
   function getNetworkSecurityType(network) {
     return WifiSecurityType.toString(network.security);
   }
+
+  function compareNetworkSignalStrength(networkA, networkB) {
+    return networkB.signalStrength - networkA.signalStrength;
+  }
+
+  function getIconBasedOnSignalStrength(signalStrength) {
+    if (signalStrength === 0 || signalStrength === undefined) {
+      return "\u{f092f}";
+    } else if (signalStrength <= 0.25) {
+      return "\u{f091f}";
+    } else if (signalStrength > 0.25 && 
+               signalStrength <= 0.5) {
+      return "\u{f0922}";
+    } else if (signalStrength > 0.5 &&
+               signalStrength <= 0.75) {
+      return "\u{f0925}";
+    } else {
+      return "\u{f0928}";
+    }
+ 
+    return "\u{f05a9}"
+  }
+
 }

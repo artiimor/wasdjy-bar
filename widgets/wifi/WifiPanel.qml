@@ -9,6 +9,8 @@ MultiOptionPanel {
   visible_name: "wifi"
   enabledCheck: Wifi.wifi_enabled
   changingFunction: function() { Wifi.onOffWifi() }
+  customWidth: 380
+
   SelectableRectangle {
     text1: Wifi.scannerEnabled ? "Stop scanner" : "Start scanner"
     clickFunction: function() { Wifi.change_scanning_state() }
@@ -20,7 +22,7 @@ MultiOptionPanel {
     Layout.preferredHeight: Math.min(contentHeight, 300)
     clip: true
     spacing: 8
-    model: ScriptModel { values: Wifi.wifi_device?.networks.values ?? [] }
+    model: ScriptModel { values: [...Wifi.wifi_device?.networks.values].sort(Wifi.compareNetworkSignalStrength) ?? [] }
     ScrollBar.vertical: ScrollBar {
       policy: ScrollBar.AsNeeded
     }
@@ -34,7 +36,7 @@ MultiOptionPanel {
 
       SelectableRectangle {
         text1: modelData.connected? "\uf0c1" : ""
-        text2: modelData.name
+        text2: modelData.name + " | " + Wifi.getIconBasedOnSignalStrength(modelData.signalStrength)
         text3: Wifi.getNetworkSecurityType(modelData);
         clickFunction: function() {
           if (Wifi.requirePsk(entry.modelData)) {
