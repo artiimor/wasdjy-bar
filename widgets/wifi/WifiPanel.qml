@@ -89,6 +89,7 @@ MultiOptionPanel {
 
             function fail() {
               failed = true
+              clear()
               shakeAnim.restart()
             }
 
@@ -155,14 +156,12 @@ MultiOptionPanel {
 
           Connections { // This little fucker is a listener
             target: entry.modelData
-            // commented for development
 
             function onConnectedChanged() {
               if (entry.modelData.connected) Wifi.pendingNetwork = ""
             }
 
             function onConnectionFailed(reason) {
-              // keep pendingNetwork so the password field stays visible
               passwordField.fail()
               if (reason === ConnectionFailReason.NoSecrets) {
                 entry.modelData.forget()
