@@ -48,12 +48,17 @@ MultiOptionPanel {
         visible: entry.showButtons
         SimpleSelectableRectangle {
           Layout.fillWidth: true
+
+          Layout.leftMargin: 4
+          Layout.rightMargin: 2
           text: "Forget"
           clickFunction: function() { modelData.forget() }
         }
 
         SimpleSelectableRectangle {
           Layout.fillWidth: true
+          Layout.leftMargin: 2
+          Layout.rightMargin: 4
           text: modelData.connected? "Disconnect" : "Connect"
           clickFunction: function() { BluetoothService.toggleDevice(modelData) }
         }
