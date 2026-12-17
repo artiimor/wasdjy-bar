@@ -4,6 +4,7 @@ import qs.config
 import qs.services
 
 Rectangle {
+  default property alias content: row.data
   property string text1;
   property string text2;
   property string text3;

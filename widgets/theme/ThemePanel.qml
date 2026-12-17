@@ -113,12 +113,6 @@ MultiOptionPanel {
           }
         }
       }
-
-      MouseArea {
-        anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
-        onClicked: Theme.changeTheme(entry.jsonData.dir)
-      }
     }
   }
 }
