@@ -13,6 +13,7 @@ Singleton {
   property var wifi_connected_network: wifi_device?.networks.values.find(n => n.connected)
   // scanning devices or not. Can change with below function
   property var scannerEnabled: wifi_device?.scannerEnabled
+  property var knownDevices: wifi_device?.networks?.values?.filter(n => n.known)
 
   function onOffWifi() {
     Networking.wifiEnabled = !Networking.wifiEnabled
@@ -22,8 +23,8 @@ Singleton {
     Networking.checkConnectivity();
   }
 
-  function list_available_networks() {
-    wifi_device.networks.values
+  function listAvailableNetworks() {
+    return wifi_device.networks.values.filter(n => !n.known)
   }
 
   function change_scanning_state() {
@@ -47,15 +48,14 @@ Singleton {
   }
 
   function connectToNetwork(network, psk) {
-    // TODO separate in two functions
-    if (requirePsk(network)) {
-      // TODO if it fails dont store password!
-      network.connectWithPsk(psk);
+    if (network.connected) {
+      network.disconnect();
       return;
     }
 
-    if (network.connected) {
-      network.disconnect();
+    if (requirePsk(network)) {
+      // TODO if it fails dont store password!
+      network.connectWithPsk(psk);
       return;
     }
 

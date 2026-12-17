@@ -16,13 +16,25 @@ MultiOptionPanel {
     clickFunction: function() { Wifi.change_scanning_state() }
   }
 
+  Repeater {
+    model: ScriptModel { values: Wifi.knownDevices }
+
+    SelectableRectangle {
+      required property var modelData
+      text1: modelData.connected ? "\uf0c1" : ""
+      text2: modelData.name
+      text3: BluetoothService.getBatteryLevelText(modelData)
+      clickFunction: function() { Wifi.connectToNetwork(modelData, "") }
+    }
+  }
+
   ListView {
     id: networkList
     Layout.fillWidth: true
     Layout.preferredHeight: Math.min(contentHeight, 300)
     clip: true
     spacing: 8
-    model: ScriptModel { values: [...Wifi.wifi_device?.networks.values].sort(Wifi.compareNetworkSignalStrength) ?? [] }
+    model: ScriptModel { values: Wifi.listAvailableNetworks() ?? [] }
     ScrollBar.vertical: ScrollBar {
       policy: ScrollBar.AsNeeded
     }
