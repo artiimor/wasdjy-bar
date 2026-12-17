@@ -24,6 +24,10 @@ MultiOptionPanel {
       required property var modelData
       width: ListView.view.width
       spacing: 4
+      // fix for overlap
+      Layout.topMargin: -3
+      Layout.bottomMargin: 3
+
 
       Rectangle {
         anchors.fill: parent
@@ -66,29 +70,48 @@ MultiOptionPanel {
     }
   }
 
-  ListView {
-    id: bluetoothList
+  Rectangle {
+    z: 100
+    anchors.leftMargin: -3
+    anchors.rightMargin: -3
+
     Layout.fillWidth: true
-    Layout.preferredHeight: Math.min(contentHeight, 300)
-    clip: true
-    spacing: 8
-    model: ScriptModel{ values: BluetoothService.discovered_devices }
-    ScrollBar.vertical: ScrollBar {
-      policy: ScrollBar.AsNeeded
-    }
+    color: "transparent"
+    border.color: Theme.ui.border
+    border.width: 1
+    anchors.left: parent.left
+    anchors.right: parent.right
+    Layout.preferredHeight: bluetoothList.height
 
-    delegate: ColumnLayout {
-      id: entry
-      required property var modelData
-      width: ListView.view.width
-      spacing: 4
+    ListView {
+      z: -1
+      leftMargin: 4
+      topMargin: 4
+      bottomMargin: 9
+      id: bluetoothList
+      width: parent.width - 4
+      height: Math.min(contentHeight, 300)
+      clip: true
+      spacing: 8
 
-      SelectableRectangle {
-        text1: modelData.connected? "\uf0c1" : ""
-        text2: modelData.name
-        text3: BluetoothService.getBatteryLevelText(modelData)
-        clickFunction: function() {
-          BluetoothService.toggleDevice(entry.modelData)
+      model: ScriptModel{ values: BluetoothService.discovered_devices }
+      ScrollBar.vertical: ScrollBar {
+        policy: ScrollBar.AsNeeded
+      }
+
+      delegate: ColumnLayout {
+        id: entry
+        required property var modelData
+        width: ListView.view.width
+        spacing: 4
+
+        SelectableRectangle {
+          text1: modelData.connected? "\uf0c1" : ""
+          text2: modelData.name
+          text3: BluetoothService.getBatteryLevelText(modelData)
+          clickFunction: function() {
+            BluetoothService.toggleDevice(entry.modelData)
+          }
         }
       }
     }
