@@ -64,6 +64,27 @@ MultiOptionPanel {
             BluetoothService.toggleDevice(entry.modelData)
           }
         }
+
+
+
+        Text {
+          Layout.leftMargin: 20
+          Layout.preferredWidth: 310
+          visible: entry.modelData.pairing
+          text: "Pairing"
+          color: Theme.ui.fg ?? ""
+        }
+
+
+      // Bluez do that but i will test in the future
+      //   Connections { // This little fucker is a listener
+      //   target: entry.modelData
+
+      //   function onPairedChanged() {
+      //     if (entry.modelData.paired && !entry.modelData.connected)
+      //       entry.modelData.connect()
+      //     }
+      //  }
       }
     }
   }
