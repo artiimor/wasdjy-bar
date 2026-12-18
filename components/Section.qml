@@ -2,7 +2,6 @@ import QtQuick;
 import Quickshell
 import qs.services
 
-// TODO add shared functionality
 Item {
   property var visible_name: ""
   property var controlSection: false
