@@ -98,8 +98,8 @@ ShellRoot {
       implicitHeight: screen.height
       anchors { top: true; left: true; right: true }
       color: "transparent"
-      margins.top: 10
-      exclusiveZone: 30
+      margins.top: 0
+      exclusiveZone: 40
       mask: Region {
         Region { item: workspacesPill }
         Region { item: centerPill }
@@ -108,6 +108,7 @@ ShellRoot {
       Pill {
         id: workspacesPill
         anchors.top: parent.top
+        anchors.topMargin: 10
         anchors.leftMargin: 5
         anchors.left: parent.left
         border.width: 1
@@ -117,14 +118,17 @@ ShellRoot {
         }
       }
     
+      NotchShape {
+        target: centerPill
+      }
+
       Pill {
         id: centerPill
         anchors.top: parent.top
         anchors.horizontalCenter: parent.horizontalCenter
-        border.width: 1
-        border.color: Theme.ui.accent ?? ""
-    
-    
+        color: "transparent"
+        border.width: 0
+
         Launcher {
           id: launcher
           visible_name: "launcher"
