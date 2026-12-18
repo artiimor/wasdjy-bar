@@ -4,7 +4,6 @@ import qs.config
 import qs.services
 
 Text {
-  // TODO remove repeated code
   property var visible_name: ""
   visible: getVisibility()
 
@@ -13,7 +12,6 @@ Text {
 
     anchors.fill: parent
   }
-
 
   function getVisibility() {
     return Panel.sectionFor(QsWindow.window?.screen?.name) === visible_name;
