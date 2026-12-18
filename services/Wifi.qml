@@ -58,7 +58,6 @@ Singleton {
     pendingNetwork = network.name
 
     if (requirePsk(network)) {
-      // TODO if it fails dont store password!
       network.connectWithPsk(psk);
       return;
     }
