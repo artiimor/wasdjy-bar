@@ -14,7 +14,6 @@ Singleton {
   }
 
   function changeDiscoverState() {
-
     const on = !Bluetooth.defaultAdapter.discovering
     Bluetooth.defaultAdapter.discovering = on
     Bluetooth.defaultAdapter.pairable = on
@@ -26,6 +25,8 @@ Singleton {
     } else if (!device.paired) {
         device.trusted = true
         device.pair()
+        // Not needed to connect. Bluez autoconnect if the trusted device requests it but it need to be installed
+        // its auto installed in wasdjy tho
       } else {
         device.connect()
     }
