@@ -1,5 +1,6 @@
 import Quickshell
 import QtQuick
+import QtQuick.Layouts
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import Quickshell.Services.Pam
@@ -111,8 +112,9 @@ ShellRoot {
         anchors.left: parent.left
         border.width: 1
         border.color: Theme.ui.accent ?? ""
-        height: centerPill.height
-        Workspaces {}
+        extraHeight: 5
+        Workspaces {
+        }
       }
     
       Pill {
