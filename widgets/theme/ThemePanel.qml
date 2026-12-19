@@ -22,7 +22,7 @@ MultiOptionPanel {
       event.accepted = true;
     }
     if (event.key == Qt.Key_L) {
-      themeList.currentIndex = Math.min(themeList.count + 1, themeList.currentIndex + 1)
+      themeList.currentIndex = Math.min(themeList.count - 1, themeList.currentIndex + 1)
       event.accepted = true;
     }
     if (event.key == Qt.Key_Return) {
