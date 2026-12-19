@@ -8,18 +8,15 @@ Shape {
   required property Item target
   property color fillColor: Theme.ui.bg ?? "transparent"
   property color strokeColor: Theme.ui.accent ?? "transparent"
-  property real flare: Panel.globalRadius
 
-  readonly property real w: target.width
-  readonly property real h: target.height + 1
-  readonly property real r: Math.min(Panel.globalRadius, h / 2, w / 2)
-  readonly property real f: Math.min(flare, h / 2)
+  readonly property real pillWidth: target.width
+  readonly property real shapeHeight: target.height
+  readonly property real cornerRadius: Panel.globalRadius
+  readonly property real flareRadius: Panel.globalRadius * 1.3
 
-  x: target.x - f
+  x: target.x - flareRadius
   y: target.y - 1
-  width: w + 2 * f
-  height: h
-  preferredRendererType: Shape.CurveRenderer
+  preferredRendererType: Shape.CurveRenderer // Do not have weird pixels
 
   ShapePath {
     fillColor: root.fillColor
@@ -27,29 +24,54 @@ Shape {
     strokeWidth: 1
 
     // coordinates relative to the pill's top-left, shifted by the flare
+    // will paint from there Clockwise
+    // Draw top line from left to right
     startX: 0; startY: 0
-    PathLine { x: root.w + 2 * root.f; y: 0 }
+    // Top horizontal line
+    PathLine { x: root.pillWidth + 2 * root.flareRadius; y: 0 }
+
+    // Draw first top right circle
     PathArc {
-      x: root.w + root.f; y: root.f
-      radiusX: root.f; radiusY: root.f
+      x: root.pillWidth + root.flareRadius + 1
+      y: root.flareRadius
+      radiusX: root.flareRadius
+      radiusY: root.flareRadius
       direction: PathArc.Counterclockwise
     }
-    PathLine { x: root.w + root.f; y: root.h - root.r }
+
+    // Draw right vertical line
+    PathLine { x: root.pillWidth + root.flareRadius; y: root.shapeHeight - root.cornerRadius }
+
+    // draw bottom right circle
     PathArc {
-      x: root.w + root.f - root.r; y: root.h
-      radiusX: root.r; radiusY: root.r
+      x: root.pillWidth + root.flareRadius - root.cornerRadius
+      y: root.shapeHeight
+      radiusX: root.cornerRadius
+      radiusY: root.cornerRadius
       direction: PathArc.Clockwise
     }
-    PathLine { x: root.f + root.r; y: root.h }
+
+    // Draw bottom line
+    PathLine { x: root.flareRadius + root.cornerRadius; y: root.shapeHeight }
+
+    // Draw bottom left circle
     PathArc {
-      x: root.f; y: root.h - root.r
-      radiusX: root.r; radiusY: root.r
+      x: root.flareRadius
+      y: root.shapeHeight - root.cornerRadius
+      radiusX: root.cornerRadius
+      radiusY: root.cornerRadius
       direction: PathArc.Clockwise
     }
-    PathLine { x: root.f; y: root.f }
+
+    // Draw left vertical line
+    PathLine { x: root.flareRadius; y: root.flareRadius }
+
+    // Draw top left circle
     PathArc {
-      x: 0; y: 0
-      radiusX: root.f; radiusY: root.f
+      x: 0
+      y: 0
+      radiusX: root.flareRadius
+      radiusY: root.flareRadius
       direction: PathArc.Counterclockwise
     }
   }
