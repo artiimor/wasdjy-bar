@@ -117,7 +117,7 @@ ShellRoot {
         Workspaces {
         }
       }
-    
+
       NotchShape {
         target: centerPill
       }
