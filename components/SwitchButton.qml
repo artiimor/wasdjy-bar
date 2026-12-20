@@ -11,6 +11,7 @@ Switch {
   checked: enabledCheck
   onClicked: changingFunction()
   contentItem: Text {
+    font.pointSize: Theme.fontSize
     text: sw.text
     color: Theme.ui.fg ?? "white"
     leftPadding: sw.indicator.width + 8
@@ -18,14 +19,14 @@ Switch {
   }
 
   indicator: Rectangle {
-    implicitWidth: 38; implicitHeight: 22; radius: 11
+    implicitWidth: Theme.s(38); implicitHeight: Theme.s(22); radius: Theme.s(11)
     color: sw.checked ? Theme.ui.accent ?? "" : Theme.ui.surface ?? ""
     border.color: Theme.ui.border ?? "white"
     Behavior on color { ColorAnimation { duration: 120 } }
     Rectangle {
-      width: 18
-      height: 18
-      radius: 9
+      width: Theme.s(18)
+      height: Theme.s(18)
+      radius: Theme.s(9)
       y: 2
       x: sw.checked ? parent.width - width - 2 : 2
       color: Theme.ui.fg ?? ""

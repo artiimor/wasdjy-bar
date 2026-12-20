@@ -4,6 +4,7 @@ import qs.config
 import qs.services
 
 Text {
+  font.pointSize: Theme.fontSize
   property var visible_name: ""
   visible: getVisibility()
 

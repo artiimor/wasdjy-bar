@@ -5,7 +5,7 @@ import qs.services
 
 Rectangle {
   default property alias content: holder.data
-  property int extraHeight: 10
+  property int extraHeight: Theme.s(10)
 
   // animation
   clip: true
@@ -20,13 +20,13 @@ Rectangle {
   }
 
   color: Theme.ui.bg ?? ""
-  implicitWidth: holder.implicitWidth + 10
+  implicitWidth: holder.implicitWidth + Theme.s(10)
   implicitHeight: holder.implicitHeight + extraHeight
   radius: Panel.globalRadius // Math.min(height / 2, 15)
 
   RowLayout {
     id: holder
     anchors.centerIn: parent
-    spacing: 15
+    spacing: Theme.s(15)
   }
 }

@@ -6,10 +6,10 @@ import qs.services
 Item {
   default property alias content: background.data
   property var visible_name: ""
-  property int customWidth: 300
+  property int customWidth: Theme.s(300)
 
   implicitWidth: customWidth
-  implicitHeight: 120
+  implicitHeight: Theme.s(120)
   visible: getVisibility()
 
   Rectangle {

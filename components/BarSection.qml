@@ -9,6 +9,7 @@ RowLayout {
   property string section_color: ""
 
   Text {
+    font.pointSize: Theme.fontSize
     text: root.icon
     visible: root.icon !== ""
     color: root.section_color
@@ -16,6 +17,7 @@ RowLayout {
   }
 
   Text {
+    font.pointSize: Theme.fontSize
     text: root.text
     visible: root.text !== ""
     color: root.section_color

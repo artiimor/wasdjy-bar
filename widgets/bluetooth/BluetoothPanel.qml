@@ -23,9 +23,9 @@ MultiOptionPanel {
 
   Rectangle {
     z: 1
-    anchors.leftMargin: -3
-    anchors.rightMargin: -3
-
+    anchors.leftMargin: Theme.s(-3)
+    anchors.rightMargin: Theme.s(-3)
+    radius: Panel.globalRadius
     Layout.fillWidth: true
     color: "transparent"
     border.color: Theme.ui.border
@@ -37,13 +37,13 @@ MultiOptionPanel {
     ListView {
       id: bluetoothList
       z: -1
-      leftMargin: 4
-      topMargin: 4
-      bottomMargin: 9
+      leftMargin: Theme.s(4)
+      topMargin: Theme.s(4)
+      bottomMargin: Theme.s(9)
       width: parent.width - 4
       height: Math.min(contentHeight, 300)
       clip: true
-      spacing: 8
+      spacing: Theme.s(8)
 
       model: ScriptModel{ values: BluetoothService.discovered_devices }
       ScrollBar.vertical: ScrollBar {
@@ -54,7 +54,7 @@ MultiOptionPanel {
         id: entry
         required property var modelData
         width: ListView.view.width
-        spacing: 4
+        spacing: Theme.s(4)
 
         SelectableRectangle {
           text1: modelData.connected? "\uf0c1" : ""
@@ -68,8 +68,9 @@ MultiOptionPanel {
 
 
         Text {
-          Layout.leftMargin: 20
-          Layout.preferredWidth: 310
+          font.pointSize: Theme.fontSize
+          Layout.leftMargin: Theme.s(20)
+          Layout.preferredWidth: Theme.s(310)
           visible: entry.modelData.pairing
           text: "Pairing"
           color: Theme.ui.fg ?? ""
