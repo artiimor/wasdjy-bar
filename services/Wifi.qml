@@ -24,6 +24,8 @@ Singleton {
 
   // Network we are currently trying to connect to (keeps its row alive)
   property string pendingNetwork: ""
+  // Network whose password field is open
+  property string selectedNetwork: ""
 
   function listAvailableNetworks() {
     return wifi_device.networks.values.filter(n => !n.known || n.name === pendingNetwork)

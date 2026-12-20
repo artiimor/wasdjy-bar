@@ -58,21 +58,17 @@ MultiOptionPanel {
         required property var modelData
         width: ListView.view.width
         spacing: Theme.s(4)
-        property bool showPassword: entry.modelData.name === Wifi.pendingNetwork
+        property bool showPassword: entry.modelData.name === Wifi.selectedNetwork
   
         SelectableRectangle {
           text1: modelData.connected? "\uf0c1" : ""
           text2: modelData.name + " | " + Wifi.getIconBasedOnSignalStrength(modelData.signalStrength)
-          text3: Wifi.getNetworkSecurityType(modelData);
+          text3: modelData.state === ConnectionState.Connecting ? "Pairing..." : Wifi.getNetworkSecurityType(modelData);
           Layout.leftMargin: Theme.s(4)
           clickFunction: function() {
             if (Wifi.requirePsk(entry.modelData)) {
-              entry.showPassword = !entry.showPassword
-              if (entry.showPassword) {
-                passwordField.forceActiveFocus()
-              }
+              Wifi.selectedNetwork = entry.showPassword ? "" : entry.modelData.name
             } else {
-              // TODO NO. Queremos darle al boton de conectar imagino
               Wifi.connectToNetwork(entry.modelData, "")
             }
           }
@@ -97,6 +93,8 @@ MultiOptionPanel {
 
             onTextChanged: failed = false
 
+            onVisibleChanged: if (visible) Qt.callLater(forceActiveFocus)
+
             SequentialAnimation {
               id: shakeAnim
               NumberAnimation { target: shake; property: "x"; to: -8; duration: 50 }
@@ -120,6 +118,7 @@ MultiOptionPanel {
               Behavior on border.color { ColorAnimation { duration: 150 } }
             }
             onAccepted: {
+              if (text.length === 0) return
               Wifi.connectToNetwork(entry.modelData, text)
             }
           }
@@ -160,7 +159,11 @@ MultiOptionPanel {
             target: entry.modelData
 
             function onConnectedChanged() {
-              if (entry.modelData.connected) Wifi.pendingNetwork = ""
+              if (entry.modelData.connected) {
+                Wifi.pendingNetwork = ""
+                Wifi.selectedNetwork = ""
+                passwordField.clear()
+              }
             }
 
             function onConnectionFailed(reason) {
