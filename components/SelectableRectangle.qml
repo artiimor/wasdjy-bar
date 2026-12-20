@@ -16,7 +16,7 @@ Rectangle {
   Layout.fillWidth: true
   implicitHeight: row.implicitHeight + Theme.s(21)
 
-  color: (mouse.hovered || selected)? Theme.ui.launcherSel ?? "" : Theme.ui.launcherBg ?? ""
+  color: (mouse.hovered || selected)? Theme.ui.launcherSel ?? "" : Theme.ui.bg ?? ""
   radius: Panel.globalRadius
 
   HoverHandler {
