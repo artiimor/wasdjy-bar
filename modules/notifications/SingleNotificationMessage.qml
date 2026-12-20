@@ -11,7 +11,7 @@ Section {
 
   RowLayout {
     id: row
-    spacing: 12
+    spacing: Theme.s(12)
 
     BarSection {
       text: Notification.message

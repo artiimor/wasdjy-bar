@@ -99,7 +99,7 @@ ShellRoot {
       anchors { top: true; left: true; right: true }
       color: "transparent"
       margins.top: 0
-      exclusiveZone: 40
+      exclusiveZone: Theme.s(40)
       mask: Region {
         Region { item: workspacesPill }
         Region { item: centerPill }
@@ -108,12 +108,12 @@ ShellRoot {
       Pill {
         id: workspacesPill
         anchors.top: parent.top
-        anchors.topMargin: 3
-        anchors.leftMargin: 5
+        anchors.topMargin: Theme.s(3)
+        anchors.leftMargin: Theme.s(5)
         anchors.left: parent.left
         border.width: 1
         border.color: Theme.ui.accent ?? ""
-        extraHeight: 5
+        extraHeight: Theme.s(5)
         Workspaces {
         }
       }

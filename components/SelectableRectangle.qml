@@ -14,7 +14,7 @@ Rectangle {
   property var hoverFunction;
 
   Layout.fillWidth: true
-  implicitHeight: row.implicitHeight + 21
+  implicitHeight: row.implicitHeight + Theme.s(21)
 
   color: (mouse.hovered || selected)? Theme.ui.launcherSel ?? "" : Theme.ui.launcherBg ?? ""
   radius: Panel.globalRadius
@@ -34,22 +34,25 @@ Rectangle {
   RowLayout {
     id: row
     anchors.fill: parent
-    anchors.leftMargin: 10
-    anchors.rightMargin: 10
-    spacing: 8
+    anchors.leftMargin: Theme.s(10)
+    anchors.rightMargin: Theme.s(10)
+    spacing: Theme.s(8)
 
     Text {
+      font.pointSize: Theme.fontSize
       text: text1 ?? ""
       color: Theme.ui.fg ?? ""
     }
 
     Text {
+      font.pointSize: Theme.fontSize
       Layout.fillWidth: true
       text: text2 ?? ""
       color: Theme.ui.fg ?? ""
     }
 
     Text {
+      font.pointSize: Theme.fontSize
       Layout.fillWidth: true
       text: text3 ?? ""
       color: Theme.ui.fg ?? ""

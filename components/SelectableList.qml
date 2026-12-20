@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import qs.config
 
 ListView {
   id: root
@@ -8,7 +9,7 @@ ListView {
   signal dismissed()
 
   clip: true
-  spacing: 8
+  spacing: Theme.s(8)
   currentIndex: 0
   highlightFollowsCurrentItem: true
   ScrollBar.vertical: ScrollBar {

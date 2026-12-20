@@ -11,7 +11,7 @@ MultiOptionPanel {
   visible_name: "wifi"
   enabledCheck: Wifi.wifi_enabled
   changingFunction: function() { Wifi.onOffWifi() }
-  customWidth: 380
+  customWidth: Theme.s(380)
 
   SelectableRectangle {
     text1: Wifi.scannerEnabled ? "Stop scanner" : "Start scanner"
@@ -26,8 +26,9 @@ MultiOptionPanel {
 
   Rectangle {
     z: 1
-    anchors.leftMargin: -3
-    anchors.rightMargin: -3
+    anchors.leftMargin: Theme.s(-3)
+    anchors.rightMargin: Theme.s(-3)
+    radius: Panel.globalRadius
     Layout.fillWidth: true
     color: "transparent"
     border.color: Theme.ui.border
@@ -39,14 +40,14 @@ MultiOptionPanel {
 
     ListView {
       z: -1
-      leftMargin: 4
-      topMargin: 4
-      bottomMargin: 9
+      leftMargin: Theme.s(4)
+      topMargin: Theme.s(4)
+      bottomMargin: Theme.s(9)
       id: networkList
       width: parent.width - 4
       height: Math.min(contentHeight, 300)
       clip: true
-      spacing: 8
+      spacing: Theme.s(8)
       model: ScriptModel { values: Wifi.listAvailableNetworks() ?? [] }
       ScrollBar.vertical: ScrollBar {
         policy: ScrollBar.AsNeeded
@@ -56,14 +57,14 @@ MultiOptionPanel {
         id: entry
         required property var modelData
         width: ListView.view.width
-        spacing: 4
+        spacing: Theme.s(4)
         property bool showPassword: entry.modelData.name === Wifi.pendingNetwork
   
         SelectableRectangle {
           text1: modelData.connected? "\uf0c1" : ""
           text2: modelData.name + " | " + Wifi.getIconBasedOnSignalStrength(modelData.signalStrength)
           text3: Wifi.getNetworkSecurityType(modelData);
-          Layout.leftMargin: 4
+          Layout.leftMargin: Theme.s(4)
           clickFunction: function() {
             if (Wifi.requirePsk(entry.modelData)) {
               entry.showPassword = !entry.showPassword
@@ -81,6 +82,7 @@ MultiOptionPanel {
           Layout.fillWidth: true
 
           TextField {
+            font.pointSize: Theme.fontSize
             id: passwordField
             property bool passwordMode: true
             property bool failed: false
@@ -104,8 +106,8 @@ MultiOptionPanel {
               NumberAnimation { target: shake; property: "x"; to: 0; duration: 50 }
             }
 
-            Layout.leftMargin: 8
-            Layout.preferredWidth: 310
+            Layout.leftMargin: Theme.s(8)
+            Layout.preferredWidth: Theme.s(310)
             visible: entry.showPassword
             placeholderText: qsTr("Enter password")
             echoMode: passwordMode? TextInput.Password : TextInput.Normal
@@ -125,9 +127,8 @@ MultiOptionPanel {
           Rectangle {
             visible: entry.showPassword
             color: "transparent"
-            
-            Layout.leftMargin: 8
-            Layout.rightMargin: 12
+            Layout.leftMargin: Theme.s(8)
+            Layout.rightMargin: Theme.s(12)
             Layout.fillWidth: true
             implicitHeight: passwordField.height
 
@@ -149,6 +150,7 @@ MultiOptionPanel {
             }
 
             Text {
+              font.pointSize: Theme.fontSize
               text: passwordField.echoMode == TextInput.Password? "\uf06e" : "\uf070"
               color: Theme.ui.fg ?? ""
             }

@@ -11,7 +11,7 @@ Section {
 
   RowLayout {
     id: row
-    spacing: 12
+    spacing: Theme.s(12)
 
     BarSection {
       icon: "\u{F04AE}"
@@ -29,11 +29,12 @@ Section {
 
     Item {
       id: container
-      Layout.preferredWidth: 400
+      Layout.preferredWidth: Theme.s(400)
       Layout.fillHeight: true
       implicitHeight: label.implicitHeight
 
       Text {
+        font.pointSize: Theme.fontSize
         id: label
         text: MprisService.activePlayer != null? MprisService.displayName(MprisService.activePlayer) : "No track reproducing"
         color: Theme.ui.fg ?? ""
@@ -53,7 +54,7 @@ Section {
 
           Rectangle {
             Layout.preferredHeight: Math.min((Cava.values ? Cava.values[index] : 0) / 100 * container.height, container.height)
-            width: 15
+            width: Theme.s(15)
 
             Layout.alignment: Qt.AlignBottom // grow from the bottom
             opacity: 0.1

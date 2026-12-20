@@ -9,7 +9,7 @@ Rectangle {
   property bool selected: false;
 
   Layout.fillWidth: true
-  implicitHeight: label.height + 18
+  implicitHeight: label.height + Theme.s(18)
   border.width: 1
   border.color: Theme.ui.accent2
 
@@ -32,6 +32,7 @@ Rectangle {
   }
 
   Text {
+    font.pointSize: Theme.fontSize
     id: label
     horizontalAlignment: Text.AlignHCenter
     verticalAlignment: Text.AlignVCenter

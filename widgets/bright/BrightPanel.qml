@@ -1,10 +1,11 @@
 import QtQuick
 import qs.components
 import qs.services
+import qs.config
 
 PopUpPanel {
   visible_name: "bright"
-  implicitHeight: 60
+  implicitHeight: Theme.s(60)
 
   property bool first: true
 

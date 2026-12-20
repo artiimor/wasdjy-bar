@@ -6,7 +6,7 @@ import qs.config
 
 Row {
   id: root
-  spacing: 10
+  spacing: Theme.s(10)
   readonly property HyprlandMonitor monitor: Hyprland.monitorFor(QsWindow.window?.screen)
 
   Repeater {
@@ -14,12 +14,13 @@ Row {
     ColumnLayout {
       id: row
       anchors.margins: 16
-      spacing: 8
-      Layout.preferredWidth: 14
-      Layout.preferredHeight: 10
+      spacing: Theme.s(8)
+      Layout.preferredWidth: Theme.s(14)
+      Layout.preferredHeight: Theme.s(10)
       required property HyprlandWorkspace modelData
 
       Text {
+        font.pointSize: Theme.fontSize
         id: text
         text: modelData.id % 10
         color: modelData.focused ?  Theme.ui.accent ?? "" : Theme.ui.fg ?? ""
@@ -34,7 +35,7 @@ Row {
         color: modelData.focused ?  Theme.ui.accent ?? "" : Theme.ui.fg ?? ""
         width: text.width
         height: 1
-        Layout.topMargin: -15
+        Layout.topMargin: Theme.s(-15)
       }
     }
   }

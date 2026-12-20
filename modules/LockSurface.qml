@@ -63,7 +63,7 @@ Item {
     text: Qt.formatTime(clock.date, "HH:mm")
     color: root.cAccent
     font.family: root.fontFamily
-    font.pixelSize: 110
+    font.pixelSize: Theme.s(110)
     font.bold: true
     layer.enabled: true
     layer.effect: shadow
@@ -77,7 +77,7 @@ Item {
     text: clock.date.toLocaleDateString(Qt.locale(), "dddd, d 'de' MMMM")
     color: root.cMuted
     font.family: root.fontFamily
-    font.pixelSize: 20
+    font.pixelSize: Theme.s(20)
   }
 
   // User
@@ -85,19 +85,19 @@ Item {
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.verticalCenter: parent.verticalCenter
     anchors.verticalCenterOffset: -15
-    spacing: 8
+    spacing: Theme.s(8)
 
     Text {
       text: "󰀄"
       color: root.cFg
       font.family: Theme.iconFont
-      font.pixelSize: 16
+      font.pixelSize: Theme.s(16)
     }
     Text {
       text: Quickshell.env("USER")
       color: root.cFg
       font.family: Theme.textFont
-      font.pixelSize: 16
+      font.pixelSize: Theme.s(16)
       font.bold: true
     }
   }
@@ -108,8 +108,8 @@ Item {
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.verticalCenter: parent.verticalCenter
     anchors.verticalCenterOffset: 40
-    width: 300
-    height: 50
+    width: Theme.s(300)
+    height: Theme.s(50)
     radius: root.fieldRadius
 
     gradient: Gradient {
@@ -135,13 +135,13 @@ Item {
 
       Row {
         anchors.centerIn: parent
-        spacing: 8
+        spacing: Theme.s(8)
         Repeater {
           model: input.text.length
           Rectangle {
-            width: 10
-            height: 10
-            radius: 5
+            width: Theme.s(10)
+            height: Theme.s(10)
+            radius: Theme.s(5)
             color: root.cFg
           }
         }
@@ -154,12 +154,13 @@ Item {
                           : "Contraseña..."
         color: root.failed ? root.cRed : root.cMuted
         font.family: root.fontFamily
-        font.pixelSize: 14
+        font.pixelSize: Theme.s(14)
         font.italic: root.failed
       }
     }
 
     TextInput {
+      font.pointSize: Theme.fontSize
       id: input
       anchors.fill: parent
       opacity: 0

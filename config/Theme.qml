@@ -7,6 +7,11 @@ Singleton {
   id: root
   property var ui: ({})
 
+  // Global UI scale: 1.0 = original size. Change this to resize everything.
+  readonly property real scale: 1.1
+  readonly property real fontSize: Qt.application.font.pointSize * scale
+  function s(v) { return Math.round(v * scale) }
+
   readonly property string textFont: "Monaco"
   readonly property string iconFont: "JetBrainsMono Nerd Font"
   property var allThemesDataJson: []

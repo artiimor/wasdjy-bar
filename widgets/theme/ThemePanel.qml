@@ -7,7 +7,7 @@ import qs.services
 
 MultiOptionPanel {
   visible_name: "themes"
-  customWidth: 1200
+  customWidth: Theme.s(1200)
 
   onVisibleChanged: if (visible) themeList.forceActiveFocus()
   function closeThemeSelector(){
@@ -37,10 +37,10 @@ MultiOptionPanel {
   ListView {
     id: themeList
     Layout.fillWidth: true
-    Layout.preferredHeight: 190
+    Layout.preferredHeight: Theme.s(190)
     orientation: ListView.Horizontal
     clip: true
-    spacing: 8
+    spacing: Theme.s(8)
     currentIndex: 0
     highlightFollowsCurrentItem: true
     focus: true
@@ -57,7 +57,7 @@ MultiOptionPanel {
       property var jsonData: JSON.parse(modelData)
       text1: ""
 
-      width: content.implicitWidth + 24
+      width: content.implicitWidth + Theme.s(24)
       height: ListView.view.height
       selected: entry.ListView.isCurrentItem
       hoverFunction: function() { themeList.currentIndex = entry.index }
@@ -66,13 +66,13 @@ MultiOptionPanel {
       Column {
         id: content
         anchors.centerIn: parent
-        spacing: 6
+        spacing: Theme.s(6)
 
         Image {
           anchors.horizontalCenter: parent.horizontalCenter
           visible: source != ""
-          width: 220
-          height: 124
+          width: Theme.s(220)
+          height: Theme.s(124)
           source: entry.jsonData.image ? "file://" + entry.jsonData.image : ""
           fillMode: Image.PreserveAspectCrop
           sourceSize.width: 440
@@ -80,6 +80,7 @@ MultiOptionPanel {
         }
 
         Text {
+          font.pointSize: Theme.fontSize
           anchors.horizontalCenter: parent.horizontalCenter
           text: entry.jsonData.name
           color: Theme.ui.fg ?? ""
@@ -87,8 +88,8 @@ MultiOptionPanel {
 
         Rectangle {
           anchors.horizontalCenter: parent.horizontalCenter
-          width: dots.implicitWidth + 16
-          height: dots.implicitHeight + 10
+          width: dots.implicitWidth + Theme.s(16)
+          height: dots.implicitHeight + Theme.s(10)
           radius: height / 2
           color: entry.jsonData.bg
           border.width: 1
@@ -97,16 +98,16 @@ MultiOptionPanel {
           Row {
             id: dots
             anchors.centerIn: parent
-            spacing: 4
+            spacing: Theme.s(4)
 
             Repeater {
               model: entry.jsonData.colors
 
               Rectangle {
                 required property string modelData
-                width: 10
-                height: 10
-                radius: 5
+                width: Theme.s(10)
+                height: Theme.s(10)
+                radius: Theme.s(5)
                 color: modelData
               }
             }

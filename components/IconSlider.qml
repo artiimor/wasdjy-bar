@@ -10,9 +10,10 @@ RowLayout {
   property real value
   signal moved(real value)
 
-  spacing: 8
+  spacing: Theme.s(8)
 
   Text {
+    font.pointSize: Theme.fontSize
     text: root.icon
     font.family: Theme.iconFont
     color: Theme.ui.accent ?? ""
@@ -21,7 +22,7 @@ RowLayout {
   Slider {
     id: slider
     Layout.fillWidth: true
-    implicitHeight: 14
+    implicitHeight: Theme.s(14)
     from: 0
     to: 1
     value: root.value
@@ -31,7 +32,7 @@ RowLayout {
       x: slider.leftPadding
       y: slider.topPadding + (slider.availableHeight - height) / 2
       width: slider.availableWidth
-      height: 14
+      height: Theme.s(14)
       radius: Panel.globalRadius
       color: Theme.ui.bg ?? ""
 
@@ -50,14 +51,15 @@ RowLayout {
     handle: Rectangle {
       x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
       y: slider.topPadding + (slider.availableHeight - height) / 2
-      width: 14
-      height: 14
+      width: Theme.s(14)
+      height: Theme.s(14)
       radius: Panel.globalRadius
       color: Theme.ui.accent ?? ""
     }
   }
 
   Text {
+    font.pointSize: Theme.fontSize
     text: Math.round(root.value * 100) + " %"
     color: Theme.ui.accent2 ?? ""
   }

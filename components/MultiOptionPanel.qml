@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import qs.config
 
 PopUpPanel {
   id: root
@@ -7,7 +8,7 @@ PopUpPanel {
   property var changingFunction: null;
   default property alias content: column.data
 
-  implicitHeight: column.implicitHeight + 32
+  implicitHeight: column.implicitHeight + Theme.s(32)
 
   ColumnLayout {
     id: column
@@ -15,8 +16,8 @@ PopUpPanel {
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.margins: 10
-    anchors.topMargin: 16
-    spacing: 8
+    anchors.topMargin: Theme.s(16)
+    spacing: Theme.s(8)
 
     SwitchButton {
       visible: root.enabledCheck !== undefined
