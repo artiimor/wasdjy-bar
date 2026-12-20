@@ -47,7 +47,7 @@ Repeater {
       visible: entry.showButtons
       SimpleSelectableRectangle {
         Layout.fillWidth: true
-        Layout.leftMargin: Theme.s(4)
+        Layout.leftMargin: Theme.s(2)
         Layout.rightMargin: Theme.s(2)
         text: "Forget"
         clickFunction: function() { entry.modelData.forget() }
@@ -56,7 +56,7 @@ Repeater {
       SimpleSelectableRectangle {
         Layout.fillWidth: true
         Layout.leftMargin: Theme.s(2)
-        Layout.rightMargin: Theme.s(4)
+        Layout.rightMargin: Theme.s(2)
         text: entry.modelData.connected ? "Disconnect" : "Connect"
         clickFunction: function() { root.toggleFunction(entry.modelData) }
       }

@@ -40,14 +40,12 @@ MultiOptionPanel {
 
     ListView {
       z: -1
-      leftMargin: Theme.s(4)
+      leftMargin: Theme.s(2)
       topMargin: Theme.s(4)
-      bottomMargin: Theme.s(9)
       id: networkList
       width: parent.width - 4
       height: Math.min(contentHeight, 300)
       clip: true
-      spacing: Theme.s(8)
       model: ScriptModel { values: Wifi.listAvailableNetworks() ?? [] }
       ScrollBar.vertical: ScrollBar {
         policy: ScrollBar.AsNeeded
@@ -57,7 +55,6 @@ MultiOptionPanel {
         id: entry
         required property var modelData
         width: ListView.view.width
-        spacing: Theme.s(4)
         property bool showPassword: entry.modelData.name === Wifi.selectedNetwork
   
         SelectableRectangle {
@@ -65,6 +62,7 @@ MultiOptionPanel {
           text2: modelData.name + " | " + Wifi.getIconBasedOnSignalStrength(modelData.signalStrength)
           text3: modelData.state === ConnectionState.Connecting ? "Pairing..." : Wifi.getNetworkSecurityType(modelData);
           Layout.leftMargin: Theme.s(4)
+          Layout.rightMargin: Theme.s(4)
           clickFunction: function() {
             if (Wifi.requirePsk(entry.modelData)) {
               Wifi.selectedNetwork = entry.showPassword ? "" : entry.modelData.name
