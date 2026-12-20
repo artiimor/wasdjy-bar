@@ -15,7 +15,7 @@ Item {
   Rectangle {
     id: background
     anchors.fill: parent
-    color: Theme.ui.launcherBg ?? ""
+    color: Theme.ui.bg ?? ""
     radius: Panel.globalRadius
   }
 

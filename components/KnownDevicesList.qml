@@ -21,8 +21,6 @@ Repeater {
     spacing: Theme.s(4)
 
     // fix for overlap
-    Layout.topMargin: Theme.s(-3)
-    Layout.bottomMargin: Theme.s(3)
 
     Rectangle {
       anchors.fill: parent
@@ -31,7 +29,7 @@ Repeater {
       border.width: 1
       anchors.leftMargin: Theme.s(-3)
       anchors.rightMargin: Theme.s(-3)
-      anchors.bottomMargin: Theme.s(-10)
+      anchors.bottomMargin: Theme.s(-6)
       radius: Panel.globalRadius
       z: 1
     }
