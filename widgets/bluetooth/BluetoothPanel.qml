@@ -43,7 +43,6 @@ MultiOptionPanel {
       width: parent.width - 4
       height: Math.min(contentHeight, 300)
       clip: true
-      spacing: Theme.s(8)
 
       model: ScriptModel{ values: BluetoothService.discovered_devices }
       ScrollBar.vertical: ScrollBar {
@@ -54,12 +53,12 @@ MultiOptionPanel {
         id: entry
         required property var modelData
         width: ListView.view.width
-        spacing: Theme.s(4)
 
         SelectableRectangle {
           text1: modelData.connected? "\uf0c1" : ""
           text2: modelData.name
           text3: BluetoothService.getBatteryLevelText(modelData)
+          Layout.rightMargin: Theme.s(4)
           clickFunction: function() {
             BluetoothService.toggleDevice(entry.modelData)
           }
