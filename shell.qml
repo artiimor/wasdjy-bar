@@ -108,7 +108,7 @@ ShellRoot {
       Pill {
         id: workspacesPill
         anchors.top: parent.top
-        anchors.topMargin: 10
+        anchors.topMargin: 3
         anchors.leftMargin: 5
         anchors.left: parent.left
         border.width: 1
