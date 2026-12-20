@@ -16,7 +16,7 @@ Item {
   signal submitted(string password)
   signal edited()
 
-  readonly property string fontFamily: "JetBrainsMono Nerd Font"
+  readonly property string fontFamily: Theme.textFont
   readonly property color cFg: Theme.ui.fg ?? "#bebebe"
   readonly property color cMuted: Theme.ui.muted ?? "#8a8a8d"
   readonly property color cAccent: Theme.ui.accent ?? "#e68e0d"
@@ -81,15 +81,25 @@ Item {
   }
 
   // User
-  Text {
+  Row {
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.verticalCenter: parent.verticalCenter
     anchors.verticalCenterOffset: -15
-    text: "󰀄  " + Quickshell.env("USER")
-    color: root.cFg
-    font.family: root.fontFamily
-    font.pixelSize: 16
-    font.bold: true
+    spacing: 8
+
+    Text {
+      text: "󰀄"
+      color: root.cFg
+      font.family: Theme.iconFont
+      font.pixelSize: 16
+    }
+    Text {
+      text: Quickshell.env("USER")
+      color: root.cFg
+      font.family: Theme.textFont
+      font.pixelSize: 16
+      font.bold: true
+    }
   }
 
   // Password

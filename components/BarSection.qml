@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import qs.config
 
 RowLayout {
   id: root
@@ -11,13 +12,13 @@ RowLayout {
     text: root.icon
     visible: root.icon !== ""
     color: root.section_color
-    font.family: "JetBrainsMono Nerd Font"
+    font.family: Theme.iconFont
   }
 
   Text {
     text: root.text
     visible: root.text !== ""
     color: root.section_color
-    font.family: "JetBrainsMono Nerd Font"
+    font.family: Theme.textFont
   }
 }
