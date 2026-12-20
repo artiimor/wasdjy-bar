@@ -14,7 +14,7 @@ RowLayout {
 
   Text {
     text: root.icon
-    font.family: "JetBrainsMono Nerd Font"
+    font.family: Theme.iconFont
     color: Theme.ui.accent ?? ""
   }
 

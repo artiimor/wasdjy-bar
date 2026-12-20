@@ -37,7 +37,7 @@ Section {
         id: label
         text: MprisService.activePlayer != null? MprisService.displayName(MprisService.activePlayer) : "No track reproducing"
         color: Theme.ui.fg ?? ""
-        font.family: "JetBrainsMono Nerd Font"
+        font.family: Theme.textFont
         anchors.fill: parent
         horizontalAlignment: Text.AlignHCenter
         elide: Text.ElideRight

@@ -6,6 +6,9 @@ import Quickshell.Io
 Singleton {
   id: root
   property var ui: ({})
+
+  readonly property string textFont: "Monaco"
+  readonly property string iconFont: "JetBrainsMono Nerd Font"
   property var allThemesDataJson: []
 
   property string wallpaper: "file://" + Quickshell.env("HOME") + "/.config/themes/current/backgrounds/default.jpg"
