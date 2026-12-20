@@ -3,14 +3,14 @@ import QtQuick
 import QMLTermWidget 2.0
 import QtQuick.Controls
 import qs.config
-import qs.components
 
 // TODO addapt theme colors
 // TODO close program when it is closed
+// TODO fix previous problem with a loader!
 PopUpPanel {
   property real customWidth: 900
   property real customHeight: 700
-  property var program: "/user/bin/btop"
+  property var program: "/usr/bin/btop"
 
   implicitWidth: Theme.s(customWidth)
   implicitHeight: Theme.s(customHeight)
@@ -25,8 +25,6 @@ PopUpPanel {
       shellProgram: program
       onFinished: console.log("program Finished!")
     }
-    onTerminalUsesMouseChanged: console.log(terminalUsesMouse);
-    onTerminalSizeChanged: console.log(terminalSize);
     Component.onCompleted: mainsession.startShellProgram();
   }
 
