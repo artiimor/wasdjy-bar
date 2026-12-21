@@ -2,6 +2,7 @@ import QtQuick
 import qs.components
 import qs.services
 import qs.config
+import QtQuick.Layouts
 
 PopUpPanel {
   visible_name: "bright"
@@ -9,6 +10,7 @@ PopUpPanel {
 
   property bool first: true
 
+  // Slider of bright
   IconSlider {
     anchors.verticalCenter: parent.verticalCenter
     anchors.left: parent.left
@@ -19,9 +21,31 @@ PopUpPanel {
     onMoved: (value) => Bright.setBrightByPercentaje(value)
   }
 
+  // night mode
+  Item {
+    id: nightMode
+    implicitWidth: row.implicitWidth
+    implicitHeight: row.implicitHeight
+
+    RowLayout {
+      id: row
+      BarSection {
+        section_color: Theme.ui.fg ?? ""
+        icon: NightMode.getIcon()
+      }
+    }
+
+    MouseArea {
+      onClicked: function() {
+        NightMode.toggleNightMode()
+        console.log(NightMode.nightModeActive)
+      }
+      anchors.fill: parent
+    }
+  }
+
   Connections { // This little fucker is a listener
     target: Bright
-    // commented for development
 
     function onActualBrightChanged() {
       if (first) { first = false; return }
