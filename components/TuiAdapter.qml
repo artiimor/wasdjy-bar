@@ -5,27 +5,32 @@ import QtQuick.Controls
 import qs.config
 
 // TODO addapt theme colors
-// TODO close program when it is closed
-// TODO fix previous problem with a loader!
+// TODO force keyboard focus
+
 PopUpPanel {
-  property real customWidth: 900
-  property real customHeight: 700
+  property real customWidth: 1000
+  property real customHeight: 800
   property var program: "/usr/bin/btop"
 
   implicitWidth: Theme.s(customWidth)
   implicitHeight: Theme.s(customHeight)
 
-  QMLTermWidget {
-    id: terminal
+  Loader {
+    active: parent.visible
     anchors.fill: parent
-    font.family: Theme.textFont
-    font.pointSize: Theme.fontSize
-    session: QMLTermSession{
-      id: mainsession
-      shellProgram: program
-      onFinished: console.log("program Finished!")
+
+    sourceComponent: QMLTermWidget {
+      id: terminal
+      anchors.fill: parent
+      font.family: Theme.textFont
+      font.pointSize: Theme.fontSize
+      session: QMLTermSession{
+        id: mainsession
+        shellProgram: program
+        onFinished: console.log("program Finished!")
+      }
+      Component.onCompleted: mainsession.startShellProgram();
     }
-    Component.onCompleted: mainsession.startShellProgram();
   }
 
   Component.onCompleted: terminal.forceActiveFocus();
