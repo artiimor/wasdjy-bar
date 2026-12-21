@@ -6,13 +6,15 @@ import QtQuick.Layouts
 
 PopUpPanel {
   visible_name: "bright"
-  implicitHeight: Theme.s(60)
+  implicitHeight: Theme.s(100)
 
   property bool first: true
 
   // Slider of bright
   IconSlider {
-    anchors.verticalCenter: parent.verticalCenter
+    id: slider
+    anchors.top: parent.top
+    anchors.topMargin: Theme.s(15)
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.margins: 10
@@ -24,6 +26,10 @@ PopUpPanel {
   // night mode
   Item {
     id: nightMode
+    anchors.top: slider.bottom
+    anchors.topMargin: Theme.s(10)
+    anchors.left: parent.left
+    anchors.leftMargin: 10
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
 
