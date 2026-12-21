@@ -170,10 +170,14 @@ ShellRoot {
           id: audio_panel
           visible_name: "audio"
         }
-        BluetoothPanel {
-          id: bluetooth_panel
-          visible_name: "bluetooth"
+        Spotatui {
+          id: spotatui
+          visible_name: "bluetooth" // "spotatui"
         }
+        // BluetoothPanel {
+        //   id: bluetooth_panel
+        //   visible_name: "bluetooth"
+        // }
         ThemePanel {
           id: themePanel
           visible_name: "themes"
