@@ -20,7 +20,6 @@ import qs.widgets.notifications
 import qs.widgets.theme
 import qs.widgets.powerMenu
 import qs.services.launcher
-import qs.widgets.music
 import QtQuick.Controls
 import Quickshell.Wayland
 
