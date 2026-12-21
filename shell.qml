@@ -29,6 +29,10 @@ ShellRoot {
   property string errorMessage: ""
   property int attempts: 0
 
+  Component.onCompleted: function() { // Need to initialize the singleton...
+    NightMode.turnOffNightMode()
+  }
+
   Wallpaper {}
 
   PamContext {
@@ -143,7 +147,7 @@ ShellRoot {
           id: singleNotification
           visible_name: "singleNotification"
         }
-    
+
         PowerSection {
           visible_name: "shell"
         }
