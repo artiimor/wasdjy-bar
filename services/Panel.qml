@@ -29,7 +29,6 @@ Singleton {
 
 
   function activatePanel(visible_name) {
-    console.log("PIUTP")
     if (activeSection == visible_name && activeSection != "singleNotification") {
       activeSection = activeMode;
     } else {
