@@ -24,7 +24,7 @@ Singleton {
 
   IpcHandler {
     target: "nightMode"
-    function nightModeState(bool: state): void { 
+    function nightModeState(state: bool): void {
       if (nightModeActive !== state) {
         toggleNightMode()
       }
