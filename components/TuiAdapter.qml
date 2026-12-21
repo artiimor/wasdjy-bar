@@ -4,8 +4,6 @@ import QMLTermWidget 2.0
 import QtQuick.Controls
 import qs.config
 
-// TODO force keyboard focus
-
 PopUpPanel {
   property real customWidth: 1000
   property real customHeight: 800
@@ -27,11 +25,12 @@ PopUpPanel {
       session: QMLTermSession{
         id: mainsession
         shellProgram: program
-        onFinished: console.log("program Finished!")
+        // onFinished: console.log("program Finished!")
       }
-      Component.onCompleted: mainsession.startShellProgram();
+      Component.onCompleted: function() {
+        mainsession.startShellProgram();
+        forceActiveFocus();
+      }
     }
   }
-
-  Component.onCompleted: terminal.forceActiveFocus();
 }
