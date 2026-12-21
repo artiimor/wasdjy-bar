@@ -135,18 +135,9 @@ ShellRoot {
           visible_name: "launcher"
         }
 
-        SpotatuiSection {
-          visible_name: "music"
-        }
-    
         Music {
           id: music
           visible_name: "music"
-        }
-
-        Spotatui {
-          id: spotatui
-          visible_name: "spotatui"
         }
 
         SingleNotificationMessage {
