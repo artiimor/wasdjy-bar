@@ -15,7 +15,7 @@ Singleton {
   readonly property string textFont: "Monaco"
   readonly property string iconFont: "JetBrainsMono Nerd Font"
   property var allThemesDataJson: []
-  property var currentTheme: "" // TODO set initial value
+  property var currentTheme: "matte-black" // TODO fix initial value
 
   property string wallpaper: "file://" + Quickshell.env("HOME") + "/.config/themes/current/backgrounds/default.jpg"
 

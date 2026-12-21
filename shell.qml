@@ -20,6 +20,7 @@ import qs.widgets.notifications
 import qs.widgets.theme
 import qs.widgets.powerMenu
 import qs.services.launcher
+import qs.widgets.music
 import QtQuick.Controls
 import Quickshell.Wayland
 
@@ -133,12 +134,21 @@ ShellRoot {
           id: launcher
           visible_name: "launcher"
         }
+
+        SpotatuiSection {
+          visible_name: "music"
+        }
     
         Music {
           id: music
           visible_name: "music"
         }
-    
+
+        Spotatui {
+          id: spotatui
+          visible_name: "spotatui"
+        }
+
         SingleNotificationMessage {
           id: singleNotification
           visible_name: "singleNotification"
@@ -169,10 +179,6 @@ ShellRoot {
         AudioPanel {
           id: audio_panel
           visible_name: "audio"
-        }
-        Spotatui {
-          id: spotatui
-          visible_name: "bluetooth" // "spotatui"
         }
         // BluetoothPanel {
         //   id: bluetooth_panel
