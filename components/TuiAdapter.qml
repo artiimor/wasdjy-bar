@@ -4,7 +4,6 @@ import QMLTermWidget 2.0
 import QtQuick.Controls
 import qs.config
 
-// TODO addapt theme colors
 // TODO force keyboard focus
 
 PopUpPanel {
@@ -22,6 +21,7 @@ PopUpPanel {
     sourceComponent: QMLTermWidget {
       id: terminal
       anchors.fill: parent
+      colorScheme: Theme.currentTheme
       font.family: Theme.textFont
       font.pointSize: Theme.fontSize
       session: QMLTermSession{
