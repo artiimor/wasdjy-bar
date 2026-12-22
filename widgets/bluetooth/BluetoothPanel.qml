@@ -10,6 +10,7 @@ MultiOptionPanel {
   visible_name: "bluetooth"
   enabledCheck: BluetoothService.active
   changingFunction: function() { BluetoothService.onOffBluetooth() }
+  customWidth: Theme.s(380)
   title: "Bluetooth"
   actionIcon: "\uf002"
   actionActive: BluetoothService.discovering
