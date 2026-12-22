@@ -33,6 +33,7 @@ Rectangle {
 
   Text {
     font.pointSize: Theme.fontSize
+    font.family: Theme.textFont
     id: label
     horizontalAlignment: Text.AlignHCenter
     verticalAlignment: Text.AlignVCenter

@@ -21,6 +21,7 @@ PopUpPanel {
     anchors.rightMargin: 10
     elide: Text.ElideRight
     font.pointSize: Theme.fontSize * 0.8
+    font.family: Theme.textFont
     text: "Principal" + (Audio.defaultName ? " · " + Audio.defaultName : "")
     color: Theme.ui.accent2 ?? ""
   }
@@ -59,6 +60,7 @@ PopUpPanel {
           width: parent.width
           elide: Text.ElideRight
           font.pointSize: Theme.fontSize * 0.8
+          font.family: Theme.textFont
           text: modelData.description || modelData.nickname || modelData.name
           color: Theme.ui.accent2 ?? ""
           MouseArea {

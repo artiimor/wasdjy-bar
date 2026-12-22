@@ -161,6 +161,7 @@ Item {
 
     TextInput {
       font.pointSize: Theme.fontSize
+      font.family: Theme.textFont
       id: input
       anchors.fill: parent
       opacity: 0

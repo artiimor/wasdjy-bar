@@ -77,6 +77,7 @@ MultiOptionPanel {
 
           TextField {
             font.pointSize: Theme.fontSize
+            font.family: Theme.textFont
             id: passwordField
             property bool passwordMode: true
             property bool failed: false

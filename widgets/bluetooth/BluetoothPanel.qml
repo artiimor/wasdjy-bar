@@ -68,6 +68,7 @@ MultiOptionPanel {
 
         Text {
           font.pointSize: Theme.fontSize
+          font.family: Theme.textFont
           Layout.leftMargin: Theme.s(20)
           Layout.preferredWidth: Theme.s(310)
           visible: entry.modelData.pairing

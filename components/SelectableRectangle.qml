@@ -40,12 +40,14 @@ Rectangle {
 
     Text {
       font.pointSize: Theme.fontSize
+      font.family: Theme.textFont
       text: text1 ?? ""
       color: Theme.ui.fg ?? ""
     }
 
     Text {
       font.pointSize: Theme.fontSize
+      font.family: Theme.textFont
       Layout.fillWidth: true
       text: text2 ?? ""
       color: Theme.ui.fg ?? ""
@@ -53,6 +55,7 @@ Rectangle {
 
     Text {
       font.pointSize: Theme.fontSize
+      font.family: Theme.textFont
       Layout.fillWidth: true
       text: text3 ?? ""
       color: Theme.ui.fg ?? ""
