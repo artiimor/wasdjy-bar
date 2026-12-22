@@ -13,12 +13,13 @@ Repeater {
 
   model: ScriptModel { values: root.devices }
 
-  ColumnLayout {
+  Item {
     id: entry
     property bool showButtons: false
     required property var modelData
-    width: ListView.view.width
-    spacing: Theme.s(4)
+    Layout.fillWidth: true
+    implicitHeight: col.implicitHeight
+    implicitWidth: col.implicitWidth
 
     // fix for overlap
 
@@ -34,31 +35,37 @@ Repeater {
       z: 1
     }
 
-    SelectableRectangle {
-      Layout.leftMargin: Theme.s(4)
-      Layout.rightMargin: Theme.s(4)
-      text1: entry.modelData.connected ? "" : ""
-      text2: entry.modelData.name
-      text3: root.subtitleFunction(entry.modelData)
-      clickFunction: function() { entry.showButtons = !entry.showButtons }
-    }
+    ColumnLayout {
+      id: col
+      width: parent.width
+      spacing: Theme.s(4)
 
-    RowLayout {
-      visible: entry.showButtons
-      SimpleSelectableRectangle {
-        Layout.fillWidth: true
-        Layout.leftMargin: Theme.s(2)
-        Layout.rightMargin: Theme.s(2)
-        text: "Forget"
-        clickFunction: function() { entry.modelData.forget() }
+      SelectableRectangle {
+        Layout.leftMargin: Theme.s(4)
+        Layout.rightMargin: Theme.s(4)
+        text1: entry.modelData.connected ? "" : ""
+        text2: entry.modelData.name
+        text3: root.subtitleFunction(entry.modelData)
+        clickFunction: function() { entry.showButtons = !entry.showButtons }
       }
 
-      SimpleSelectableRectangle {
-        Layout.fillWidth: true
-        Layout.leftMargin: Theme.s(2)
-        Layout.rightMargin: Theme.s(2)
-        text: entry.modelData.connected ? "Disconnect" : "Connect"
-        clickFunction: function() { root.toggleFunction(entry.modelData) }
+      RowLayout {
+        visible: entry.showButtons
+        SimpleSelectableRectangle {
+          Layout.fillWidth: true
+          Layout.leftMargin: Theme.s(2)
+          Layout.rightMargin: Theme.s(2)
+          text: "Forget"
+          clickFunction: function() { entry.modelData.forget() }
+        }
+
+        SimpleSelectableRectangle {
+          Layout.fillWidth: true
+          Layout.leftMargin: Theme.s(2)
+          Layout.rightMargin: Theme.s(2)
+          text: entry.modelData.connected ? "Disconnect" : "Connect"
+          clickFunction: function() { root.toggleFunction(entry.modelData) }
+        }
       }
     }
   }

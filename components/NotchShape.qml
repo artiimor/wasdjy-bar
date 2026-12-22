@@ -32,7 +32,7 @@ Shape {
 
     // Draw first top right circle
     PathArc {
-      x: root.pillWidth + root.flareRadius + 1
+      x: root.pillWidth + root.flareRadius
       y: root.flareRadius
       radiusX: root.flareRadius
       radiusY: root.flareRadius
