@@ -39,7 +39,7 @@ Section {
   }
 
   MouseArea {
-    onClicked: Panel.activatePanel(wifi.visible_name)
+    onClicked: Audio.debug() // Panel.activatePanel(wifi.visible_name)
     anchors.fill: parent
   }
 
