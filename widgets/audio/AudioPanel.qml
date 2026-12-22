@@ -57,6 +57,7 @@ PopUpPanel {
       }
 
       Text {
+        visible: Audio.showAllDevices
         text: "Todos los dispositivos"
         font.pointSize: Theme.fontSize * 0.8
         font.family: Theme.textFont
