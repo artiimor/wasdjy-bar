@@ -91,7 +91,7 @@ MultiOptionPanel {
           anchors.horizontalCenter: parent.horizontalCenter
           width: dots.implicitWidth + Theme.s(16)
           height: dots.implicitHeight + Theme.s(10)
-          radius: height / 2
+          radius: Panel.globalRadius
           color: entry.jsonData.bg
           border.width: 1
           border.color: Theme.ui.muted ?? ""

@@ -12,7 +12,7 @@ Shape {
   readonly property real pillWidth: target.width
   readonly property real shapeHeight: target.height
   readonly property real cornerRadius: Panel.globalRadius
-  readonly property real flareRadius: Panel.globalRadius * 1.3
+  readonly property real flareRadius: Panel.globalRadius
 
   x: target.x - flareRadius
   y: target.y - 1
