@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.services
 import qs.components
+import qs.config
 
 Section {
   id: root
@@ -12,7 +13,7 @@ Section {
   RowLayout {
     id: row
     BarSection {
-      section_color: Power.getColor()
+      section_color: Theme.ui.fg ?? ""
       icon: Power.getIcon()
       // text: Math.round(Power.powerPercentage * 100) + "%"
     }
