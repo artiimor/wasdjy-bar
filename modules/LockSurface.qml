@@ -23,7 +23,7 @@ Item {
   readonly property color cAccentDim: Theme.ui.accentDim ?? "#4a300a"
   readonly property color cRed: Theme.ui.red ?? "#d35f5f"
   readonly property color cBg: Theme.ui.bg ?? "#121212"
-  readonly property int fieldRadius: 12
+  readonly property int fieldRadius: Panel.globalRadius
   readonly property bool failed: error !== ""
 
   Image {
@@ -130,7 +130,7 @@ Item {
     Rectangle {
       anchors.fill: parent
       anchors.margins: 2
-      radius: root.fieldRadius - 2
+      radius: Math.max(0, root.fieldRadius - 2)
       color: root.cBg
 
       Row {
