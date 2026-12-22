@@ -57,7 +57,7 @@ MultiOptionPanel {
       property var jsonData: JSON.parse(modelData)
       text1: ""
 
-      width: content.implicitWidth + Theme.s(24)
+      width: content.implicitWidth + 2 * Theme.spaceLg
       height: ListView.view.height
       selected: entry.ListView.isCurrentItem
       hoverFunction: function() { themeList.currentIndex = entry.index }
@@ -89,8 +89,8 @@ MultiOptionPanel {
 
         Rectangle {
           anchors.horizontalCenter: parent.horizontalCenter
-          width: dots.implicitWidth + Theme.s(16)
-          height: dots.implicitHeight + Theme.s(10)
+          width: dots.implicitWidth + 2 * Theme.spaceMd
+          height: dots.implicitHeight + 2 * Theme.spaceSm
           radius: Panel.globalRadius
           color: entry.jsonData.bg
           border.width: 1

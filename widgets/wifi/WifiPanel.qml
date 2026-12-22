@@ -13,10 +13,10 @@ MultiOptionPanel {
   changingFunction: function() { Wifi.onOffWifi() }
   customWidth: Theme.s(380)
 
-  SelectableRectangle {
-    text1: Wifi.scannerEnabled ? "Stop scanner" : "Start scanner"
-    clickFunction: function() { Wifi.change_scanning_state() }
-  }
+  title: "Wi-Fi"
+  actionIcon: "\uf002"
+  actionActive: Wifi.scannerEnabled ?? false
+  actionFunction: function() { Wifi.change_scanning_state() }
 
   KnownDevicesList {
     devices: Wifi.knownDevices

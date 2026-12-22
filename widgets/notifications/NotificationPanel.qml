@@ -8,6 +8,7 @@ import qs.config
 
 MultiOptionPanel {
   visible_name: "notification"
+  title: "Notificaciones"
   enabledCheck: Notification.showNotifications
   changingFunction: function() { Notification.onOffShowNotifications() }
   customWidth: Theme.s(500)

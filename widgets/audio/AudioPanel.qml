@@ -11,25 +11,20 @@ PopUpPanel {
   onVisibleChanged: if (!visible) Audio.showAllDevices = false
 
 
-  Text {
-    id: mainTitle
+  PanelHeader {
+    id: header
     anchors.top: parent.top
     anchors.topMargin: Theme.spaceXl
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.leftMargin: Theme.spaceLg
-    anchors.rightMargin: Theme.spaceLg
-    elide: Text.ElideRight
-    font.pointSize: Theme.fontSize * 0.8
-    font.family: Theme.textFont
-    text: "Principal" + (Audio.defaultName ? " · " + Audio.defaultName : "")
-    color: Theme.ui.accent2 ?? ""
+    anchors.margins: Theme.spaceLg
+    title: "Sonido"
   }
 
   IconSlider {
     id: mainSlider
-    anchors.top: mainTitle.bottom
-    anchors.topMargin: Theme.spaceXs
+    anchors.top: header.bottom
+    anchors.topMargin: Theme.spaceMd
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.margins: Theme.spaceLg
@@ -38,11 +33,49 @@ PopUpPanel {
     onMoved: (value) => Audio.setVolume(value)
   }
 
+  Item {
+    id: devicesToggle
+    anchors.top: mainSlider.bottom
+    anchors.topMargin: Theme.spaceLg
+    anchors.left: parent.left
+    anchors.leftMargin: Theme.spaceLg
+    implicitWidth: toggleRow.implicitWidth
+    implicitHeight: toggleRow.implicitHeight
+    width: implicitWidth
+    height: implicitHeight
+
+    Row {
+      id: toggleRow
+      spacing: Theme.spaceMd
+
+      Text {
+        text: Audio.showAllDevices ? "\uf077" : "\uf078"
+        font.pointSize: Theme.fontSize * 0.8
+        font.family: Theme.iconFont
+        color: Audio.showAllDevices ? Theme.ui.accent ?? "" : Theme.ui.muted ?? ""
+        anchors.verticalCenter: parent.verticalCenter
+      }
+
+      Text {
+        text: "Todos los dispositivos"
+        font.pointSize: Theme.fontSize * 0.8
+        font.family: Theme.textFont
+        color: Audio.showAllDevices ? Theme.ui.accent ?? "" : Theme.ui.muted ?? ""
+      }
+    }
+
+    MouseArea {
+      anchors.fill: parent
+      cursorShape: Qt.PointingHandCursor
+      onClicked: Audio.showAllDevices = !Audio.showAllDevices
+    }
+  }
+
   Column {
     id: devicesColumn
     visible: Audio.showAllDevices
-    anchors.top: mainSlider.bottom
-    anchors.topMargin: Theme.s(50)
+    anchors.top: devicesToggle.bottom
+    anchors.topMargin: Theme.spaceLg
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.margins: Theme.spaceLg
@@ -54,7 +87,7 @@ PopUpPanel {
       delegate: Column {
         required property var modelData
         width: parent.width
-        spacing: Theme.spaceXs
+        spacing: Theme.spaceSm
 
         Text {
           width: parent.width
@@ -112,11 +145,12 @@ PopUpPanel {
   }
 
   function calculateHeight() {
-    height = Theme.s(20) + Theme.s(18) + Theme.s(24)
-    if (!devicesColumn.visible) {
-      return height
+    let h = Theme.spaceXl + header.implicitHeight
+          + Theme.spaceMd + mainSlider.implicitHeight
+          + Theme.spaceLg + devicesToggle.implicitHeight
+    if (devicesColumn.visible) {
+      h += Theme.spaceLg + devicesColumn.implicitHeight
     }
-
-    return height + (Audio.sinkNodes.length > 0 ? Theme.s(10) + Audio.sinkNodes.length * Theme.s(50) : 0)
+    return h + Theme.spaceXl
   }
 }

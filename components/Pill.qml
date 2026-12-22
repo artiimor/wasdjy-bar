@@ -20,7 +20,7 @@ Rectangle {
   }
 
   color: Theme.ui.bg ?? ""
-  implicitWidth: holder.implicitWidth + Theme.s(10)
+  implicitWidth: holder.implicitWidth + 2 * Theme.spaceSm
   implicitHeight: holder.implicitHeight + extraHeight
   radius: Panel.globalRadius // Math.min(height / 2, 15)
 
