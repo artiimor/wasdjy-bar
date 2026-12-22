@@ -103,7 +103,7 @@ ShellRoot {
       anchors { top: true; left: true; right: true }
       color: "transparent"
       margins.top: 0
-      exclusiveZone: Theme.s(40)
+      exclusiveZone: Theme.s(30)
       mask: Region {
         Region { item: workspacesPill }
         Region { item: centerPill }
