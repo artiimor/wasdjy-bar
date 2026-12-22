@@ -9,6 +9,9 @@ RowLayout {
   property string icon
   property real value
   signal moved(real value)
+  property real from: 0
+  property real to: 1
+  property bool inPercentaje: true
 
   spacing: Theme.s(8)
 
@@ -23,8 +26,8 @@ RowLayout {
     id: slider
     Layout.fillWidth: true
     implicitHeight: Theme.s(14)
-    from: 0
-    to: 1
+    from: root.from
+    to: root.to
     value: root.value
     onMoved: root.moved(value)
 
@@ -60,7 +63,7 @@ RowLayout {
 
   Text {
     font.pointSize: Theme.fontSize
-    text: Math.round(root.value * 100) + " %"
+    text: inPercentaje? Math.round(root.value * 100) + " %" : root.value
     color: Theme.ui.accent2 ?? ""
   }
 }

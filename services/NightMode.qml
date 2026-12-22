@@ -5,7 +5,7 @@ import Quickshell.Io
 
 Singleton {
   id: root
-  property int maxTemperature: 20000
+  property int maxTemperature: 6000
   property int minTemperature: 1000
   property int nightTemperature: 4000
   property bool nightModeActive: false
@@ -20,6 +20,16 @@ Singleton {
       nightModeActive = true
     }
     setter.running = true
+  }
+
+  function changeTemperature(temperature) {
+    console.log("FALE")
+    console.log(temperature)
+    nightTemperature = temperature
+    if (nightModeActive) {
+      setter.command = ["hyprctl", "hyprsunset", "temperature", nightTemperature];
+      setter.running = true
+    }
   }
 
   IpcHandler {

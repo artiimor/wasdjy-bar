@@ -29,7 +29,7 @@ PopUpPanel {
     anchors.top: slider.bottom
     anchors.topMargin: Theme.s(10)
     anchors.left: parent.left
-    anchors.leftMargin: 10
+    anchors.leftMargin: Theme.s(12)
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
 
@@ -42,13 +42,32 @@ PopUpPanel {
     }
 
     MouseArea {
+      anchors.fill: parent
       onClicked: function() {
         NightMode.toggleNightMode()
         console.log(NightMode.nightModeActive)
       }
-      anchors.fill: parent
+      HoverHandler {
+        cursorShape: Qt.PointingHandCursor
+      }
     }
   }
+
+  // Slider of night temp
+  IconSlider {
+    id: nightSlider
+    from: NightMode.minTemperature
+    to: NightMode.maxTemperature
+    value: NightMode.nightTemperature
+    inPercentaje: false
+    anchors.top: slider.bottom
+    anchors.topMargin: Theme.s(10)
+    anchors.left: nightMode.right
+    anchors.right: parent.right
+    icon: ""
+    onMoved: (value) => NightMode.changeTemperature(value)
+  }
+
 
   Connections { // This little fucker is a listener
     target: Bright
