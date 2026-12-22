@@ -20,45 +20,48 @@ MultiOptionPanel {
 
   KnownDevicesList {
     devices: Wifi.knownDevices
-    subtitleFunction: function(device) { return Wifi.getIconBasedOnSignalStrength(device.signalStrength) }
+    iconFunction: function(device) { return Wifi.getIconBasedOnSignalStrength(device.signalStrength) }
+    subtitleFunction: function(device) { return device.connected ? "Conectada" : "Guardada" }
     toggleFunction: function(device) { device.connected ? device.disconnect() : device.connect() }
   }
 
-  Rectangle {
-    z: 1
-    radius: Panel.globalRadius
+  ColumnLayout {
     Layout.fillWidth: true
-    color: "transparent"
-    border.color: Theme.ui.border
-    border.width: 1
-    Layout.preferredHeight: networkList.height
+    spacing: Theme.spaceSm
 
+    Text {
+      text: "Otras redes"
+      font.pointSize: Theme.fontSize * 0.85
+      font.family: Theme.textFont
+      color: Theme.ui.muted ?? ""
+      Layout.leftMargin: Theme.spaceLg
+    }
 
     ListView {
-      z: -1
-      leftMargin: Theme.spaceXs
-      topMargin: Theme.spaceSm
       id: networkList
-      width: parent.width - 4
-      height: Math.min(contentHeight, 300)
+      Layout.fillWidth: true
+      Layout.preferredHeight: Math.min(contentHeight, 300)
       clip: true
       model: ScriptModel { values: Wifi.listAvailableNetworks() ?? [] }
       ScrollBar.vertical: ScrollBar {
         policy: ScrollBar.AsNeeded
       }
-  
+
       delegate: ColumnLayout {
         id: entry
         required property var modelData
         width: ListView.view.width
         property bool showPassword: entry.modelData.name === Wifi.selectedNetwork
-  
-        SelectableRectangle {
-          text1: modelData.connected? "\uf0c1" : ""
-          text2: modelData.name + " | " + Wifi.getIconBasedOnSignalStrength(modelData.signalStrength)
-          text3: modelData.state === ConnectionState.Connecting ? "Pairing..." : Wifi.getNetworkSecurityType(modelData);
-          Layout.leftMargin: Theme.spaceSm
-          Layout.rightMargin: Theme.spaceSm
+        readonly property bool isSecured: entry.modelData.security !== WifiSecurityType.Open
+                                       && entry.modelData.security !== WifiSecurityType.Unknown
+
+        ListRow {
+          icon: Wifi.getIconBasedOnSignalStrength(entry.modelData.signalStrength)
+          label: entry.modelData.name
+          subtitle: entry.modelData.state === ConnectionState.Connecting ? "Pairing..." : ""
+          trailingIcon: entry.isSecured ? "\uf023" : ""
+          textColor: entry.modelData.connected ? Theme.ui.accent ?? "" : Theme.ui.fg ?? ""
+          labelOpacity: entry.modelData.state === ConnectionState.Connecting ? 0.6 : 1
           clickFunction: function() {
             if (Wifi.requirePsk(entry.modelData)) {
               Wifi.selectedNetwork = entry.showPassword ? "" : entry.modelData.name
@@ -67,7 +70,7 @@ MultiOptionPanel {
             }
           }
         }
-  
+
         RowLayout {
           Layout.fillWidth: true
 
