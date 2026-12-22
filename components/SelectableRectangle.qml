@@ -34,9 +34,9 @@ Rectangle {
   RowLayout {
     id: row
     anchors.fill: parent
-    anchors.leftMargin: Theme.s(10)
-    anchors.rightMargin: Theme.s(10)
-    spacing: Theme.s(8)
+    anchors.leftMargin: Theme.spaceLg
+    anchors.rightMargin: Theme.spaceLg
+    spacing: Theme.spaceMd
 
     Text {
       font.pointSize: Theme.fontSize

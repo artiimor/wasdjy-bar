@@ -15,7 +15,7 @@ Switch {
     font.family: Theme.textFont
     text: sw.text
     color: Theme.ui.fg ?? "white"
-    leftPadding: sw.indicator.width + 8
+    leftPadding: sw.indicator.width + Theme.spaceMd
     verticalAlignment: Text.AlignVCenter
   }
 

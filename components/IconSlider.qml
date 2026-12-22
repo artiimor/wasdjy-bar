@@ -13,7 +13,7 @@ RowLayout {
   property real to: 1
   property bool inPercentaje: true
 
-  spacing: Theme.s(8)
+  spacing: Theme.spaceMd
 
   Text {
     font.pointSize: Theme.fontSize

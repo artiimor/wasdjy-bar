@@ -11,7 +11,7 @@ Section {
 
   RowLayout {
     id: row
-    spacing: Theme.s(12)
+    spacing: Theme.spaceLg
 
     BarSection {
       icon: "\u{F04AE}"

@@ -6,15 +6,15 @@ import qs.config
 
 Row {
   id: root
-  spacing: Theme.s(10)
+  spacing: Theme.spaceLg
   readonly property HyprlandMonitor monitor: Hyprland.monitorFor(QsWindow.window?.screen)
 
   Repeater {
     model: Hyprland.workspaces.values.filter(w => w.monitor === root.monitor)
     ColumnLayout {
       id: row
-      anchors.margins: 16
-      spacing: Theme.s(8)
+      anchors.margins: Theme.spaceXl
+      spacing: Theme.spaceMd
       Layout.preferredWidth: Theme.s(14)
       Layout.preferredHeight: Theme.s(10)
       required property HyprlandWorkspace modelData

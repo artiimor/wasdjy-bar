@@ -13,8 +13,8 @@ PopUpPanel {
 
   ColumnLayout {
     anchors.fill: parent
-    anchors.margins: 16
-    spacing: Theme.s(8)
+    anchors.margins: Theme.spaceXl
+    spacing: Theme.spaceMd
     onVisibleChanged: if (visible) searchField.forceActiveFocus()
     function closeLauncher(){
         appList.currentIndex = 0
@@ -32,10 +32,10 @@ PopUpPanel {
       placeholderTextColor: Qt.alpha(Theme.ui.fg ?? "transparent", 0.5)
       font.pixelSize: Theme.s(15)
       font.family: Theme.textFont
-      leftPadding: Theme.s(12)
-      rightPadding: Theme.s(12)
-      topPadding: Theme.s(10)
-      bottomPadding: Theme.s(10)
+      leftPadding: Theme.spaceLg
+      rightPadding: Theme.spaceLg
+      topPadding: Theme.spaceLg
+      bottomPadding: Theme.spaceLg
       background: Rectangle {
         color: Theme.ui.launcherBg ?? ""
         radius: Panel.globalRadius

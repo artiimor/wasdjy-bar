@@ -9,7 +9,7 @@ ListView {
   signal dismissed()
 
   clip: true
-  spacing: Theme.s(8)
+  spacing: Theme.spaceMd
   currentIndex: 0
   highlightFollowsCurrentItem: true
   ScrollBar.vertical: ScrollBar {

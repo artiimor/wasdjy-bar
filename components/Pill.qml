@@ -27,6 +27,6 @@ Rectangle {
   RowLayout {
     id: holder
     anchors.centerIn: parent
-    spacing: Theme.s(15)
+    spacing: Theme.spaceXl
   }
 }

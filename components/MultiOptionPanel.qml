@@ -15,9 +15,9 @@ PopUpPanel {
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.margins: 10
-    anchors.topMargin: Theme.s(16)
-    spacing: Theme.s(8)
+    anchors.margins: Theme.spaceLg
+    anchors.topMargin: Theme.spaceXl
+    spacing: Theme.spaceMd
 
     SwitchButton {
       visible: root.enabledCheck !== undefined

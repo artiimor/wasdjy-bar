@@ -14,11 +14,11 @@ PopUpPanel {
   Text {
     id: mainTitle
     anchors.top: parent.top
-    anchors.topMargin: Theme.s(20)
+    anchors.topMargin: Theme.spaceXl
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.leftMargin: 10
-    anchors.rightMargin: 10
+    anchors.leftMargin: Theme.spaceLg
+    anchors.rightMargin: Theme.spaceLg
     elide: Text.ElideRight
     font.pointSize: Theme.fontSize * 0.8
     font.family: Theme.textFont
@@ -29,10 +29,10 @@ PopUpPanel {
   IconSlider {
     id: mainSlider
     anchors.top: mainTitle.bottom
-    anchors.topMargin: Theme.s(2)
+    anchors.topMargin: Theme.spaceXs
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.margins: 10
+    anchors.margins: Theme.spaceLg
     icon: Audio.getIcon()
     value: Audio.volume
     onMoved: (value) => Audio.setVolume(value)
@@ -45,8 +45,8 @@ PopUpPanel {
     anchors.topMargin: Theme.s(50)
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.margins: 10
-    spacing: Theme.s(10)
+    anchors.margins: Theme.spaceLg
+    spacing: Theme.spaceLg
 
     Repeater {
       model: Audio.sinkNodes
@@ -54,7 +54,7 @@ PopUpPanel {
       delegate: Column {
         required property var modelData
         width: parent.width
-        spacing: Theme.s(2)
+        spacing: Theme.spaceXs
 
         Text {
           width: parent.width

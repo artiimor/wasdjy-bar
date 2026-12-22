@@ -17,7 +17,7 @@ MultiOptionPanel {
     Layout.fillWidth: true
     Layout.preferredHeight: Math.min(contentHeight, 300) 
     clip: true
-    spacing: Theme.s(8)
+    spacing: Theme.spaceMd
     model: Notification.trackedNotifications.values
     ScrollBar.vertical: ScrollBar {
       policy: ScrollBar.AsNeeded
@@ -27,7 +27,7 @@ MultiOptionPanel {
       id: entry
       required property var modelData
       width: ListView.view.width
-      spacing: Theme.s(4)
+      spacing: Theme.spaceSm
 
       SelectableRectangle {
         text1: modelData.appName + " | "
