@@ -18,7 +18,7 @@ Rectangle {
   required property var clickFunction
 
   Layout.fillWidth: true
-  implicitHeight: content.implicitHeight + Theme.s(16)
+  implicitHeight: content.implicitHeight + 2 * Theme.spaceMd
   radius: Panel.globalRadius
   color: (hover.hovered || highlighted) ? Theme.ui.launcherSel ?? "" : "transparent"
 

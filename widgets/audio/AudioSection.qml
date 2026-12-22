@@ -19,10 +19,7 @@ Section {
   }
   
   MouseArea {
-    onClicked: function() {
-      Panel.activatePanel("audio")
-      Audio.showAllDevices = true
-    }
+    onClicked: Panel.activatePanel("audio")
     anchors.fill: parent
   }
 

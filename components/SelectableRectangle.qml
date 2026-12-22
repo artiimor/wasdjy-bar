@@ -14,7 +14,7 @@ Rectangle {
   property var hoverFunction;
 
   Layout.fillWidth: true
-  implicitHeight: row.implicitHeight + Theme.s(21)
+  implicitHeight: row.implicitHeight + 2 * Theme.spaceLg
 
   color: (mouse.hovered || selected)? Theme.ui.launcherSel ?? "" : Theme.ui.bg ?? ""
   radius: Panel.globalRadius

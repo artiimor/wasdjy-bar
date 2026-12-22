@@ -37,4 +37,20 @@ Singleton {
 
     return Math.round(device.battery * 100) + " %"
   }
+
+  function getDeviceIcon(device) {
+    const icon = device.icon ?? "";
+    if (icon.includes("headset") || icon.includes("headphone")) return "\uf025";
+    if (icon.includes("audio") || icon.includes("speaker")) return "\uf028";
+    if (icon.includes("keyboard")) return "\uf11c";
+    if (icon.includes("mouse")) return "\u{f037d}";
+    if (icon.includes("phone")) return "\uf10b";
+    return "\u{f00af}";
+  }
+
+  function getStatusText(device) {
+    const battery = getBatteryLevelText(device);
+    const state = device.connected ? "Conectado" : "Emparejado";
+    return battery ? state + " · " + battery : state;
+  }
 }

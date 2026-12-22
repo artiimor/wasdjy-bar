@@ -5,21 +5,26 @@ import qs.config
 Switch {
   required property bool enabledCheck;
   required property var changingFunction;
+  property bool showLabel: true
 
   id: sw
-  text: qsTr("On/Off")
+  text: showLabel ? qsTr("On/Off") : ""
   checked: enabledCheck
+  implicitWidth: showLabel ? implicitContentWidth + leftPadding + rightPadding : indicator.implicitWidth
+  implicitHeight: Math.max(indicator.implicitHeight, showLabel ? implicitContentHeight : 0)
   onClicked: changingFunction()
   contentItem: Text {
     font.pointSize: Theme.fontSize
     font.family: Theme.textFont
     text: sw.text
     color: Theme.ui.fg ?? "white"
-    leftPadding: sw.indicator.width + Theme.spaceMd
+    leftPadding: sw.indicator.width + (sw.showLabel ? Theme.spaceMd : 0)
     verticalAlignment: Text.AlignVCenter
   }
 
   indicator: Rectangle {
+    x: sw.leftPadding
+    y: (sw.height - height) / 2
     implicitWidth: Theme.s(38); implicitHeight: Theme.s(22); radius: Theme.s(11)
     color: sw.checked ? Theme.ui.accent ?? "" : Theme.ui.surface ?? ""
     border.color: Theme.ui.border ?? "white"

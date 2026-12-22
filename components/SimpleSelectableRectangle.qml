@@ -9,7 +9,7 @@ Rectangle {
   property bool selected: false;
 
   Layout.fillWidth: true
-  implicitHeight: label.height + Theme.s(18)
+  implicitHeight: label.height + 2 * Theme.spaceMd
   border.width: 1
   border.color: Theme.ui.accent2
 

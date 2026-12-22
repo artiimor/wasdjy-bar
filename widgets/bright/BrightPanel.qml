@@ -6,15 +6,25 @@ import QtQuick.Layouts
 
 PopUpPanel {
   visible_name: "bright"
-  implicitHeight: Theme.s(100)
+  implicitHeight: Theme.s(100) + header.implicitHeight + Theme.spaceMd
 
   property bool first: true
+
+  PanelHeader {
+    id: header
+    anchors.top: parent.top
+    anchors.topMargin: Theme.spaceXl
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.margins: Theme.spaceLg
+    title: "Brillo"
+  }
 
   // Slider of bright
   IconSlider {
     id: slider
-    anchors.top: parent.top
-    anchors.topMargin: Theme.spaceXl
+    anchors.top: header.bottom
+    anchors.topMargin: Theme.spaceMd
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.margins: Theme.spaceLg
