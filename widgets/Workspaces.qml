@@ -35,7 +35,7 @@ Row {
         width: text.width
         height: 1
         anchors.bottom: text.bottom
-        anchors.bottomMargin: Theme.spaceMd
+        anchors.bottomMargin: Theme.spaceXs
       }
     }
   }
