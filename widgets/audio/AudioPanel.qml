@@ -35,6 +35,7 @@ PopUpPanel {
 
   Item {
     id: devicesToggle
+    visible: !Panel.passive
     anchors.top: mainSlider.bottom
     anchors.topMargin: Theme.spaceLg
     anchors.left: parent.left
@@ -148,7 +149,8 @@ PopUpPanel {
   function calculateHeight() {
     let h = Theme.spaceXl + header.implicitHeight
           + Theme.spaceMd + mainSlider.implicitHeight
-          + Theme.spaceLg + devicesToggle.implicitHeight
+          
+    if (devicesToggle.visible) h += Theme.spaceLg + devicesToggle.implicitHeight
     if (devicesColumn.visible) {
       h += Theme.spaceLg + devicesColumn.implicitHeight
     }
