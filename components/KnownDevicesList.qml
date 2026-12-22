@@ -7,8 +7,10 @@ import qs.services
 
 Repeater {
   id: root
+  property var iconFunction: function(device) { return device.connected ? "" : "" }
+  property var labelFunction: function(device) { return device.name }
   property var devices: []
-  property var subtitleFunction: function(device) { return; }
+  property var subtitleFunction: function(device) { return ""; }
   property var toggleFunction: function(device) { return; }
 
   model: ScriptModel { values: root.devices }
@@ -41,12 +43,14 @@ Repeater {
       anchors.rightMargin: Theme.spaceSm
       spacing: Theme.spaceSm
 
-      SelectableRectangle {
+      ListRow {
         Layout.leftMargin: Theme.spaceSm
         Layout.rightMargin: Theme.spaceSm
-        text1: entry.modelData.connected ? "" : ""
-        text2: entry.modelData.name
-        text3: root.subtitleFunction(entry.modelData)
+        icon: root.iconFunction(entry.modelData)
+        label: root.labelFunction(entry.modelData)
+        subtitle: root.subtitleFunction(entry.modelData) ?? ""
+        highlighted: entry.modelData.connected
+        iconColor: entry.modelData.connected ? Theme.ui.accent ?? "" : Theme.ui.fg ?? ""
         clickFunction: function() { entry.showButtons = !entry.showButtons }
       }
 
