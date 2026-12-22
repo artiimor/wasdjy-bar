@@ -12,6 +12,7 @@ Switch {
   onClicked: changingFunction()
   contentItem: Text {
     font.pointSize: Theme.fontSize
+    font.family: Theme.textFont
     text: sw.text
     color: Theme.ui.fg ?? "white"
     leftPadding: sw.indicator.width + 8

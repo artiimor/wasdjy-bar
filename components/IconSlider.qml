@@ -63,6 +63,7 @@ RowLayout {
 
   Text {
     font.pointSize: Theme.fontSize
+    font.family: Theme.textFont
     text: inPercentaje? Math.round(root.value * 100) + " %" : root.value
     color: Theme.ui.accent2 ?? ""
   }

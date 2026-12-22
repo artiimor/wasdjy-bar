@@ -21,6 +21,7 @@ Row {
 
       Text {
         font.pointSize: Theme.fontSize
+        font.family: Theme.textFont
         id: text
         text: modelData.id % 10
         color: modelData.focused ?  Theme.ui.accent ?? "" : Theme.ui.fg ?? ""

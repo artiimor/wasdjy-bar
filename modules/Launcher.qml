@@ -31,6 +31,7 @@ PopUpPanel {
       color: Theme.ui.fg ?? ""
       placeholderTextColor: Qt.alpha(Theme.ui.fg ?? "transparent", 0.5)
       font.pixelSize: Theme.s(15)
+      font.family: Theme.textFont
       leftPadding: Theme.s(12)
       rightPadding: Theme.s(12)
       topPadding: Theme.s(10)

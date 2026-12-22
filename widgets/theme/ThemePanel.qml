@@ -81,6 +81,7 @@ MultiOptionPanel {
 
         Text {
           font.pointSize: Theme.fontSize
+          font.family: Theme.textFont
           anchors.horizontalCenter: parent.horizontalCenter
           text: entry.jsonData.name
           color: Theme.ui.fg ?? ""
