@@ -18,26 +18,27 @@ Repeater {
     property bool showButtons: false
     required property var modelData
     Layout.fillWidth: true
-    implicitHeight: col.implicitHeight
-    implicitWidth: col.implicitWidth
+    implicitHeight: col.implicitHeight + Theme.spaceMd
+    implicitWidth: col.implicitWidth + 2 * Theme.spaceSm
 
-    // fix for overlap
-
+    // The border is drawn on the delegate's own bounds; the content is inset
+    // inside it (no negative margins).
     Rectangle {
       anchors.fill: parent
       color: "transparent"
       border.color: entry.showButtons ? Theme.ui.border : "transparent"
       border.width: 1
-      anchors.leftMargin: Theme.s(-3)
-      anchors.rightMargin: Theme.s(-3)
-      anchors.bottomMargin: Theme.s(-6)
       radius: Panel.globalRadius
       z: 1
     }
 
     ColumnLayout {
       id: col
-      width: parent.width
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.leftMargin: Theme.spaceSm
+      anchors.rightMargin: Theme.spaceSm
       spacing: Theme.spaceSm
 
       SelectableRectangle {

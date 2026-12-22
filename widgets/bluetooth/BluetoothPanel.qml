@@ -23,8 +23,6 @@ MultiOptionPanel {
 
   Rectangle {
     z: 1
-    Layout.leftMargin: Theme.s(-3)
-    Layout.rightMargin: Theme.s(-3)
     radius: Panel.globalRadius
     Layout.fillWidth: true
     color: "transparent"

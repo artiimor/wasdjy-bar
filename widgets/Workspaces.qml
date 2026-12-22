@@ -11,13 +11,11 @@ Row {
 
   Repeater {
     model: Hyprland.workspaces.values.filter(w => w.monitor === root.monitor)
-    ColumnLayout {
+    Item {
       id: row
-      anchors.margins: Theme.spaceXl
-      spacing: Theme.spaceMd
-      Layout.preferredWidth: Theme.s(14)
-      Layout.preferredHeight: Theme.s(10)
       required property HyprlandWorkspace modelData
+      implicitWidth: text.implicitWidth
+      implicitHeight: text.implicitHeight
 
       Text {
         font.pointSize: Theme.fontSize
@@ -33,12 +31,12 @@ Row {
 
       Rectangle {
         visible: modelData.focused
-        color: modelData.focused ?  Theme.ui.accent ?? "" : Theme.ui.fg ?? ""
+        color: Theme.ui.accent ?? ""
         width: text.width
         height: 1
-        Layout.topMargin: Theme.s(-15)
+        anchors.bottom: text.bottom
+        anchors.bottomMargin: Theme.spaceMd
       }
     }
   }
 }
-
