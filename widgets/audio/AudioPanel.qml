@@ -5,12 +5,30 @@ import qs.config
 
 PopUpPanel {
   visible_name: "audio"
-  implicitHeight: Theme.s(60)
-
   property bool first: true
 
+  implicitHeight: calculateHeight()
+  onVisibleChanged: if (!visible) Audio.showAllDevices = false
+
+
+  Text {
+    id: mainTitle
+    anchors.top: parent.top
+    anchors.topMargin: Theme.s(20)
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.leftMargin: 10
+    anchors.rightMargin: 10
+    elide: Text.ElideRight
+    font.pointSize: Theme.fontSize * 0.8
+    text: "Principal" + (Audio.defaultName ? " · " + Audio.defaultName : "")
+    color: Theme.ui.accent2 ?? ""
+  }
+
   IconSlider {
-    anchors.verticalCenter: parent.verticalCenter
+    id: mainSlider
+    anchors.top: mainTitle.bottom
+    anchors.topMargin: Theme.s(2)
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.margins: 10
@@ -19,11 +37,57 @@ PopUpPanel {
     onMoved: (value) => Audio.setVolume(value)
   }
 
+  Column {
+    id: devicesColumn
+    visible: Audio.showAllDevices
+    anchors.top: mainSlider.bottom
+    anchors.topMargin: Theme.s(50)
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.margins: 10
+    spacing: Theme.s(10)
+
+    Repeater {
+      model: Audio.sinkNodes
+
+      delegate: Column {
+        required property var modelData
+        width: parent.width
+        spacing: Theme.s(2)
+
+        Text {
+          width: parent.width
+          elide: Text.ElideRight
+          font.pointSize: Theme.fontSize * 0.8
+          text: modelData.description || modelData.nickname || modelData.name
+          color: Theme.ui.accent2 ?? ""
+          MouseArea {
+            anchors.fill: parent
+            onClicked: function() {
+              Audio.setNodeAsDefaultAudioSink(modelData)
+            }
+            HoverHandler {
+              cursorShape: Qt.PointingHandCursor
+            }
+          }
+        }
+
+        IconSlider {
+          width: parent.width
+          icon: "\u{f057e}"
+          value: modelData.audio?.volume ?? 0
+          onMoved: (value) => Audio.setVolumeInNode(modelData, value)
+        }
+      }
+    }
+  }
+
   Connections { // This little fucker is a listener
     target: Audio
 
     function onVolumeChanged() {
       if (first) { first = false; return }
+
       if (Panel.activeSection != "audio") {
         Panel.lastActiveSection = Panel.activeSection
         Panel.passive = true
@@ -43,5 +107,14 @@ PopUpPanel {
       Panel.lastActiveSection = undefined
       Panel.passive = false
     }
+  }
+
+  function calculateHeight() {
+    height = Theme.s(20) + Theme.s(18) + Theme.s(24)
+    if (!devicesColumn.visible) {
+      return height
+    }
+
+    return height + (Audio.sinkNodes.length > 0 ? Theme.s(10) + Audio.sinkNodes.length * Theme.s(50) : 0)
   }
 }

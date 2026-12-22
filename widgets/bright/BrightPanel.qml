@@ -14,7 +14,7 @@ PopUpPanel {
   IconSlider {
     id: slider
     anchors.top: parent.top
-    anchors.topMargin: Theme.s(15)
+    anchors.topMargin: Theme.s(20)
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.margins: 10
@@ -23,11 +23,12 @@ PopUpPanel {
     onMoved: (value) => Bright.setBrightByPercentaje(value)
   }
 
+  // TODO have in the same item bottom and slider...
   // night mode
   Item {
     id: nightMode
     anchors.top: slider.bottom
-    anchors.topMargin: Theme.s(10)
+    anchors.topMargin: Theme.s(20)
     anchors.left: parent.left
     anchors.leftMargin: Theme.s(12)
     implicitWidth: row.implicitWidth
@@ -61,7 +62,7 @@ PopUpPanel {
     value: NightMode.nightTemperature
     inPercentaje: false
     anchors.top: slider.bottom
-    anchors.topMargin: Theme.s(10)
+    anchors.topMargin: Theme.s(20)
     anchors.left: nightMode.right
     anchors.right: parent.right
     icon: ""
