@@ -26,15 +26,13 @@ MultiOptionPanel {
 
   Rectangle {
     z: 1
-    anchors.leftMargin: Theme.s(-3)
-    anchors.rightMargin: Theme.s(-3)
+    Layout.leftMargin: Theme.s(-3)
+    Layout.rightMargin: Theme.s(-3)
     radius: Panel.globalRadius
     Layout.fillWidth: true
     color: "transparent"
     border.color: Theme.ui.border
     border.width: 1
-    anchors.left: parent.left
-    anchors.right: parent.right
     Layout.preferredHeight: networkList.height
 
 
