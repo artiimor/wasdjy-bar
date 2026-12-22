@@ -12,6 +12,13 @@ Singleton {
   readonly property real fontSize: Qt.application.font.pointSize * scale
   function s(v) { return Math.round(v * scale) }
 
+  // Spacing scale (margins, padding, spacing). Use these instead of raw numbers.
+  readonly property int spaceXs: s(2)   // fine tuning, gap between buttons
+  readonly property int spaceSm: s(4)   // small
+  readonly property int spaceMd: s(8)   // medium
+  readonly property int spaceLg: s(12)  // large
+  readonly property int spaceXl: s(16)  // extra large
+
   readonly property string textFont: "Monaco"
   readonly property string iconFont: "JetBrainsMono Nerd Font"
   property var allThemesDataJson: []

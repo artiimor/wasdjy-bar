@@ -35,9 +35,9 @@ MultiOptionPanel {
     ListView {
       id: bluetoothList
       z: -1
-      leftMargin: Theme.s(4)
-      topMargin: Theme.s(4)
-      bottomMargin: Theme.s(9)
+      leftMargin: Theme.spaceSm
+      topMargin: Theme.spaceSm
+      bottomMargin: Theme.spaceLg
       width: parent.width - 4
       height: Math.min(contentHeight, 300)
       clip: true
@@ -56,7 +56,7 @@ MultiOptionPanel {
           text1: modelData.connected? "\uf0c1" : ""
           text2: modelData.name
           text3: BluetoothService.getBatteryLevelText(modelData)
-          Layout.rightMargin: Theme.s(4)
+          Layout.rightMargin: Theme.spaceSm
           clickFunction: function() {
             BluetoothService.toggleDevice(entry.modelData)
           }
@@ -67,7 +67,7 @@ MultiOptionPanel {
         Text {
           font.pointSize: Theme.fontSize
           font.family: Theme.textFont
-          Layout.leftMargin: Theme.s(20)
+          Layout.leftMargin: Theme.spaceXl
           Layout.preferredWidth: Theme.s(310)
           visible: entry.modelData.pairing
           text: "Pairing"

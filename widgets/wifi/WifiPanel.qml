@@ -38,8 +38,8 @@ MultiOptionPanel {
 
     ListView {
       z: -1
-      leftMargin: Theme.s(2)
-      topMargin: Theme.s(4)
+      leftMargin: Theme.spaceXs
+      topMargin: Theme.spaceSm
       id: networkList
       width: parent.width - 4
       height: Math.min(contentHeight, 300)
@@ -59,8 +59,8 @@ MultiOptionPanel {
           text1: modelData.connected? "\uf0c1" : ""
           text2: modelData.name + " | " + Wifi.getIconBasedOnSignalStrength(modelData.signalStrength)
           text3: modelData.state === ConnectionState.Connecting ? "Pairing..." : Wifi.getNetworkSecurityType(modelData);
-          Layout.leftMargin: Theme.s(4)
-          Layout.rightMargin: Theme.s(4)
+          Layout.leftMargin: Theme.spaceSm
+          Layout.rightMargin: Theme.spaceSm
           clickFunction: function() {
             if (Wifi.requirePsk(entry.modelData)) {
               Wifi.selectedNetwork = entry.showPassword ? "" : entry.modelData.name
@@ -101,7 +101,7 @@ MultiOptionPanel {
               NumberAnimation { target: shake; property: "x"; to: 0; duration: 50 }
             }
 
-            Layout.leftMargin: Theme.s(8)
+            Layout.leftMargin: Theme.spaceMd
             Layout.preferredWidth: Theme.s(310)
             visible: entry.showPassword
             placeholderText: qsTr("Enter password")
@@ -123,8 +123,8 @@ MultiOptionPanel {
           Rectangle {
             visible: entry.showPassword
             color: "transparent"
-            Layout.leftMargin: Theme.s(8)
-            Layout.rightMargin: Theme.s(12)
+            Layout.leftMargin: Theme.spaceMd
+            Layout.rightMargin: Theme.spaceLg
             Layout.fillWidth: true
             implicitHeight: passwordField.height
 

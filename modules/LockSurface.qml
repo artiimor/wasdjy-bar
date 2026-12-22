@@ -85,7 +85,7 @@ Item {
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.verticalCenter: parent.verticalCenter
     anchors.verticalCenterOffset: -15
-    spacing: Theme.s(8)
+    spacing: Theme.spaceMd
 
     Text {
       text: "󰀄"
@@ -129,13 +129,13 @@ Item {
 
     Rectangle {
       anchors.fill: parent
-      anchors.margins: 2
+      anchors.margins: Theme.spaceXs
       radius: Math.max(0, root.fieldRadius - 2)
       color: root.cBg
 
       Row {
         anchors.centerIn: parent
-        spacing: Theme.s(8)
+        spacing: Theme.spaceMd
         Repeater {
           model: input.text.length
           Rectangle {

@@ -112,8 +112,8 @@ ShellRoot {
       Pill {
         id: workspacesPill
         anchors.top: parent.top
-        anchors.topMargin: Theme.s(3)
-        anchors.leftMargin: Theme.s(5)
+        anchors.topMargin: Theme.spaceSm
+        anchors.leftMargin: Theme.spaceSm
         anchors.left: parent.left
         border.width: 1
         border.color: Theme.ui.accent ?? ""

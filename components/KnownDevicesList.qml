@@ -38,11 +38,11 @@ Repeater {
     ColumnLayout {
       id: col
       width: parent.width
-      spacing: Theme.s(4)
+      spacing: Theme.spaceSm
 
       SelectableRectangle {
-        Layout.leftMargin: Theme.s(4)
-        Layout.rightMargin: Theme.s(4)
+        Layout.leftMargin: Theme.spaceSm
+        Layout.rightMargin: Theme.spaceSm
         text1: entry.modelData.connected ? "" : ""
         text2: entry.modelData.name
         text3: root.subtitleFunction(entry.modelData)
@@ -53,16 +53,16 @@ Repeater {
         visible: entry.showButtons
         SimpleSelectableRectangle {
           Layout.fillWidth: true
-          Layout.leftMargin: Theme.s(2)
-          Layout.rightMargin: Theme.s(2)
+          Layout.leftMargin: Theme.spaceXs
+          Layout.rightMargin: Theme.spaceXs
           text: "Forget"
           clickFunction: function() { entry.modelData.forget() }
         }
 
         SimpleSelectableRectangle {
           Layout.fillWidth: true
-          Layout.leftMargin: Theme.s(2)
-          Layout.rightMargin: Theme.s(2)
+          Layout.leftMargin: Theme.spaceXs
+          Layout.rightMargin: Theme.spaceXs
           text: entry.modelData.connected ? "Disconnect" : "Connect"
           clickFunction: function() { root.toggleFunction(entry.modelData) }
         }

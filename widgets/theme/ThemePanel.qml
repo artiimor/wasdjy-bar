@@ -40,7 +40,7 @@ MultiOptionPanel {
     Layout.preferredHeight: Theme.s(190)
     orientation: ListView.Horizontal
     clip: true
-    spacing: Theme.s(8)
+    spacing: Theme.spaceMd
     currentIndex: 0
     highlightFollowsCurrentItem: true
     focus: true
@@ -66,7 +66,7 @@ MultiOptionPanel {
       Column {
         id: content
         anchors.centerIn: parent
-        spacing: Theme.s(6)
+        spacing: Theme.spaceMd
 
         Image {
           anchors.horizontalCenter: parent.horizontalCenter
@@ -99,7 +99,7 @@ MultiOptionPanel {
           Row {
             id: dots
             anchors.centerIn: parent
-            spacing: Theme.s(4)
+            spacing: Theme.spaceSm
 
             Repeater {
               model: entry.jsonData.colors

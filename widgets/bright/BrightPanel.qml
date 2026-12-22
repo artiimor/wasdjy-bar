@@ -14,10 +14,10 @@ PopUpPanel {
   IconSlider {
     id: slider
     anchors.top: parent.top
-    anchors.topMargin: Theme.s(20)
+    anchors.topMargin: Theme.spaceXl
     anchors.left: parent.left
     anchors.right: parent.right
-    anchors.margins: 10
+    anchors.margins: Theme.spaceLg
     icon: Bright.getIcon()
     value: Bright.getActualBright()
     onMoved: (value) => Bright.setBrightByPercentaje(value)
@@ -28,9 +28,9 @@ PopUpPanel {
   Item {
     id: nightMode
     anchors.top: slider.bottom
-    anchors.topMargin: Theme.s(20)
+    anchors.topMargin: Theme.spaceXl
     anchors.left: parent.left
-    anchors.leftMargin: Theme.s(12)
+    anchors.leftMargin: Theme.spaceLg
     implicitWidth: row.implicitWidth
     implicitHeight: row.implicitHeight
 
@@ -62,7 +62,7 @@ PopUpPanel {
     value: NightMode.nightTemperature
     inPercentaje: false
     anchors.top: slider.bottom
-    anchors.topMargin: Theme.s(20)
+    anchors.topMargin: Theme.spaceXl
     anchors.left: nightMode.right
     anchors.right: parent.right
     icon: ""
