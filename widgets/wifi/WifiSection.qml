@@ -39,11 +39,7 @@ Section {
   }
 
   MouseArea {
-    onClicked: Panel.activatePanel(wifi.visible_name)
+    onClicked: Panel.activatePanel("wifi")
     anchors.fill: parent
-  }
-
-  WifiPanel {
-    id: wifi
   }
 }

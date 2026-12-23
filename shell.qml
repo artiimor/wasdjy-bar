@@ -107,6 +107,7 @@ ShellRoot {
       mask: Region {
         Region { item: workspacesPill }
         Region { item: centerPill }
+        Region { item: statusPill }
       }
 
       LateralNotchShape {
@@ -119,6 +120,67 @@ ShellRoot {
         anchors.left: parent.left
         color: "transparent"
         Workspaces {}
+      }
+
+      LateralNotchShape {
+        target: statusPill
+        mirrored: true
+      }
+
+      Pill {
+        id: statusPill
+        anchors.top: parent.top
+        anchors.right: parent.right
+        color: "transparent"
+
+        ColumnLayout {
+          spacing: Theme.spaceMd
+
+          RowLayout {
+            Layout.alignment: Qt.AlignRight
+            spacing: Theme.spaceXl
+
+            PowerSection {
+              visible: Power.hasBattery
+            }
+            BrightSection {
+              visible: true
+            }
+            AudioSection {
+              visible: true
+            }
+            BluetoothSection {
+              visible: true
+            }
+            WifiSection {
+              visible: true
+            }
+            NotificationSection {
+              visible: true
+            }
+          }
+
+          AudioPanel {
+            visible_name: "audio"
+            Layout.alignment: Qt.AlignRight
+          }
+          BluetoothPanel {
+            visible_name: "bluetooth"
+            Layout.alignment: Qt.AlignRight
+          }
+          WifiPanel {
+            visible_name: "wifi"
+            Layout.alignment: Qt.AlignRight
+          }
+          BrightPanel {
+            visible_name: "bright"
+            Layout.alignment: Qt.AlignRight
+          }
+          NotificationPanel {
+            visible_name: "notification"
+            Layout.alignment: Qt.AlignRight
+          }
+        }
       }
 
       NotchShape {
@@ -147,53 +209,13 @@ ShellRoot {
           visible_name: "singleNotification"
         }
 
-        PowerSection {
-          visible_name: "shell"
-        }
-        BrightSection {
-          visible_name: "shell"
-        }
-        AudioSection {
-          visible_name: "shell"
-        }
         Clock {
           visible_name: "shell"
-        }
-        BluetoothSection {
-          visible_name: "shell"
-        }
-        WifiSection {
-          visible_name: "shell"
-        }
-        NotificationSection{
-          visible_name: "shell"
-        }
-    
-        AudioPanel {
-          id: audio_panel
-          visible_name: "audio"
-        }
-
-        BluetoothPanel {
-          id: bluetooth_panel
-          visible_name: "bluetooth"
         }
 
         ThemePanel {
           id: themePanel
           visible_name: "themes"
-        }
-        WifiPanel {
-          id: wifi_panel
-          visible_name: "wifi"
-        }
-        BrightPanel {
-          id: bright_panel
-          visible_name: "bright"
-        }
-        NotificationPanel{
-          id: notification_panel
-          visible_name: "notification"
         }
         PowerMenuPanel{
           id: powerMenu

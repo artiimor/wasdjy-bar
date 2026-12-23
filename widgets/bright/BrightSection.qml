@@ -19,11 +19,7 @@ Section {
   }
 
   MouseArea {
-    onClicked: Panel.activatePanel(bright_panel.visible_name)
+    onClicked: Panel.activatePanel("bright")
     anchors.fill: parent
-  }
-
-  BrightPanel {
-    id: bright_panel
   }
 }
