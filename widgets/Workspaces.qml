@@ -28,15 +28,6 @@ Row {
           anchors.fill: parent
         }
       }
-
-      Rectangle {
-        visible: modelData.focused
-        color: Theme.ui.accent ?? ""
-        width: text.width
-        height: 1
-        anchors.bottom: text.bottom
-        anchors.bottomMargin: Theme.spaceXs
-      }
     }
   }
 }

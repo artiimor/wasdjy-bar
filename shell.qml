@@ -109,17 +109,17 @@ ShellRoot {
         Region { item: centerPill }
       }
 
+      LateralNotchShape {
+        target: workspacesPill
+      }
+
       Pill {
         id: workspacesPill
         anchors.top: parent.top
-        anchors.topMargin: Theme.spaceSm
-        anchors.leftMargin: Theme.spaceSm
         anchors.left: parent.left
-        border.width: 1
-        border.color: Theme.ui.accent ?? ""
         extraHeight: Theme.s(5)
-        Workspaces {
-        }
+        color: "transparent"
+        Workspaces {}
       }
 
       NotchShape {
