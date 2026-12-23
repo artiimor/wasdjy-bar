@@ -117,7 +117,6 @@ ShellRoot {
         id: workspacesPill
         anchors.top: parent.top
         anchors.left: parent.left
-        extraHeight: Theme.s(5)
         color: "transparent"
         Workspaces {}
       }
