@@ -7,6 +7,9 @@ Rectangle {
   default property alias content: holder.data
   property int extraHeight: Theme.s(10)
 
+  // Edge that stays still while the pill resizes: Qt.AlignLeft, AlignRight or AlignHCenter
+  property int contentAlignment: Qt.AlignHCenter
+
   // animation
   clip: true
   Behavior on implicitWidth {
@@ -26,7 +29,13 @@ Rectangle {
 
   RowLayout {
     id: holder
-    anchors.centerIn: parent
+    // pinned to the top and to the fixed edge, so only the shape moves
+    y: Math.round(extraHeight / 2)
+    x: {
+      if (contentAlignment === Qt.AlignLeft) return Theme.spaceSm
+      if (contentAlignment === Qt.AlignRight) return parent.width - width - Theme.spaceSm
+      return Math.round((parent.width - width) / 2)
+    }
     spacing: Theme.spaceXl
   }
 }

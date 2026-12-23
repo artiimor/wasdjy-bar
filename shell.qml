@@ -118,6 +118,7 @@ ShellRoot {
         id: workspacesPill
         anchors.top: parent.top
         anchors.left: parent.left
+        contentAlignment: Qt.AlignLeft
         color: "transparent"
         Workspaces {}
       }
@@ -131,6 +132,7 @@ ShellRoot {
         id: statusPill
         anchors.top: parent.top
         anchors.right: parent.right
+        contentAlignment: Qt.AlignRight
         color: "transparent"
 
         ColumnLayout {
