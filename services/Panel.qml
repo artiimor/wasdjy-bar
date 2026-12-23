@@ -13,7 +13,7 @@ Singleton {
   property var nonSelectableIdleModes: ["singleNotification"]
   property var activeMode: idleModes[idleIndex]
   property var temporalBackupMode: ""
-  property int globalRadius: Theme.s(4) // For good looking have it as a multiple of hyprland window radius
+  property int globalRadius: Theme.s(8) // For good looking have it as a multiple of hyprland window radius
   property string activeScreen: ""
   property bool passive: false
   property var sidePanels: ["audio", "bluetooth", "wifi", "bright", "notification"]
