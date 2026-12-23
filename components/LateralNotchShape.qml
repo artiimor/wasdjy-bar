@@ -11,7 +11,7 @@ Shape {
   property color strokeColor: Theme.ui.accent ?? "transparent"
 
   readonly property real pillWidth: Math.round(target.width)
-  readonly property real shapeHeight: target.height
+  readonly property real shapeHeight: Math.round(target.height)
   readonly property real cornerRadius: Panel.globalRadius
   readonly property real flareRadius: Panel.globalRadius
 
@@ -21,9 +21,9 @@ Shape {
   onFillColorChanged: repaintNudge = repaintNudge ? 0 : 0.01
   onStrokeColorChanged: repaintNudge = repaintNudge ? 0 : 0.01
 
-  // +0.5 puts the 1px vertical strokes on a pixel centre, or they smear over two
+  // The half pixel puts the 1px straight strokes on a pixel centre, or they smear over two
   x: Math.round(target.x) - flareRadius + 0.5
-  y: target.y - 1
+  y: Math.round(target.y) - 0.5
   preferredRendererType: Shape.CurveRenderer // Do not have weird pixels
 
   transform: Scale {
