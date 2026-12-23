@@ -16,7 +16,7 @@ Text {
   }
 
   function getVisibility() {
-    return Panel.sectionFor(QsWindow.window?.screen?.name) === visible_name;
+    return Panel.centerSectionFor(QsWindow.window?.screen?.name) === visible_name;
   }
 
   text: Time.time

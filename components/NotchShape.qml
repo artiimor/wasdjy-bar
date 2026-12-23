@@ -14,6 +14,10 @@ Shape {
   readonly property real cornerRadius: Panel.globalRadius
   readonly property real flareRadius: Panel.globalRadius
 
+  property real repaintNudge: 0
+  onFillColorChanged: repaintNudge = repaintNudge ? 0 : 0.01
+  onStrokeColorChanged: repaintNudge = repaintNudge ? 0 : 0.01
+
   x: target.x - flareRadius
   y: target.y - 1
   preferredRendererType: Shape.CurveRenderer // Do not have weird pixels
@@ -26,7 +30,7 @@ Shape {
     // coordinates relative to the pill's top-left, shifted by the flare
     // will paint from there Clockwise
     // Draw top line from left to right
-    startX: 0; startY: 0
+    startX: 0; startY: root.repaintNudge
     // Top horizontal line
     PathLine { x: root.pillWidth + 2 * root.flareRadius; y: 0 }
 

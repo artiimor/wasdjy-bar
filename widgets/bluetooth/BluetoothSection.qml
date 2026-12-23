@@ -18,12 +18,8 @@ Section {
   }
 
   MouseArea {
-    onClicked: Panel.activatePanel(bluetooth_panel.visible_name)
+    onClicked: Panel.activatePanel("bluetooth")
     anchors.fill: parent
-  }
-
-  BluetoothPanel {
-    id: bluetooth_panel
   }
 
   function getIcon(bluetooth_state) {

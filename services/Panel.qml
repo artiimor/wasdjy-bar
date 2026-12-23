@@ -13,9 +13,10 @@ Singleton {
   property var nonSelectableIdleModes: ["singleNotification"]
   property var activeMode: idleModes[idleIndex]
   property var temporalBackupMode: ""
-  property int globalRadius: Theme.s(8) // For good looking have it as a multiple of hyprland window radius
+  property int globalRadius: Theme.s(4) // For good looking have it as a multiple of hyprland window radius
   property string activeScreen: ""
   property bool passive: false
+  property var sidePanels: ["audio", "bluetooth", "wifi", "bright", "notification"]
 
   onActiveSectionChanged: activeScreen = panelActiveSectionIsInIdleMode()
     ? "" : (Hyprland.focusedMonitor?.name ?? "")
@@ -27,6 +28,11 @@ Singleton {
     return activeMode;
   }
 
+  // What the centre pill shows: it ignores the panels opened in the side pill
+  function centerSectionFor(screenName) {
+    const section = sectionFor(screenName);
+    return sidePanels.includes(section) ? activeMode : section;
+  }
 
   function activatePanel(visible_name) {
     if (activeSection == visible_name && activeSection != "singleNotification") {

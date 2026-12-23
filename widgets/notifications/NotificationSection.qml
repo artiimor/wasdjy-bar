@@ -21,12 +21,8 @@ Section {
 
   MouseArea {
     onClicked: function() {
-      Panel.activatePanel(notification.visible_name)
+      Panel.activatePanel("notification")
     }
     anchors.fill: parent
-  }
-
-  NotificationPanel {
-    id: notification
   }
 }

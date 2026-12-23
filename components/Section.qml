@@ -9,7 +9,7 @@ Item {
   visible: getVisibility()
 
   function getVisibility() {
-    const section = Panel.sectionFor(QsWindow.window?.screen?.name);
+    const section = Panel.centerSectionFor(QsWindow.window?.screen?.name);
     if (controlSection) {
       return Panel.idleModes.includes(section) && !Panel.nonSelectableIdleModes.includes(section);
     }
