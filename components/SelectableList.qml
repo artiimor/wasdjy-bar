@@ -7,6 +7,9 @@ ListView {
   id: root
   property var textFor: function(item) { return item.name }
   property var iconFor: function(item) {
+    if (item.icon == undefined) {
+      return ""
+    }
     return Quickshell.iconPath(item.icon)
   }
   signal activated(var item)
