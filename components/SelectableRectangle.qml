@@ -2,12 +2,14 @@ import QtQuick
 import QtQuick.Layouts
 import qs.config
 import qs.services
+import QtQuick.Effects
 
 Rectangle {
   default property alias content: row.data
   property string text1;
   property string text2;
   property string text3;
+  property string imagePath: "";
   property bool selected: false;
 
   required property var clickFunction;
@@ -37,6 +39,24 @@ Rectangle {
     anchors.leftMargin: Theme.spaceLg
     anchors.rightMargin: Theme.spaceLg
     spacing: Theme.spaceMd
+
+    Image {
+      readonly property int size: Math.round(Theme.fontSize * 1.5)
+
+      Layout.preferredWidth: size
+      Layout.preferredHeight: sizw
+      sourceSize: Qt.size(size, size)
+      fillMode: Image.PreserveAspectFit
+      visible: imagePath != ""
+      source: imagePath
+
+      layer.enabled: true
+      layer.effect: MultiEffect {
+        saturation: -1.0
+        colorization: 0.6
+        colorizationColor: Theme.ui.fg
+      }
+    }
 
     Text {
       font.pointSize: Theme.fontSize
