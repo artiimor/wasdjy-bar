@@ -47,7 +47,7 @@ Rectangle {
       Layout.preferredHeight: sizw
       sourceSize: Qt.size(size, size)
       fillMode: Image.PreserveAspectFit
-      visible: imagePath != ""
+      visible: imagePath != undefined
       source: imagePath
 
       layer.enabled: true
