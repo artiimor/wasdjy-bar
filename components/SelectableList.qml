@@ -1,3 +1,4 @@
+import Quickshell
 import QtQuick
 import QtQuick.Controls
 import qs.config
@@ -5,6 +6,9 @@ import qs.config
 ListView {
   id: root
   property var textFor: function(item) { return item.name }
+  property var iconFor: function(item) {
+    return Quickshell.iconPath(item.icon)
+  }
   signal activated(var item)
   signal dismissed()
 
@@ -40,6 +44,7 @@ ListView {
     required property int index
     required property var modelData
     width: ListView.view.width
+    imagePath: root.iconFor(modelData)
     text1: ""
     text2: root.textFor(modelData)
     selected: ListView.isCurrentItem
