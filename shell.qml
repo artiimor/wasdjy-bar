@@ -20,6 +20,7 @@ import qs.widgets.notifications
 import qs.widgets.theme
 import qs.widgets.powerMenu
 import qs.widgets.files
+import qs.widgets.dock
 import qs.services.launcher
 import QtQuick.Controls
 import Quickshell.Wayland
@@ -109,6 +110,7 @@ ShellRoot {
         Region { item: workspacesPill }
         Region { item: centerPill }
         Region { item: statusPill }
+        Region { item: dockPill }
       }
 
       LateralNotchShape {
@@ -230,13 +232,30 @@ ShellRoot {
           id: filesTui
           visible_name: "yazi"
         }
-    
+
         AvController {
           id: avController
           controlSection: true
         }
       }
-    
+
+      NotchShape {
+        target: dockPill
+        mirrored: true
+      }
+
+      Pill {
+        id: dockPill
+        anchors.bottom: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        color: "transparent"
+        border.width: 0
+
+        DockPanel {
+          id: dock
+        }
+      }
+
       HyprlandFocusGrab {
         id: grab
         active: topLevel.panelOpenHere

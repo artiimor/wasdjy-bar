@@ -6,10 +6,12 @@ import qs.services
 Shape {
   id: root
   required property Item target
+  property bool mirrored: false
   property color fillColor: Theme.ui.bg ?? "transparent"
   property color strokeColor: Theme.ui.accent ?? "transparent"
 
   readonly property real pillWidth: Math.round(target.width)
+  readonly property real pillHeight: Math.round(target.height)
   readonly property real shapeHeight: Math.round(target.height)
   readonly property real cornerRadius: Panel.globalRadius
   readonly property real flareRadius: Panel.globalRadius
@@ -22,6 +24,11 @@ Shape {
   x: Math.round(target.x) - flareRadius + 0.5
   y: Math.round(target.y) - 0.5
   preferredRendererType: Shape.CurveRenderer // Do not have weird pixels
+
+  transform: Scale {
+    origin.y: root.pillHeight / 2 + 0.5 // 0.5 to adjust the half pixel round
+    yScale: root.mirrored ? -1 : 1
+  }
 
   ShapePath {
     fillColor: root.fillColor
