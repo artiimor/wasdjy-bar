@@ -19,7 +19,7 @@ Singleton {
   readonly property int spaceLg: s(12)  // large
   readonly property int spaceXl: s(16)  // extra large
 
-  readonly property string textFont: "Monaco"
+  readonly property string textFont: "GeistMono Nerd Font"
   readonly property string iconFont: "JetBrainsMono Nerd Font"
   property var allThemesDataJson: []
   property string currentTheme: ""  // folder name of the active theme
