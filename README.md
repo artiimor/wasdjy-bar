@@ -1,47 +1,76 @@
 # wasdjy-bar
 
-Barra para Hyprland hecha con [Quickshell](https://quickshell.org). Arriba a la izquierda muestra los workspaces y en el centro una píldora que se transforma según lo que abras.
+A shell for Hyprland built with [Quickshell](https://quickshell.org): bar, wallpaper, notifications, launcher and lock screen. Workspaces sit at the top left, status icons at the top right, and a pill in the centre morphs into whatever you open.
 
-## Funcionalidad
+![The bar](screenshots/bar.png)
 
-| Elemento | Qué hace |
+It is the bar of [wasdjy](https://github.com/artiimor/wasdjy), a CachyOS ricing setup, and it relies on some of its scripts (see [Theming](#theming)).
+
+## Screenshots
+
+**Launcher**
+
+![Launcher](screenshots/launcher.png)
+
+**Theme selector**
+
+![Theme selector](screenshots/themes.png)
+
+| Power menu | Audio panel |
 |---|---|
-| Workspaces | Los de cada monitor. Clic para cambiar. |
-| Batería | Nivel y estado de carga (solo si hay batería). |
-| Brillo | Slider de brillo. |
-| Audio | Slider de volumen de la salida por defecto. |
-| Reloj | Hora. Clic para abrir el lanzador. |
-| Bluetooth | Encender/apagar, buscar, emparejar, conectar y desconectar. |
-| WiFi | Encender/apagar, escanear, conectar (pide contraseña WPA/WPA2/WPA3) y desconectar. |
-| Notificaciones | Aviso de 5 s en la barra e historial (clic para descartar). El interruptor silencia los avisos, pero se siguen guardando. |
-| Modo música | Pista actual, anterior/play/siguiente y visualizador. El botón lateral alterna entre barra y música. |
-| Lanzador | Búsqueda difusa de aplicaciones. `↑`/`↓`, `Enter`, `Esc`. |
-| Selector de temas | Miniaturas de los temas. `H`/`L`, `Enter`, `Esc`. |
-| Menú de apagado | Bloquear, suspender, reiniciar, apagar y cerrar sesión. |
+| ![Power menu](screenshots/powermenu.png) | ![Audio panel](screenshots/audio.png) |
 
-## Dependencias
+## Features
 
-| Paquete (Arch) | Para qué | Notas |
+| Element | What it does |
+|---|---|
+| Workspaces | The ones on each monitor. Click to switch. |
+| Battery | Level and charging state (only if there is a battery). |
+| Brightness | Brightness slider, plus night light toggle and colour temperature slider. |
+| Audio | Volume of the default output. The arrow expands every output: click a name to make it the default, or set its volume. |
+| Clock | Time. Click to open the launcher. |
+| Bluetooth | Turn on/off, scan, pair, connect, disconnect and forget. |
+| Wi-Fi | Turn on/off, scan, connect (asks for the WPA/WPA2/WPA3 password), disconnect and forget. |
+| Notifications | 5 s popup in the bar and a history (click to dismiss). The switch silences the popups, but notifications are still stored. |
+| Music mode | Current track, previous/play/next and a visualizer. The button next to the clock toggles between clock and music. |
+| Launcher | Fuzzy application search. `↑`/`↓`, `Enter`, `Esc`. |
+| Theme selector | Theme thumbnails. `H`/`L`, `Enter`, `Esc`. |
+| Power menu | Lock, suspend, restart, turn off and close session. `↑`/`↓`, `Enter`, `Esc`. |
+| File manager | [Yazi](https://yazi-rs.github.io) embedded in the centre pill. Closes when you quit Yazi. |
+| Wallpaper | Draws the wallpaper of the active theme on every monitor. |
+| Lock screen | Clock, date, user and password field, authenticated through PAM. |
+
+Changing the volume or the brightness (e.g. with media keys) opens the matching panel for a moment.
+
+The interface itself is currently in Spanish in some places (panel titles, lock screen).
+
+## Dependencies
+
+| Package (Arch) | Used for | Notes |
 |---|---|---|
-| `quickshell` | Ejecuta la barra (`qs`) | |
-| `hyprland` | Workspaces, monitor activo y foco | No funciona en otros compositores. |
-| `bluez` | Bluetooth | BlueZ es la pila Bluetooth de Linux. La barra habla con su servicio por D-Bus: `sudo systemctl enable --now bluetooth`. No hay diálogo de PIN. |
-| `networkmanager` | WiFi | `sudo systemctl enable --now NetworkManager`. Solo usa el primer adaptador WiFi. |
-| `pipewire` (+ `pipewire-pulse`, `wireplumber`) | Volumen y captura de audio para CAVA | |
-| `cava` | Visualizador del modo música | Ver [CAVA](#cava). |
-| `upower` | Batería | |
-| `brightnessctl` | Cambiar el brillo | Ver [Brillo](#brillo). |
-| `ttf-jetbrains-mono-nerd` | Iconos | Sin una Nerd Font se ven cuadrados. |
+| `quickshell` | Runs the bar (`qs`) | |
+| `hyprland` | Workspaces, focused monitor and focus grab | Does not work on other compositors. |
+| `qmltermwidget` | Embedded terminal for the file manager | The shell does not load without it. See [Theming](#theming) for its colour schemes. |
+| `yazi` | File manager | Expected at `/usr/bin/yazi`. |
+| `bluez` | Bluetooth | `sudo systemctl enable --now bluetooth`. There is no PIN dialog. |
+| `networkmanager` | Wi-Fi | `sudo systemctl enable --now NetworkManager`. Only the first Wi-Fi adapter is used. |
+| `pipewire` (+ `pipewire-pulse`, `wireplumber`) | Volume and audio capture for CAVA | |
+| `cava` | Music mode visualizer | See [CAVA](#cava). |
+| `upower` | Battery | |
+| `brightnessctl` | Setting the brightness | See [Brightness](#brightness). |
+| `hyprsunset` | Night light | Must be running. |
+| `ttf-jetbrains-mono-nerd` | Icons | Without a Nerd Font they show up as boxes. |
+| `ttf-monaco-nerd-font-git` (AUR) | Text font (`Monaco`) | Change it in `config/Theme.qml`. |
 | `uwsm` | "Close session" (`uwsm stop`) | |
-| `ghostty` | Abrir apps de terminal desde el lanzador | |
-| `systemd` | Bloquear, suspender, reiniciar, apagar | El bloqueo necesita un bloqueador que escuche a `loginctl` (p. ej. `hypridle` + `hyprlock`). |
-| `wasdjy-theme` | Listar y aplicar temas | Script de [wasdjy](#tema), no está en este repo. |
+| `ghostty` | Terminal apps opened from the launcher | |
+| `systemd` | Lock, suspend, restart, turn off | See [Lock screen](#lock-screen). |
+| `wasdjy-theme`, `wasdjy-background` | Listing and applying themes, finding the wallpaper | Scripts from [wasdjy](https://github.com/artiimor/wasdjy), not in this repo. |
 
-La música se controla por MPRIS, así que vale cualquier reproductor compatible. La barra actúa como servidor de notificaciones: no puede convivir con otro (`dunst`, `mako`, `swaync`).
+Music is controlled over MPRIS, so any compatible player works. The bar is a notification server: it cannot run alongside another one (`dunst`, `mako`, `swaync`).
 
 ### CAVA
 
-[CAVA](https://github.com/karlstav/cava) analiza el audio y la barra dibuja su salida. Solo se ejecuta en modo música. Necesita el fichero `~/.config/cava/wasdjy`, que **no está en el repo**:
+[CAVA](https://github.com/karlstav/cava) analyses the audio and the bar draws its output. It only runs in music mode. It needs the file `~/.config/cava/wasdjy`, which is **not in this repo**:
 
 ```ini
 [general]
@@ -59,70 +88,96 @@ ascii_max_range = 100
 channels = mono
 ```
 
-`bars = 20` y `ascii_max_range = 100` deben coincidir con lo que espera `modules/Music.qml`.
+`bars = 20` and `ascii_max_range = 100` must match what `modules/Music.qml` expects.
 
-### Brillo
+### Brightness
 
-La ruta del backlight está fija en `services/Bright.qml`: `/sys/class/backlight/amdgpu_bl1/`. En otro equipo, mira el nombre con `ls /sys/class/backlight` y cámbialo.
+The backlight path is hardcoded in `services/Bright.qml`: `/sys/class/backlight/amdgpu_bl1/`. On another machine, find the name with `ls /sys/class/backlight` and change it.
 
-## Tema
+### Lock screen
 
-Los colores se leen de `~/.config/themes/current/theme.json`, sección `ui`:
+"Lock" runs `loginctl lock-session`, so something has to listen for it and call the bar. With `hypridle`:
 
-`bg`, `surface`, `fg`, `muted`, `accent`, `accent2`, `border`, `cyan`, `mint`, `launcherBg`, `launcherSel`
-
-## Colaborar
-
-### Estructura
-
-| Carpeta | Qué va | Ejemplos |
-|---|---|---|
-| `components/` | UI reutilizable, sin saber de ninguna funcionalidad | `PopUpPanel`, `MultiOptionPanel`, `BarSection`, `IconSlider`, `SelectableRectangle`, `Pill` |
-| `widgets/` | Piezas de una funcionalidad concreta | `AudioPanel`, `WifiSection`, `ThemePanel` |
-| `modules/` | Vistas completas dentro de la píldora central | `Launcher`, `Music` |
-| `services/` | Lógica y datos, sin UI | `Audio`, `Wifi`, `Panel` |
-| `config/` | Configuración global | `Theme` |
-
-`shell.qml` es el punto de entrada y monta todo lo anterior.
-
-Todo es Quickshell, así que la pregunta para colocar un fichero es: ¿sabe de una funcionalidad (wifi, audio…)? Si no, va en `components/`; si solo tiene lógica, en `services/`.
-
-### Criterios
-
-- Si dos paneles repiten la misma UI, sácala a `components/`. Ejemplo: `IconSlider` lo usan `AudioPanel` y `BrightPanel`.
-- Los colores salen de `Theme.ui` y el radio de `Panel.globalRadius`.
-- Las carpetas se importan como `qs.<carpeta>`, p. ej. `import qs.components`.
-
-### Pendiente
-
-- Lista navegable por teclado común para el lanzador y el selector de temas. En el lanzador `H`/`J`/`K`/`L` no pueden navegar solas porque se escribe en el buscador.
-- Lógica compartida en `components/Section.qml`.
-- Código repetido en `widgets/Clock.qml`.
-
-## Uso
-
-```sh
-make off    # apaga la barra instalada
-make up     # arranca la de este repo
-make on     # vuelve a arrancar la instalada
-make sync   # copia este repo a ~/.config/quickshell
+```ini
+general {
+    lock_cmd = qs ipc call lock lock || pidof hyprlock || hyprlock
+    before_sleep_cmd = loginctl lock-session
+}
 ```
 
-`make sync` usa `wasdjy-bar-sync`, que trabaja sobre el clon de `~/.local/share/wasdjy-bar`, no sobre la carpeta desde la que lo lances.
+`hyprlock` is only a fallback for when the bar is not running. To be able to relaunch the bar if it dies while locked, enable `allow_session_lock_restore` in Hyprland.
 
-## IPC y atajos
+## Theming
+
+Colours are read from the `ui` section of `~/.config/themes/current/theme.json`:
+
+`bg`, `surface`, `fg`, `muted`, `accent`, `accent2`, `accentDim`, `red`, `border`, `cyan`, `mint`, `launcherBg`, `launcherSel`
+
+`~/.config/themes/current` is a symlink to the active theme folder. The embedded terminal uses the QMLTermWidget colour scheme with the same name as that folder; wasdjy ships them in its `wasdjy-qmltermwidget` package.
+
+## Usage
+
+Try it straight from a clone:
 
 ```sh
-qs ipc call panel toggle launcher    # también: themes, powermenu, audio, wifi, bluetooth, bright, notification
-qs ipc call bartheme reload          # recargar colores
+qs -p .
 ```
 
-Ejemplo en Hyprland (Lua):
+The Makefile is meant for a wasdjy install, where the bar lives in `~/.config/quickshell`:
+
+```sh
+make off    # stop the installed bar
+make up     # run the one in this repo, in the foreground
+make on     # start the installed one again
+make sync   # install the bar into ~/.config/quickshell
+```
+
+`make sync` calls `wasdjy-bar-sync`, which pulls and copies the clone in `~/.local/share/wasdjy-bar`, not the folder you run it from.
+
+## IPC and keybindings
+
+```sh
+qs ipc call panel toggle launcher    # also: themes, powermenu, yazi, audio, wifi, bluetooth, bright, notification
+qs ipc call lock lock                # lock the screen
+qs ipc call nightMode nightModeState true    # night light on/off
+qs ipc call bartheme reload          # reload colours and wallpaper
+```
+
+Hyprland example (Lua):
 
 ```lua
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("qs ipc call panel toggle launcher"))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("qs ipc call panel toggle themes"))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("qs ipc call panel toggle powermenu"))
+hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("qs ipc call panel toggle yazi"))
 ```
 
-Al probar con `make up`, añade `-p .` a las llamadas `qs ipc`.
+When testing with `make up`, add `-p .` to the `qs ipc` calls.
+
+## Contributing
+
+### Layout
+
+| Folder | What goes there | Examples |
+|---|---|---|
+| `components/` | Reusable UI that knows nothing about any feature | `PopUpPanel`, `MultiOptionPanel`, `BarSection`, `IconSlider`, `SelectableRectangle`, `Pill` |
+| `widgets/` | Pieces of a specific feature | `AudioPanel`, `WifiSection`, `ThemePanel` |
+| `modules/` | Full views, such as those inside the centre pill | `Launcher`, `Music` |
+| `services/` | Logic and data, no UI | `Audio`, `Wifi`, `Panel` |
+| `config/` | Global configuration | `Theme` |
+
+`shell.qml` is the entry point and assembles all of the above.
+
+Everything is Quickshell, so the question when placing a file is: does it know about a feature (Wi-Fi, audio…)? If not, it goes in `components/`; if it is only logic, in `services/`.
+
+### Guidelines
+
+- If two panels repeat the same UI, move it to `components/`. Example: `IconSlider` is used by both `AudioPanel` and `BrightPanel`.
+- Colours come from `Theme.ui` and the radius from `Panel.globalRadius`.
+- Folders are imported as `qs.<folder>`, e.g. `import qs.components`.
+
+### To do
+
+- A common keyboard-navigable list for the launcher and the theme selector. In the launcher `H`/`J`/`K`/`L` cannot navigate on their own because you are typing in the search box.
+- Shared logic in `components/Section.qml`.
+- Duplicated code in `widgets/Clock.qml`.
