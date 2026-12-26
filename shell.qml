@@ -19,6 +19,7 @@ import qs.modules.notifications
 import qs.widgets.notifications
 import qs.widgets.theme
 import qs.widgets.powerMenu
+import qs.widgets.files
 import qs.services.launcher
 import QtQuick.Controls
 import Quickshell.Wayland
