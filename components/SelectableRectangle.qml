@@ -44,7 +44,7 @@ Rectangle {
       readonly property int size: Math.round(Theme.fontSize * 1.5)
 
       Layout.preferredWidth: size
-      Layout.preferredHeight: sizw
+      Layout.preferredHeight: size
       sourceSize: Qt.size(size, size)
       fillMode: Image.PreserveAspectFit
       visible: imagePath != undefined

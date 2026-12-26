@@ -251,6 +251,32 @@ ShellRoot {
         color: "transparent"
         border.width: 0
 
+        property bool shown: false
+        // Hidden: push the dock down, leaving 2px on screen to catch the cursor
+        anchors.bottomMargin: shown ? 0 : 2 - height
+
+        Behavior on anchors.bottomMargin {
+          NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
+        }
+
+        HoverHandler {
+          parent: dockPill
+          onHoveredChanged: {
+            if (hovered) {
+              hideDockTimer.stop()
+              dockPill.shown = true
+            } else {
+              hideDockTimer.restart()
+            }
+          }
+        }
+
+        Timer {
+          id: hideDockTimer
+          interval: 300
+          onTriggered: dockPill.shown = false
+        }
+
         DockPanel {
           id: dock
         }
