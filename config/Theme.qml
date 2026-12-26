@@ -22,7 +22,7 @@ Singleton {
   readonly property string textFont: "Monaco"
   readonly property string iconFont: "JetBrainsMono Nerd Font"
   property var allThemesDataJson: []
-  property var currentTheme: "matte-black" // TODO fix initial value
+  property string currentTheme: ""  // folder name of the active theme
 
   property string wallpaper: "file://" + Quickshell.env("HOME") + "/.config/themes/current/backgrounds/default.jpg"
 
@@ -38,6 +38,18 @@ Singleton {
     }
   }
  
+  Process {
+    id: currentThemeProc
+    command: ["readlink", Quickshell.env("HOME") + "/.config/themes/current"]
+    running: true
+
+    stdout: SplitParser {
+      onRead: data => {
+        if (data.trim() !== "") root.currentTheme = data.trim().split("/").pop();
+      }
+    }
+  }
+
   FileView {
     id: themeFile
     path: Quickshell.env("HOME") + "/.config/themes/current/theme.json"
@@ -57,6 +69,7 @@ Singleton {
     function reload(): void {
       themeFile.reload();
       wallpaperProc.running = true;
+      currentThemeProc.running = true;
     }
   }
 
