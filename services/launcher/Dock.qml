@@ -16,6 +16,7 @@ Singleton {
   }
 
   // ugly fix to prevent our cursor from moving when we have cursor.no_warps
+  // claudio helped me i was a bit lazy
   function focusWithoutWarp(topLevel) {
     Quickshell.execDetached(["hyprctl", "eval", `
       local previous = hl.get_config("cursor:no_warps")
