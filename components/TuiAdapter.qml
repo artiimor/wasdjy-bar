@@ -19,7 +19,7 @@ PopUpPanel {
     sourceComponent: QMLTermWidget {
       id: terminal
       anchors.fill: parent
-      colorScheme: Theme.currentTheme
+      colorScheme: "wasdjy"
       font.family: Theme.textFont
       font.pointSize: Theme.fontSize
       session: QMLTermSession{
