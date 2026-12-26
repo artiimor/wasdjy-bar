@@ -219,9 +219,15 @@ ShellRoot {
           id: themePanel
           visible_name: "themes"
         }
-        PowerMenuPanel{
+
+        PowerMenuPanel {
           id: powerMenu
           visible_name: "powermenu"
+        }
+
+        FilesTui {
+          id: filesTui
+          visible_name: "yazi"
         }
     
         AvController {
