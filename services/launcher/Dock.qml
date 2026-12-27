@@ -7,7 +7,7 @@ import Quickshell.Hyprland
 Singleton {
   function getApplicationGroups() {
     let appHash = {};
-    let hyprlandTopLevels = Dock.getTopLevelsInActiveWorkspace()
+    let hyprlandTopLevels =Hyprland.focusedWorkspace.toplevels.values
 
     for(var i = 0; i < hyprlandTopLevels.length ; i++){
       var topLevel = hyprlandTopLevels[i];
@@ -20,11 +20,6 @@ Singleton {
     }
 
     return appHash
-  }
-  // Change it to have an array with groups. If i have three ghostty i want only one symbol. Then i can get the preview.
-  // If i have one without preview
-  function getTopLevelsInActiveWorkspace() {
-    return Hyprland.focusedWorkspace.toplevels.values
   }
 
   function getDesktopEntryFromTopLevel(appId) {
