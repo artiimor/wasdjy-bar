@@ -250,6 +250,7 @@ ShellRoot {
         anchors.horizontalCenter: parent.horizontalCenter
         color: "transparent"
         border.width: 0
+        pinBottom: true
 
         property bool shown: false
         // Hidden: push the dock down, leaving 2px on screen to catch the cursor
@@ -279,6 +280,7 @@ ShellRoot {
 
         DockPanel {
           id: dock
+          open: dockPill.shown
         }
       }
 

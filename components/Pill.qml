@@ -9,6 +9,7 @@ Rectangle {
 
   // Edge that stays still while the pill resizes: Qt.AlignLeft, AlignRight or AlignHCenter
   property int contentAlignment: Qt.AlignHCenter
+  property bool pinBottom: false
 
   // animation
   clip: true
@@ -30,7 +31,9 @@ Rectangle {
   RowLayout {
     id: holder
     // pinned to the top and to the fixed edge, so only the shape moves
-    y: Math.round(extraHeight / 2)
+    y: pinBottom
+      ? parent.height - height - Math.round(extraHeight / 2)
+      : Math.round(extraHeight / 2)
     x: {
       if (contentAlignment === Qt.AlignLeft) return Theme.spaceSm
       if (contentAlignment === Qt.AlignRight) return parent.width - width - Theme.spaceSm

@@ -26,9 +26,6 @@ Singleton {
     return DesktopEntries.heuristicLookup(appId)
   }
 
-  // For allow previews:
-  // ScreencopyView (de Quickshell.Wayland), con captureSource: topLevel.wayland, live: true
-
   // ugly fix to prevent our cursor from moving when we have cursor.no_warps
   // claudio helped me i was a bit lazy
   function focusWithoutWarp(topLevel) {
