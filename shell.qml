@@ -263,7 +263,7 @@ ShellRoot {
         HoverHandler {
           parent: dockPill
           onHoveredChanged: {
-            if (hovered) {
+            if (hovered && dock.groupList.length > 0) {
               hideDockTimer.stop()
               dockPill.shown = true
             } else {

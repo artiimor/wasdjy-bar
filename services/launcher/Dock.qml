@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell.Hyprland
 
 Singleton {
+  // TODO keep only one function
   function getApplicationGroups() {
     let appHash = {};
     let hyprlandTopLevels =Hyprland.focusedWorkspace.toplevels.values
@@ -20,6 +21,11 @@ Singleton {
     }
 
     return appHash
+  }
+
+  function getGroupsAsHashList() {
+    return Object.entries(getApplicationGroups())
+      .map(([appId, toplevels]) => ({ appId, toplevels }))
   }
 
   function getDesktopEntryFromTopLevel(appId) {

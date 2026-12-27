@@ -17,6 +17,7 @@ Column {
   property string selectedAppId: ""
 
   readonly property var groups: Dock.getApplicationGroups()
+  readonly property var groupList: Dock.getGroupsAsHashList()
   // Windows of the clicked app, only when there is something to choose
   readonly property var selectedWindows: {
     const windows = groups[selectedAppId] ?? []
@@ -100,8 +101,7 @@ Column {
     Repeater {
       // I hate fucking js
       // [{ appId, toplevels }, ...]
-      model: Object.entries(root.groups)
-        .map(([appId, toplevels]) => ({ appId, toplevels }))
+      model: root.groupList
 
       // The slot widens with the zoom, pushing the neighbours aside
       Item {
