@@ -113,7 +113,7 @@ ShellRoot {
         Region { item: dockPill }
       }
 
-      LateralNotchShape {
+      SideNotch {
         target: workspacesPill
       }
 
@@ -126,7 +126,7 @@ ShellRoot {
         Workspaces {}
       }
 
-      LateralNotchShape {
+      SideNotch {
         target: statusPill
         mirrored: true
       }
@@ -188,7 +188,7 @@ ShellRoot {
         }
       }
 
-      NotchShape {
+      CenterNotch {
         target: centerPill
       }
 
@@ -239,7 +239,7 @@ ShellRoot {
         }
       }
 
-      NotchShape {
+      CenterNotch {
         target: dockPill
         mirrored: true
       }
