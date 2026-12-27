@@ -5,15 +5,34 @@ import QtQuick
 import Quickshell.Hyprland
 
 Singleton {
-  // We do not need the workspace in different monitors because we want it to emerge when focused
-  // at least for now
+  function getApplicationGroups() {
+    let appHash = {};
+    let hyprlandTopLevels = Dock.getTopLevelsInActiveWorkspace()
+
+    for(var i = 0; i < hyprlandTopLevels.length ; i++){
+      var topLevel = hyprlandTopLevels[i];
+      var appId = topLevel.wayland.appId
+      if (appHash[appId] === undefined ) {
+        appHash[appId] = [topLevel]
+      } else {
+        appHash[appId].push(topLevel)
+      }
+    }
+
+    return appHash
+  }
+  // Change it to have an array with groups. If i have three ghostty i want only one symbol. Then i can get the preview.
+  // If i have one without preview
   function getTopLevelsInActiveWorkspace() {
     return Hyprland.focusedWorkspace.toplevels.values
   }
 
-  function getDesktopEntryFromTopLevel(topLevel) {
-    return DesktopEntries.heuristicLookup(topLevel.wayland.appId)
+  function getDesktopEntryFromTopLevel(appId) {
+    return DesktopEntries.heuristicLookup(appId)
   }
+
+  // For allow previews:
+  // ScreencopyView (de Quickshell.Wayland), con captureSource: topLevel.wayland, live: true
 
   // ugly fix to prevent our cursor from moving when we have cursor.no_warps
   // claudio helped me i was a bit lazy
