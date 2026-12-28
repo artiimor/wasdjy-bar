@@ -41,20 +41,24 @@ Shape {
     PathLine { x: root.pillWidth + 2 * root.flareSize; y: 0 }
 
     // Draw first top right vertical line corner
-    PathLine { x: root.pillWidth + 2 * root.flareSize; y: root.flareSize }
     PathLine { x: root.pillWidth + 2 * root.flareSize - root.flareSize; y: root.flareSize }
 
     // Draw right vertical line
-    PathLine { x: root.pillWidth + root.flareSize; y: root.shapeHeight }
+    PathLine { x: root.pillWidth + root.flareSize; y: root.shapeHeight - root.flareSize }
+    
+    // Draw right diagonal line
+    PathLine { x: root.pillWidth; y: root.shapeHeight }
 
     // Draw bottom line
-    PathLine { x: root.flareSize; y: root.shapeHeight }
+    PathLine { x: root.flareSize + root.flareSize; y: root.shapeHeight }
+
+    // Draw right diagonal line
+    PathLine { x: root.flareSize; y: root.shapeHeight - root.flareSize }
 
     // Draw left vertical line
     PathLine { x: root.flareSize; y: root.flareSize }
 
     // Draw first top right vertical line corner
-    PathLine { x: 0; y: root.flareSize }
     PathLine { x: 0; y: 0 }
   }
 }

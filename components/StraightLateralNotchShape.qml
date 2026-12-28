@@ -41,11 +41,13 @@ Shape {
     PathLine { x: root.pillWidth + 2 * root.flareSize; y: 0 }
 
     // Draw right vertical line corner
-    PathLine { x: root.pillWidth + 2 * root.flareSize; y: root.flareSize }
     PathLine { x: root.pillWidth + root.flareSize; y: root.flareSize }
 
     // Draw vertical line
-    PathLine { x: root.pillWidth + root.flareSize; y: root.shapeHeight }
+    PathLine { x: root.pillWidth + root.flareSize; y: root.shapeHeight - root.flareSize }
+
+    // Draw diagonal line
+    PathLine { x: root.pillWidth; y: root.shapeHeight }
 
     // Draw bottom line
     PathLine { x: 0; y: root.shapeHeight }
