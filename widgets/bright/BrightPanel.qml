@@ -56,7 +56,6 @@ PopUpPanel {
       anchors.fill: parent
       onClicked: function() {
         NightMode.toggleNightMode()
-        console.log(NightMode.nightModeActive)
       }
       HoverHandler {
         cursorShape: Qt.PointingHandCursor

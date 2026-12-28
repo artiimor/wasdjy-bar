@@ -33,6 +33,7 @@ ShellRoot {
 
   Component.onCompleted: function() { // Need to initialize the singleton...
     NightMode.turnOffNightMode()
+    ConfigFile.load()
   }
 
   Wallpaper {}

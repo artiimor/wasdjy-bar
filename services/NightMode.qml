@@ -23,8 +23,6 @@ Singleton {
   }
 
   function changeTemperature(temperature) {
-    console.log("FALE")
-    console.log(temperature)
     nightTemperature = temperature
     if (nightModeActive) {
       setter.command = ["hyprctl", "hyprsunset", "temperature", nightTemperature];
