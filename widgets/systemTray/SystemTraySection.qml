@@ -37,7 +37,7 @@ Section {
           }
 
           TapHandler {
-            onDoubleTapped: app.modelData.activate()
+            onTapped: app.modelData.activate()
           }
 
           TapHandler {
