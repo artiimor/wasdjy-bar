@@ -8,39 +8,60 @@ import qs.config
 
 Section {
   id: root
-  visible: true
+  property bool expanded: false
+
+  visible: SystemTray.items.values.length > 0
   implicitWidth: row.implicitWidth
   implicitHeight: row.implicitHeight
 
   RowLayout {
     id: row
-    spacing: Theme.spaceXl
+    spacing: root.expanded ? Theme.spaceM : Theme.spaceXl
 
-    Repeater {
-      model: SystemTray.items.values
+    RowLayout {
+      visible: root.expanded
+      spacing: Theme.spaceXl
 
-      BarSection {
-        id: app
-        required property SystemTrayItem modelData
+      Repeater {
+        model: SystemTray.items.values
 
-        section_color: Theme.ui.fg ?? ""
-        imagePath: modelData.icon
+        BarSection {
+          id: app
+          required property SystemTrayItem modelData
 
-        HoverHandler {
-          cursorShape: Qt.PointingHandCursor
-        }
+          section_color: Theme.ui.fg ?? ""
+          imagePath: modelData.icon
 
-        TapHandler {
-          onDoubleTapped: app.modelData.activate()
-        }
+          HoverHandler {
+            cursorShape: Qt.PointingHandCursor
+          }
 
-        TapHandler {
-          acceptedButtons: Qt.RightButton
-          onTapped: point => {
-            const p = app.mapToItem(null, point.position.x, point.position.y)
-            app.modelData.display(app.QsWindow.window, p.x, p.y)
+          TapHandler {
+            onDoubleTapped: app.modelData.activate()
+          }
+
+          TapHandler {
+            acceptedButtons: Qt.RightButton
+            onTapped: point => {
+              const p = app.mapToItem(null, point.position.x, point.position.y)
+              app.modelData.display(app.QsWindow.window, p.x, p.y)
+            }
           }
         }
+      }
+    }
+
+    // i want it next to my options
+    BarSection {
+      section_color: Theme.ui.fg ?? ""
+      icon: root.expanded ? "\ueab6" : "\ueab5"
+
+      HoverHandler {
+        cursorShape: Qt.PointingHandCursor
+      }
+
+      TapHandler {
+        onTapped: root.expanded = !root.expanded
       }
     }
   }
