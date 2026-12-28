@@ -1,3 +1,4 @@
+//@ pragma UseQApplication
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
@@ -24,6 +25,7 @@ import qs.widgets.dock
 import qs.services.launcher
 import QtQuick.Controls
 import Quickshell.Wayland
+import qs.widgets.systemTray
 
 ShellRoot {
   id: root
@@ -145,6 +147,9 @@ ShellRoot {
           RowLayout {
             Layout.alignment: Qt.AlignRight
             spacing: Theme.spaceXl
+
+            SystemTraySection {
+            }
 
             PowerSection {
               visible: Power.hasBattery
