@@ -12,6 +12,9 @@ MultiOptionPanel {
   enabledCheck: Notification.showNotifications
   changingFunction: function() { Notification.onOffShowNotifications() }
   customWidth: Theme.s(500)
+  actionIcon: "\uf1f8"
+  actionActive: notificationList.count > 0
+  actionFunction: function() { Notification.dismissAll() }
 
   ListView {
     id: notificationList
@@ -24,19 +27,16 @@ MultiOptionPanel {
       policy: ScrollBar.AsNeeded
     }
 
-    delegate: ColumnLayout {
-      id: entry
+    delegate: NotificationCard {
       required property var modelData
       width: ListView.view.width
-      spacing: Theme.spaceSm
+      color: Theme.ui.surface ?? ""
+      notification: modelData
 
-      SelectableRectangle {
-        text1: modelData.appName + " | "
-        text2: modelData.summary
-        // text3:
-        clickFunction: function() {
-          modelData.dismiss()
-        }
+      MouseArea {
+        anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
+        onClicked: modelData.dismiss()
       }
     }
   }

@@ -1,21 +1,16 @@
-import QtQuick;
-import QtQuick.Layouts
+import QtQuick
 import qs.components
 import qs.config
 import qs.services.notifications
 
 Section {
-  property string message: ""
-  implicitWidth: row.implicitWidth
-  implicitHeight: row.implicitHeight
+  implicitWidth: Theme.s(280)
+  implicitHeight: card.implicitHeight
 
-  RowLayout {
-    id: row
-    spacing: Theme.spaceLg
-
-    BarSection {
-      text: Notification.message
-      section_color: Theme.ui.accent2 ?? ""
-    }
+  NotificationCard {
+    id: card
+    anchors.fill: parent
+    color: "transparent"
+    notification: Notification.current
   }
 }

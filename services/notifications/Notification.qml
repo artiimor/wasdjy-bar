@@ -2,11 +2,12 @@ pragma Singleton
 
 import Quickshell
 import Quickshell.Services.Notifications
-import QtQml
+import QtQuick
 import qs.services
 
 Singleton {
-  property string message: ""
+  id: root
+  property var current: null
   property var backupPanel: ""
   property var server: notifications
   property var trackedNotifications: notifications.trackedNotifications
@@ -17,7 +18,7 @@ Singleton {
     onNotification: function(notification) {
       notification.tracked = true
       if (!showNotifications) return;
-      message = notification.summary + " | " + notification.body
+      current = notification
       if (Panel.activeSection != "singleNotification") {
         backupPanel = Panel.activeSection
       }
@@ -34,6 +35,12 @@ Singleton {
     id: timer
     interval: 5000; running: false; repeat: false
     onTriggered: if (Panel.activeSection == "singleNotification") Panel.activatePanel(backupPanel)
+  }
+
+  function dismissAll() {
+    for (const notification of [...trackedNotifications.values]) {
+      notification.dismiss()
+    }
   }
 
   function onOffShowNotifications() {
