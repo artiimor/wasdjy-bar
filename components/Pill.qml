@@ -10,6 +10,7 @@ Rectangle {
   // Edge that stays still while the pill resizes: Qt.AlignLeft, AlignRight or AlignHCenter
   property int contentAlignment: Qt.AlignHCenter
   property bool pinBottom: false
+  property int minimumWidth: 0
 
   // animation
   clip: true
@@ -24,7 +25,7 @@ Rectangle {
   }
 
   color: Theme.ui.bg ?? ""
-  implicitWidth: holder.implicitWidth + 2 * Theme.spaceSm
+  implicitWidth: Math.max(minimumWidth, holder.implicitWidth + 2 * Theme.spaceSm)
   implicitHeight: holder.implicitHeight + extraHeight
   radius: Panel.globalRadius // Math.min(height / 2, 15)
 

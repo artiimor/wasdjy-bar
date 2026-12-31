@@ -200,6 +200,7 @@ ShellRoot {
 
       Pill {
         id: centerPill
+        minimumWidth: Theme.s(180)
         anchors.top: parent.top
         anchors.horizontalCenter: parent.horizontalCenter
         color: "transparent"

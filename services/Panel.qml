@@ -14,6 +14,10 @@ Singleton {
   property var activeMode: idleModes[idleIndex]
   property var temporalBackupMode: ""
   property int globalRadius: Theme.s(8) // For good looking have it as a multiple of hyprland window radius
+
+  readonly property int notchFlareRadius: Math.round(globalRadius * 0.7)
+  readonly property int notchCornerRadius: globalRadius
+  readonly property real notchSmoothing: 0.62
   property string activeScreen: ""
   property bool passive: false
   property var sidePanels: ["audio", "bluetooth", "wifi", "bright", "notification"]

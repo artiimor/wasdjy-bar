@@ -12,8 +12,9 @@ Shape {
 
   readonly property real pillWidth: Math.round(target.width)
   readonly property real shapeHeight: Math.round(target.height)
-  readonly property real cornerRadius: Panel.globalRadius
-  readonly property real flareRadius: Panel.globalRadius
+  readonly property real flareRadius: Math.min(Panel.notchFlareRadius, shapeHeight / 2)
+  readonly property real cornerRadius: Math.min(Panel.notchCornerRadius, shapeHeight - flareRadius)
+  readonly property real cornerHandle: cornerRadius * (1 - Panel.notchSmoothing)
 
   // CurveRenderer does not repaint on a colour change alone (theme loading or
   // switching), so move the path start by an invisible amount to force it
@@ -55,13 +56,14 @@ Shape {
     // Draw right vertical line
     PathLine { x: root.pillWidth + root.flareRadius; y: root.shapeHeight - root.cornerRadius }
 
-    // draw bottom right circle
-    PathArc {
+    // draw bottom right corner
+    PathCubic {
       x: root.pillWidth + root.flareRadius - root.cornerRadius
       y: root.shapeHeight
-      radiusX: root.cornerRadius
-      radiusY: root.cornerRadius
-      direction: PathArc.Clockwise
+      control1X: root.pillWidth + root.flareRadius
+      control1Y: root.shapeHeight - root.cornerHandle
+      control2X: root.pillWidth + root.flareRadius - root.cornerHandle
+      control2Y: root.shapeHeight
     }
 
     // Draw bottom line

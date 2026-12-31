@@ -13,8 +13,9 @@ Shape {
   readonly property real pillWidth: Math.round(target.width)
   readonly property real pillHeight: Math.round(target.height)
   readonly property real shapeHeight: Math.round(target.height)
-  readonly property real cornerRadius: Panel.globalRadius
-  readonly property real flareRadius: Panel.globalRadius
+  readonly property real flareRadius: Math.min(Panel.notchFlareRadius, shapeHeight / 2)
+  readonly property real cornerRadius: Math.min(Panel.notchCornerRadius, shapeHeight - flareRadius)
+  readonly property real cornerHandle: cornerRadius * (1 - Panel.notchSmoothing)
 
   property real repaintNudge: 0
   onFillColorChanged: repaintNudge = repaintNudge ? 0 : 0.01
@@ -54,25 +55,27 @@ Shape {
     // Draw right vertical line
     PathLine { x: root.pillWidth + root.flareRadius; y: root.shapeHeight - root.cornerRadius }
 
-    // draw bottom right circle
-    PathArc {
+    // draw bottom right corner
+    PathCubic {
       x: root.pillWidth + root.flareRadius - root.cornerRadius
       y: root.shapeHeight
-      radiusX: root.cornerRadius
-      radiusY: root.cornerRadius
-      direction: PathArc.Clockwise
+      control1X: root.pillWidth + root.flareRadius
+      control1Y: root.shapeHeight - root.cornerHandle
+      control2X: root.pillWidth + root.flareRadius - root.cornerHandle
+      control2Y: root.shapeHeight
     }
 
     // Draw bottom line
     PathLine { x: root.flareRadius + root.cornerRadius; y: root.shapeHeight }
 
-    // Draw bottom left circle
-    PathArc {
+    // Draw bottom left corner
+    PathCubic {
       x: root.flareRadius
       y: root.shapeHeight - root.cornerRadius
-      radiusX: root.cornerRadius
-      radiusY: root.cornerRadius
-      direction: PathArc.Clockwise
+      control1X: root.flareRadius + root.cornerHandle
+      control1Y: root.shapeHeight
+      control2X: root.flareRadius
+      control2Y: root.shapeHeight - root.cornerHandle
     }
 
     // Draw left vertical line
