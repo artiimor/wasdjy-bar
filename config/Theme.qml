@@ -2,6 +2,7 @@ pragma Singleton
 
 import Quickshell
 import Quickshell.Io
+import qs.services
 
 Singleton {
   id: root
@@ -68,6 +69,7 @@ Singleton {
     target: "bartheme"
     function reload(): void {
       themeFile.reload();
+      ConfigFile.reload();
       wallpaperProc.running = true;
       currentThemeProc.running = true;
     }

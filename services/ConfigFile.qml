@@ -6,10 +6,11 @@ import qs.config
 
 Singleton {
   function load() {}
+  function reload() { configJsonFile.reload() }
 
   FileView {
     id: configJsonFile
-    path: Quickshell.env("HOME") + "/.local/share/wasdjy/.config/themes/current/quickshell_config.json"
+    path: Quickshell.env("HOME") + "/.config/themes/current/quickshell_config.json"
     watchChanges: true
     onFileChanged: reload()
     onLoaded: {
