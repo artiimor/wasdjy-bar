@@ -1,6 +1,7 @@
 import QtQuick
 import qs.components
 import qs.config
+import qs.services
 import qs.services.notifications
 
 Section {
@@ -12,5 +13,11 @@ Section {
     anchors.fill: parent
     color: "transparent"
     notification: Notification.current
+
+    MouseArea {
+      anchors.fill: parent
+      cursorShape: Qt.PointingHandCursor
+      onClicked: if (Notification.open(Notification.current)) Panel.activatePanel(Notification.backupPanel)
+    }
   }
 }

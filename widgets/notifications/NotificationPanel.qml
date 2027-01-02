@@ -36,7 +36,11 @@ MultiOptionPanel {
       MouseArea {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
-        onClicked: modelData.dismiss()
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => {
+          if (mouse.button === Qt.RightButton) modelData.dismiss()
+          else if (Notification.open(modelData)) Panel.activatePanel("notification")
+        }
       }
     }
   }
