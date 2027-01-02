@@ -30,7 +30,13 @@ Singleton {
   }
 
   function closeSession() {
-    Quickshell.execDetached(["uwsm", "stop"])
+    // Check for uwsm
+    Quickshell.execDetached(["sh", "-c", `
+      if systemctl --user is-active --quiet 'wayland-wm@*.service' && command -v uwsm >/dev/null; then
+        exec uwsm stop
+      fi
+      hyprctl dispatch 'hl.dsp.exit()' | grep -qx ok || hyprctl dispatch exit
+    `])
   }
 
 
