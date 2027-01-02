@@ -29,6 +29,19 @@ This README was also written with AI.
 |---|---|
 | ![Power menu](screenshots/powermenu.png) | ![Audio panel](screenshots/audio.png) |
 
+| Wi-Fi | Bluetooth |
+|---|---|
+| ![Wi-Fi panel](screenshots/wifi.png) | ![Bluetooth panel](screenshots/bluetooth.png) |
+
+### Themes
+
+The bar, the terminal, Yazi and Neovim follow the active theme: light or dark, with rounded or square corners.
+
+| | Square | Rounded |
+|---|---|---|
+| **Dark** | ![Catppuccin Mocha](screenshots/dark-square.png) Catppuccin Mocha | ![Gruvbox](screenshots/dark-rounded.png) Gruvbox |
+| **Light** | ![Catppuccin Latte](screenshots/light-square.png) Catppuccin Latte | ![Classic Terminal](screenshots/light-rounded.png) Classic Terminal |
+
 ## Features
 
 | Element | What it does |
