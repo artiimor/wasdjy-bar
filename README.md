@@ -56,9 +56,9 @@ The bar, the terminal, Yazi and Neovim follow the active theme: light or dark, w
 | Brightness | Brightness slider (external monitors behind the arrow), plus night light toggle and colour temperature slider. |
 | Audio | Volume of the default output. The arrow expands every output: click a name to make it the default, or set its volume. |
 | Clock | Time. Click to open the launcher. |
-| Bluetooth | Turn on/off, scan, pair, connect, disconnect and forget. |
-| Wi-Fi | Turn on/off, scan, connect (asks for the WPA/WPA2/WPA3 password), disconnect and forget. |
-| Notifications | 5 s popup in the bar and a history (click to open, right-click to dismiss, the bin clears it all). The switch silences the popups, but notifications are still stored. |
+| Bluetooth | Turn on/off, scan, pair, connect, disconnect and forget. Says so when there is no adapter, it is off or there are no devices. |
+| Wi-Fi | Turn on/off, scan, connect (asks for the WPA/WPA2/WPA3 password), disconnect and forget. Says so when there is no adapter, it is off or there are no networks. |
+| Notifications | 5 s popup in the bar (click to open) and a history (click to open, right-click to dismiss, the bin clears it all). The switch silences the popups, but notifications are still stored. |
 | Music mode | Current track, previous/play/next and a visualizer. The button next to the clock toggles between clock and music. |
 | Launcher | Fuzzy application search. `↑`/`↓`, `Enter`, `Esc`. |
 | Theme selector | Theme thumbnails. `H`/`L`, `Enter`, `Esc`. |
@@ -201,6 +201,7 @@ hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("qs ipc call panel toggle launche
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("qs ipc call panel toggle themes"))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("qs ipc call panel toggle powermenu"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("qs ipc call panel toggle yazi"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("qs ipc call panel toggle binds"))
 ```
 
 When testing with `make up`, add `-p .` to the `qs ipc` calls.
