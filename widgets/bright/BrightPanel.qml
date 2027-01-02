@@ -7,8 +7,18 @@ import QtQuick.Layouts
 PopUpPanel {
   visible_name: "bright"
   implicitHeight: Theme.s(100) + header.implicitHeight + Theme.spaceMd
+    + (toggle.visible ? toggle.height + Theme.spaceLg : 0)
+    + (monitorsColumn.visible ? monitorsColumn.implicitHeight + Theme.spaceLg : 0)
 
   property bool first: true
+  onVisibleChanged: {
+    if (visible) {
+      Bright.monitors.forEach(monitor => monitor.read())
+    }
+    else {
+      Bright.showAllDisplays = false
+    }
+  }
 
   PanelHeader {
     id: header
@@ -33,11 +43,67 @@ PopUpPanel {
     onMoved: (value) => Bright.setBrightByPercentaje(value)
   }
 
+  Text {
+    id: toggle
+
+    // On a desktop PC the first monitor is already in the main slider
+    visible: !Panel.passive && Bright.monitors.length > (Bright.device ? 0 : 1)
+    anchors.top: slider.bottom
+    anchors.topMargin: Theme.spaceLg
+    anchors.left: parent.left
+    anchors.leftMargin: Theme.spaceLg
+    text: Bright.showAllDisplays ? "\uf077  All screens" : "\uf078"
+    font.pointSize: Theme.fontSize * 0.8
+    font.family: Theme.textFont
+    color: Bright.showAllDisplays ? Theme.ui.accent ?? "" : Theme.ui.muted ?? ""
+
+    MouseArea {
+      anchors.fill: parent
+      cursorShape: Qt.PointingHandCursor
+      onClicked: Bright.showAllDisplays = !Bright.showAllDisplays
+    }
+  }
+
+  Column {
+    id: monitorsColumn
+    visible: toggle.visible && Bright.showAllDisplays
+    anchors.top: toggle.bottom
+    anchors.topMargin: Theme.spaceLg
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.margins: Theme.spaceLg
+    spacing: Theme.spaceLg
+
+    Repeater {
+      model: Bright.monitors
+
+      delegate: Column {
+        required property var modelData
+        width: parent.width
+        spacing: Theme.spaceSm
+
+        Text {
+          text: modelData.name
+          font.pointSize: Theme.fontSize * 0.8
+          font.family: Theme.textFont
+          color: Theme.ui.accent2 ?? ""
+        }
+
+        IconSlider {
+          width: parent.width
+          icon: Bright.getIcon(modelData.value)
+          value: modelData.value
+          onMoved: (value) => modelData.set(value)
+        }
+      }
+    }
+  }
+
   // TODO have in the same item bottom and slider...
   // night mode
   Item {
     id: nightMode
-    anchors.top: slider.bottom
+    anchors.top: monitorsColumn.visible ? monitorsColumn.bottom : toggle.visible ? toggle.bottom : slider.bottom
     anchors.topMargin: Theme.spaceXl
     anchors.left: parent.left
     anchors.leftMargin: Theme.spaceLg
@@ -70,7 +136,7 @@ PopUpPanel {
     to: NightMode.maxTemperature
     value: NightMode.nightTemperature
     inPercentaje: false
-    anchors.top: slider.bottom
+    anchors.top: monitorsColumn.visible ? monitorsColumn.bottom : toggle.visible ? toggle.bottom : slider.bottom
     anchors.topMargin: Theme.spaceXl
     anchors.left: nightMode.right
     anchors.right: parent.right
