@@ -9,6 +9,7 @@ Rectangle {
   property string label: ""
   property string subtitle: ""
   property string trailingIcon: ""
+  property string imagePath: ""
   property color textColor: Theme.ui.fg ?? ""
   property color iconColor: textColor
   property bool highlighted: false
@@ -46,6 +47,18 @@ Rectangle {
       font.pointSize: Theme.fontSize
       font.family: Theme.iconFont
       color: root.iconColor
+    }
+
+    Image {
+      readonly property int size: Math.round(Theme.fontSize * 1.33)
+
+      visible: root.imagePath !== ""
+      source: root.imagePath
+      Layout.preferredWidth: size
+      Layout.preferredHeight: size
+      sourceSize: Qt.size(size, size)
+      fillMode: Image.PreserveAspectFit
+      opacity: root.labelOpacity
     }
 
     Text {

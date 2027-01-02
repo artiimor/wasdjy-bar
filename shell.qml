@@ -188,6 +188,10 @@ ShellRoot {
             visible_name: "bright"
             Layout.alignment: Qt.AlignRight
           }
+          TrayPanel {
+            visible_name: "tray"
+            Layout.alignment: Qt.AlignRight
+          }
           NotificationPanel {
             visible_name: "notification"
             Layout.alignment: Qt.AlignRight

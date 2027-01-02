@@ -20,7 +20,8 @@ Singleton {
   readonly property real notchSmoothing: 0.62
   property string activeScreen: ""
   property bool passive: false
-  property var sidePanels: ["audio", "bluetooth", "wifi", "bright", "notification"]
+  property var trayItem: null
+  property var sidePanels: ["audio", "bluetooth", "wifi", "bright", "notification", "tray"]
 
   onActiveSectionChanged: activeScreen = panelActiveSectionIsInIdleMode()
     ? "" : (Hyprland.focusedMonitor?.name ?? "")
@@ -44,6 +45,16 @@ Singleton {
     } else {
       activeSection = visible_name
     }
+  }
+
+  // Same icon closes its menu, another icon swaps the content
+  function toggleTray(item) {
+    if (activeSection === "tray" && trayItem !== item) {
+      trayItem = item
+      return
+    }
+    trayItem = item
+    activatePanel("tray")
   }
 
   function panelActiveSectionIsInIdleMode() {

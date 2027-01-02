@@ -16,7 +16,7 @@ Section {
 
   RowLayout {
     id: row
-    spacing: root.expanded ? Theme.spaceM : Theme.spaceXl
+    spacing: root.expanded ? Theme.spaceMd : Theme.spaceXl
 
     RowLayout {
       visible: root.expanded
@@ -37,15 +37,15 @@ Section {
           }
 
           TapHandler {
-            onTapped: app.modelData.activate()
+            onTapped: {
+              if (app.modelData.onlyMenu && app.modelData.hasMenu) Panel.toggleTray(app.modelData)
+              else app.modelData.activate()
+            }
           }
 
           TapHandler {
             acceptedButtons: Qt.RightButton
-            onTapped: point => {
-              const p = app.mapToItem(null, point.position.x, point.position.y)
-              app.modelData.display(app.QsWindow.window, p.x, p.y)
-            }
+            onTapped: if (app.modelData.hasMenu) Panel.toggleTray(app.modelData)
           }
         }
       }
