@@ -60,7 +60,7 @@ Repeater {
           Layout.fillWidth: true
           Layout.leftMargin: Theme.spaceXs
           Layout.rightMargin: Theme.spaceXs
-          text: "Forget"
+          text: I18n.tr("device.forget")
           clickFunction: function() { entry.modelData.forget() }
         }
 
@@ -68,7 +68,7 @@ Repeater {
           Layout.fillWidth: true
           Layout.leftMargin: Theme.spaceXs
           Layout.rightMargin: Theme.spaceXs
-          text: entry.modelData.connected ? "Disconnect" : "Connect"
+          text: entry.modelData.connected ? I18n.tr("device.disconnect") : I18n.tr("device.connect")
           clickFunction: function() { root.toggleFunction(entry.modelData) }
         }
       }

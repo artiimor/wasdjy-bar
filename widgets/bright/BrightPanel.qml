@@ -27,7 +27,7 @@ PopUpPanel {
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.margins: Theme.spaceLg
-    title: "Brillo"
+    title: I18n.tr("bright.title")
   }
 
   // Slider of bright
@@ -52,7 +52,7 @@ PopUpPanel {
     anchors.topMargin: Theme.spaceLg
     anchors.left: parent.left
     anchors.leftMargin: Theme.spaceLg
-    text: Bright.showAllDisplays ? "\uf077  All screens" : "\uf078"
+    text: Bright.showAllDisplays ? "\uf077  " + I18n.tr("bright.allScreens") : "\uf078"
     font.pointSize: Theme.fontSize * 0.8
     font.family: Theme.textFont
     color: Bright.showAllDisplays ? Theme.ui.accent ?? "" : Theme.ui.muted ?? ""

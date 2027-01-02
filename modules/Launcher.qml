@@ -26,7 +26,7 @@ PopUpPanel {
       id: searchField
       Keys.forwardTo: [appList]
       Layout.fillWidth: true
-      placeholderText: qsTr("search...")
+      placeholderText: I18n.tr("common.search")
       onTextChanged: Desktop.filter = text
       color: Theme.ui.fg ?? ""
       placeholderTextColor: Qt.alpha(Theme.ui.fg ?? "transparent", 0.5)

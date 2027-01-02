@@ -18,7 +18,7 @@ PopUpPanel {
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.margins: Theme.spaceLg
-    title: "Sonido"
+    title: I18n.tr("audio.title")
   }
 
   IconSlider {
@@ -59,7 +59,7 @@ PopUpPanel {
 
       Text {
         visible: Audio.showAllDevices
-        text: "Todos los dispositivos"
+        text: I18n.tr("audio.allDevices")
         font.pointSize: Theme.fontSize * 0.8
         font.family: Theme.textFont
         color: Audio.showAllDevices ? Theme.ui.accent ?? "" : Theme.ui.muted ?? ""

@@ -52,14 +52,14 @@ ShellRoot {
       }
       root.attempts++
       if (result == PamResult.Failed) {
-        root.errorMessage = "Contraseña incorrecta"
+        root.errorMessage = I18n.tr("lock.wrongPassword")
       } else if (result == PamResult.MaxTries) {
-        root.errorMessage = "Demasiados intentos"
+        root.errorMessage = I18n.tr("lock.maxTries")
       }
       start()
     }
     onError: {
-      root.errorMessage = "Error de PAM"
+      root.errorMessage = I18n.tr("lock.pamError")
     }
   }
 

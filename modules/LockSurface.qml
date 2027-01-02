@@ -74,7 +74,7 @@ Item {
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.verticalCenter: parent.verticalCenter
     anchors.verticalCenterOffset: -105
-    text: clock.date.toLocaleDateString(Qt.locale(), "dddd, d 'de' MMMM")
+    text: clock.date.toLocaleDateString(Qt.locale(I18n.localeName), I18n.tr("lock.dateFormat"))
     color: root.cMuted
     font.family: root.fontFamily
     font.pixelSize: Theme.s(20)
@@ -151,7 +151,7 @@ Item {
         anchors.centerIn: parent
         visible: input.text === ""
         text: root.failed ? (root.attempts > 0 ? root.error + " (" + root.attempts + ")" : root.error)
-                          : "Contraseña..."
+                          : I18n.tr("lock.password")
         color: root.failed ? root.cRed : root.cMuted
         font.family: root.fontFamily
         font.pixelSize: Theme.s(14)

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.config
+import qs.services
 
 Switch {
   required property bool enabledCheck;
@@ -8,7 +9,7 @@ Switch {
   property bool showLabel: true
 
   id: sw
-  text: showLabel ? qsTr("On/Off") : ""
+  text: showLabel ? I18n.tr("common.onOff") : ""
   checked: enabledCheck
   implicitWidth: showLabel ? implicitContentWidth + leftPadding + rightPadding : indicator.implicitWidth
   implicitHeight: Math.max(indicator.implicitHeight, showLabel ? implicitContentHeight : 0)

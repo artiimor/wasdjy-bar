@@ -50,7 +50,7 @@ Singleton {
 
   function getStatusText(device) {
     const battery = getBatteryLevelText(device);
-    const state = device.connected ? "Conectado" : "Emparejado";
+    const state = device.connected ? I18n.tr("bluetooth.connected") : I18n.tr("bluetooth.paired");
     return battery ? state + " · " + battery : state;
   }
 }

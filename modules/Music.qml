@@ -36,7 +36,7 @@ Section {
       Text {
         font.pointSize: Theme.fontSize
         id: label
-        text: MprisService.activePlayer != null? MprisService.displayName(MprisService.activePlayer) : "No track reproducing"
+        text: MprisService.activePlayer != null? MprisService.displayName(MprisService.activePlayer) : I18n.tr("music.nothingPlaying")
         color: Theme.ui.fg ?? ""
         font.family: Theme.textFont
         anchors.fill: parent

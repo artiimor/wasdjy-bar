@@ -21,7 +21,7 @@ MultiOptionPanel {
   KnownDevicesList {
     devices: Wifi.knownDevices
     iconFunction: function(device) { return Wifi.getIconBasedOnSignalStrength(device.signalStrength) }
-    subtitleFunction: function(device) { return device.connected ? "Conectada" : "Guardada" }
+    subtitleFunction: function(device) { return device.connected ? I18n.tr("wifi.connected") : I18n.tr("wifi.saved") }
     toggleFunction: function(device) { device.connected ? device.disconnect() : device.connect() }
   }
 
@@ -30,7 +30,7 @@ MultiOptionPanel {
     spacing: Theme.spaceSm
 
     Text {
-      text: "Otras redes"
+      text: I18n.tr("wifi.otherNetworks")
       font.pointSize: Theme.fontSize * 0.85
       font.family: Theme.textFont
       color: Theme.ui.muted ?? ""
@@ -58,7 +58,7 @@ MultiOptionPanel {
         ListRow {
           icon: Wifi.getIconBasedOnSignalStrength(entry.modelData.signalStrength)
           label: entry.modelData.name
-          subtitle: entry.modelData.state === ConnectionState.Connecting ? "Pairing..." : ""
+          subtitle: entry.modelData.state === ConnectionState.Connecting ? I18n.tr("wifi.connecting") : ""
           trailingIcon: entry.isSecured ? "\uf023" : ""
           textColor: entry.modelData.connected ? Theme.ui.accent ?? "" : Theme.ui.fg ?? ""
           labelOpacity: entry.modelData.state === ConnectionState.Connecting ? 0.6 : 1
@@ -105,7 +105,7 @@ MultiOptionPanel {
             Layout.leftMargin: Theme.spaceMd
             Layout.preferredWidth: Theme.s(310)
             visible: entry.showPassword
-            placeholderText: qsTr("Enter password")
+            placeholderText: I18n.tr("wifi.password")
             echoMode: passwordMode? TextInput.Password : TextInput.Normal
             background: Rectangle {
               radius: Panel.globalRadius

@@ -28,7 +28,7 @@ MultiOptionPanel {
     spacing: Theme.spaceSm
 
     Text {
-      text: "Otros dispositivos"
+      text: I18n.tr("bluetooth.otherDevices")
       font.pointSize: Theme.fontSize * 0.85
       font.family: Theme.textFont
       color: Theme.ui.muted ?? ""
@@ -52,7 +52,7 @@ MultiOptionPanel {
         width: ListView.view.width
         icon: BluetoothService.getDeviceIcon(entry.modelData)
         label: entry.modelData.name
-        subtitle: entry.modelData.pairing ? "Pairing..." : ""
+        subtitle: entry.modelData.pairing ? I18n.tr("bluetooth.pairing") : ""
         clickFunction: function() { BluetoothService.toggleDevice(entry.modelData) }
       }
     }

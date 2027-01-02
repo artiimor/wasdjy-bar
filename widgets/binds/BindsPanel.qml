@@ -23,7 +23,7 @@ MultiOptionPanel {
     id: searchField
     Layout.fillWidth: true
     Keys.forwardTo: [options]
-    placeholderText: qsTr("search...")
+    placeholderText: I18n.tr("common.search")
     onTextChanged: options.currentIndex = 0
     color: Theme.ui.fg ?? ""
     placeholderTextColor: Qt.alpha(Theme.ui.fg ?? "transparent", 0.5)

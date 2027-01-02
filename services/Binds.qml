@@ -20,10 +20,10 @@ Singleton {
 
   function prettyKeys(keys) {
     return keys
-      .replace("mouse:272", "Left click")
-      .replace("mouse:273", "Right click")
-      .replace("mouse_up", "Scroll up")
-      .replace("mouse_down", "Scroll down")
+      .replace("mouse:272", I18n.tr("binds.leftClick"))
+      .replace("mouse:273", I18n.tr("binds.rightClick"))
+      .replace("mouse_up", I18n.tr("binds.scrollUp"))
+      .replace("mouse_down", I18n.tr("binds.scrollDown"))
       .replace("{n}", "1-0")
   }
 

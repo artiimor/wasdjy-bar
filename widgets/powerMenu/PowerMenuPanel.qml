@@ -20,11 +20,11 @@ MultiOptionPanel {
     Layout.fillWidth: true
     Layout.preferredHeight: contentHeight
     model: [
-      { name: "lock", run: () => PowerMenu.lock() },
-      { name: "suspend", run: () => PowerMenu.suspend() },
-      { name: "restart", run: () => PowerMenu.reboot() },
-      { name: "turn off", run: () => PowerMenu.turnOff() },
-      { name: "close session", run: () => PowerMenu.closeSession() }
+      { name: I18n.tr("power.lock"), run: () => PowerMenu.lock() },
+      { name: I18n.tr("power.suspend"), run: () => PowerMenu.suspend() },
+      { name: I18n.tr("power.restart"), run: () => PowerMenu.reboot() },
+      { name: I18n.tr("power.turnOff"), run: () => PowerMenu.turnOff() },
+      { name: I18n.tr("power.closeSession"), run: () => PowerMenu.closeSession() }
     ]
     onActivated: (option) => {
       closePowerMenu()
