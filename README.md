@@ -8,10 +8,13 @@ A shell for Hyprland built with [Quickshell](https://quickshell.org): bar, wallp
 
 ## How I used AI
 
-Most of this code is written by hand. I used AI ([Claude Code](https://claude.com/claude-code)) in two ways:
+Most of this code is written by hand. I used AI ([Claude Code](https://claude.com/claude-code)):
 
 - As a documentation search engine.
 - For a few scoped code refactors.
+- For the system tray menu (`TrayPanel`).
+- For the translations.
+- For multi monitor bright control. I did the laptop integrated one
 
 This README was also written with AI.
 
@@ -47,26 +50,27 @@ The bar, the terminal, Yazi and Neovim follow the active theme: light or dark, w
 | Element | What it does |
 |---|---|
 | Workspaces | The ones on each monitor. Click to switch. |
-| System tray | Behind an arrow, next to the status icons. |
+| System tray | Behind an arrow, next to the status icons. Click an icon to activate the app; right-click for its menu, drawn with the theme's colours and corners, with submenus, checkboxes and radio buttons. |
 | Dock | Apps of the current workspace. Appears when the pointer touches the bottom edge. With several windows of an app, click it to pick one from live previews. |
 | Battery | Level and charging state (only if there is a battery). |
-| Brightness | Brightness slider, plus night light toggle and colour temperature slider. |
+| Brightness | Brightness slider (external monitors behind the arrow), plus night light toggle and colour temperature slider. |
 | Audio | Volume of the default output. The arrow expands every output: click a name to make it the default, or set its volume. |
 | Clock | Time. Click to open the launcher. |
 | Bluetooth | Turn on/off, scan, pair, connect, disconnect and forget. |
 | Wi-Fi | Turn on/off, scan, connect (asks for the WPA/WPA2/WPA3 password), disconnect and forget. |
-| Notifications | 5 s popup in the bar and a history (click to dismiss). The switch silences the popups, but notifications are still stored. |
+| Notifications | 5 s popup in the bar and a history (click to open, right-click to dismiss, the bin clears it all). The switch silences the popups, but notifications are still stored. |
 | Music mode | Current track, previous/play/next and a visualizer. The button next to the clock toggles between clock and music. |
 | Launcher | Fuzzy application search. `↑`/`↓`, `Enter`, `Esc`. |
 | Theme selector | Theme thumbnails. `H`/`L`, `Enter`, `Esc`. |
 | Power menu | Lock, suspend, restart, turn off and close session. `↑`/`↓`, `Enter`, `Esc`. |
+| Keybindings help | Searchable list of your Hyprland shortcuts. See [Keybindings help](#keybindings-help). |
 | File manager | [Yazi](https://yazi-rs.github.io) embedded in the centre pill. Closes when you quit Yazi. |
 | Wallpaper | Draws the wallpaper of the active theme on every monitor. |
 | Lock screen | Clock, date, user and password field, authenticated through PAM. |
 
 Changing the volume or the brightness (e.g. with media keys) opens the matching panel for a moment.
 
-The interface itself is currently in Spanish in some places (panel titles, lock screen).
+The interface is in Spanish if the system language is Spanish (`LANG`), and in English otherwise. The texts live in `translations/`.
 
 ## Dependencies
 
@@ -82,10 +86,11 @@ The interface itself is currently in Spanish in some places (panel titles, lock 
 | `cava` | Music mode visualizer | See [CAVA](#cava). |
 | `upower` | Battery | |
 | `brightnessctl` | Setting the brightness | See [Brightness](#brightness). |
+| `ddcutil` | Brightness of external monitors | Optional. |
 | `hyprsunset` | Night light | Must be running. |
 | `ttf-jetbrains-mono-nerd` | Icons | Without a Nerd Font they show up as boxes. |
 | `otf-geist-mono-nerd` | Text font (`GeistMono Nerd Font`) | Change it in `config/Theme.qml`. |
-| `uwsm` | "Close session" (`uwsm stop`) | |
+| `uwsm` | "Close session" (`uwsm stop`) | Optional. Without a uwsm session, Hyprland exits directly. |
 | `ghostty` | Terminal apps opened from the launcher | |
 | `systemd` | Lock, suspend, restart, turn off | See [Lock screen](#lock-screen). |
 | `wasdjy-theme`, `wasdjy-background` | Listing and applying themes, finding the wallpaper | Scripts from [wasdjy](https://github.com/artiimor/wasdjy), not in this repo. |
@@ -116,7 +121,23 @@ channels = mono
 
 ### Brightness
 
-The backlight path is hardcoded in `services/Bright.qml`: `/sys/class/backlight/amdgpu_bl1/`. On another machine, find the name with `ls /sys/class/backlight` and change it.
+Screens are detected automatically, nothing to configure:
+
+- **Internal screen:** the backlight in `/sys/class/backlight`, set with `brightnessctl`.
+- **External monitors:** DDC/CI through `ddcutil` (optional). The monitor must support it (some have it disabled in their own menu) and your user needs access to `/dev/i2c-*`: if `ddcutil detect` fails without `sudo`, check [its permissions guide](https://www.ddcutil.com/i2c_permissions/).
+
+The arrow in the panel shows a slider for each external monitor. Monitors are detected when the bar starts: restart it after plugging one in.
+
+### Keybindings help
+
+The list is read from `~/.config/hypr/binds.txt`, which is **not in this repo**. One shortcut per line, with at least five columns separated by `|`:
+
+```
+# id | keys | description | options | action
+close | SUPER + W | Close window | | hl.dsp.window.close()
+```
+
+Only the keys and the description are shown. Lines starting with `#` and shortcuts with an empty description are skipped.
 
 ### Lock screen
 
@@ -167,7 +188,7 @@ make sync   # install the bar into ~/.config/quickshell
 ## IPC and keybindings
 
 ```sh
-qs ipc call panel toggle launcher    # also: themes, powermenu, yazi, audio, wifi, bluetooth, bright, notification
+qs ipc call panel toggle launcher    # also: themes, powermenu, yazi, audio, wifi, bluetooth, bright, notification, binds
 qs ipc call lock lock                # lock the screen
 qs ipc call nightMode nightModeState true    # night light on/off
 qs ipc call bartheme reload          # reload colours and wallpaper
@@ -190,8 +211,8 @@ When testing with `make up`, add `-p .` to the `qs ipc` calls.
 
 | Folder | What goes there | Examples |
 |---|---|---|
-| `components/` | Reusable UI that knows nothing about any feature | `PopUpPanel`, `MultiOptionPanel`, `BarSection`, `IconSlider`, `SelectableRectangle`, `Pill` |
-| `widgets/` | Pieces of a specific feature | `AudioPanel`, `WifiSection`, `ThemePanel` |
+| `components/` | Reusable UI that knows nothing about any feature | `PopUpPanel`, `MultiOptionPanel`, `ListRow`, `BarSection`, `IconSlider`, `SelectableRectangle`, `Pill` |
+| `widgets/` | Pieces of a specific feature | `AudioPanel`, `WifiSection`, `ThemePanel`, `TrayPanel` |
 | `modules/` | Full views, such as those inside the centre pill | `Launcher`, `Music` |
 | `services/` | Logic and data, no UI | `Audio`, `Wifi`, `Panel` |
 | `config/` | Global configuration | `Theme` |
