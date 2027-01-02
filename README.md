@@ -4,7 +4,16 @@ A shell for Hyprland built with [Quickshell](https://quickshell.org): bar, wallp
 
 ![The bar](screenshots/bar.png)
 
-It is the bar of [wasdjy](https://github.com/artiimor/wasdjy), a CachyOS ricing setup, and it relies on some of its scripts (see [Theming](#theming)).
+**wasdjy-bar is part of [wasdjy](https://github.com/artiimor/wasdjy)**, a CachyOS ricing setup: it is the bar that wasdjy installs, and it relies on some of its scripts and themes (see [Theming](#theming)).
+
+## How I used AI
+
+Most of this code is written by hand. I used AI ([Claude Code](https://claude.com/claude-code)) in two ways:
+
+- As a documentation search engine.
+- For a few scoped code refactors.
+
+This README was also written with AI.
 
 ## Screenshots
 
@@ -25,6 +34,8 @@ It is the bar of [wasdjy](https://github.com/artiimor/wasdjy), a CachyOS ricing 
 | Element | What it does |
 |---|---|
 | Workspaces | The ones on each monitor. Click to switch. |
+| System tray | Behind an arrow, next to the status icons. |
+| Dock | Apps of the current workspace. Appears when the pointer touches the bottom edge. With several windows of an app, click it to pick one from live previews. |
 | Battery | Level and charging state (only if there is a battery). |
 | Brightness | Brightness slider, plus night light toggle and colour temperature slider. |
 | Audio | Volume of the default output. The arrow expands every output: click a name to make it the default, or set its volume. |
@@ -49,7 +60,7 @@ The interface itself is currently in Spanish in some places (panel titles, lock 
 | Package (Arch) | Used for | Notes |
 |---|---|---|
 | `quickshell` | Runs the bar (`qs`) | |
-| `hyprland` | Workspaces, focused monitor and focus grab | Does not work on other compositors. |
+| `hyprland` | Workspaces, focused monitor and focus grab | Does not work on other compositors. The dock needs the Lua config to focus windows. |
 | `qmltermwidget` | Embedded terminal for the file manager | The shell does not load without it. See [Theming](#theming) for its colour schemes. |
 | `yazi` | File manager | Expected at `/usr/bin/yazi`. |
 | `bluez` | Bluetooth | `sudo systemctl enable --now bluetooth`. There is no PIN dialog. |
@@ -60,7 +71,7 @@ The interface itself is currently in Spanish in some places (panel titles, lock 
 | `brightnessctl` | Setting the brightness | See [Brightness](#brightness). |
 | `hyprsunset` | Night light | Must be running. |
 | `ttf-jetbrains-mono-nerd` | Icons | Without a Nerd Font they show up as boxes. |
-| `ttf-monaco-nerd-font-git` (AUR) | Text font (`Monaco`) | Change it in `config/Theme.qml`. |
+| `otf-geist-mono-nerd` | Text font (`GeistMono Nerd Font`) | Change it in `config/Theme.qml`. |
 | `uwsm` | "Close session" (`uwsm stop`) | |
 | `ghostty` | Terminal apps opened from the launcher | |
 | `systemd` | Lock, suspend, restart, turn off | See [Lock screen](#lock-screen). |
@@ -111,9 +122,15 @@ general {
 
 Colours are read from the `ui` section of `~/.config/themes/current/theme.json`:
 
-`bg`, `surface`, `fg`, `muted`, `accent`, `accent2`, `accentDim`, `red`, `border`, `cyan`, `mint`, `launcherBg`, `launcherSel`
+`bg`, `surface`, `fg`, `muted`, `accent`, `accent2`, `accentDim`, `red`, `border`, `launcherBg`, `launcherSel`
 
 `~/.config/themes/current` is a symlink to the active theme folder. The embedded terminal uses the QMLTermWidget colour scheme with the same name as that folder; wasdjy ships them in its `wasdjy-qmltermwidget` package.
+
+The corner radius of the panels is read from `~/.config/themes/current/quickshell_config.json`, and defaults to 8 (scaled) if the file is missing:
+
+```json
+{ "borderRadius": 8 }
+```
 
 ## Usage
 
