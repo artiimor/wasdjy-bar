@@ -9,6 +9,7 @@ Rectangle {
   property string text1;
   property string text2;
   property string text3;
+  property int text1Width: 0
   property string imagePath: "";
   property bool selected: false;
 
@@ -61,6 +62,7 @@ Rectangle {
     Text {
       font.pointSize: Theme.fontSize
       font.family: Theme.textFont
+      Layout.preferredWidth: text1Width > 0 ? text1Width : implicitWidth
       text: text1 ?? ""
       color: Theme.ui.fg ?? ""
     }
@@ -70,6 +72,7 @@ Rectangle {
       font.family: Theme.textFont
       Layout.fillWidth: true
       text: text2 ?? ""
+      elide: Text.ElideRight
       color: Theme.ui.fg ?? ""
     }
 
@@ -78,6 +81,7 @@ Rectangle {
       font.family: Theme.textFont
       Layout.fillWidth: true
       text: text3 ?? ""
+      visible: text !== ""
       color: Theme.ui.fg ?? ""
     }
   }

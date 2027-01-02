@@ -26,6 +26,7 @@ import qs.services.launcher
 import QtQuick.Controls
 import Quickshell.Wayland
 import qs.widgets.systemTray
+import qs.widgets.binds
 
 ShellRoot {
   id: root
@@ -238,6 +239,12 @@ ShellRoot {
         FilesTui {
           id: filesTui
           visible_name: "yazi"
+        }
+
+        BindsPanel {
+          id: binds
+          visible_name: "binds"
+          customWidth: Theme.s(600)
         }
 
         AvController {

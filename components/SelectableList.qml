@@ -5,7 +5,9 @@ import qs.config
 
 ListView {
   id: root
-  property var textFor: function(item) { return item.name }
+  property int text1Width: 0
+  property var textFor: function(item) { return item.name ?? "" }
+  property var text2For: function(item) { return item.description ?? "" }
   property var iconFor: function(item) {
     if (item.icon == undefined) {
       return ""
@@ -48,8 +50,9 @@ ListView {
     required property var modelData
     width: ListView.view.width
     imagePath: root.iconFor(modelData)
-    text1: ""
-    text2: root.textFor(modelData)
+    text1: root.textFor(modelData)
+    text2: root.text2For(modelData)
+    text1Width: root.text1Width
     selected: ListView.isCurrentItem
     clickFunction: function() { root.activated(entry.modelData) }
     hoverFunction: function() { root.currentIndex = entry.index }
