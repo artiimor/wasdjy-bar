@@ -1,4 +1,5 @@
 import Quickshell
+import Quickshell.Bluetooth
 import QtQuick
 import QtQuick.Layouts
 import qs.services
@@ -7,6 +8,14 @@ import qs.components
 import qs.config
 
 MultiOptionPanel {
+  id: root
+
+  readonly property string emptyKey: {
+    if (!Bluetooth.defaultAdapter) return "bluetooth.noAdapter"
+    if (!BluetoothService.active) return "bluetooth.off"
+    return Bluetooth.defaultAdapter.devices.values.length === 0 ? "bluetooth.noDevices" : ""
+  }
+
   visible_name: "bluetooth"
   enabledCheck: BluetoothService.active
   changingFunction: function() { BluetoothService.onOffBluetooth() }
@@ -16,14 +25,24 @@ MultiOptionPanel {
   actionActive: BluetoothService.discovering
   actionFunction: function() { BluetoothService.changeDiscoverState() }
 
+  Text {
+    visible: root.emptyKey !== ""
+    text: visible ? I18n.tr(root.emptyKey) : ""
+    font.pointSize: Theme.fontSize
+    font.family: Theme.textFont
+    color: Theme.ui.muted ?? ""
+    Layout.alignment: Qt.AlignHCenter
+  }
+
   KnownDevicesList {
-    devices: BluetoothService.paired_devices
+    devices: root.emptyKey ? [] : BluetoothService.paired_devices
     iconFunction: function(device) { return BluetoothService.getDeviceIcon(device) }
     subtitleFunction: function(device) { return BluetoothService.getStatusText(device) }
     toggleFunction: function(device) { BluetoothService.toggleDevice(device) }
   }
 
   ColumnLayout {
+    visible: root.emptyKey === ""
     Layout.fillWidth: true
     spacing: Theme.spaceSm
 
@@ -41,7 +60,7 @@ MultiOptionPanel {
       Layout.preferredHeight: Math.min(contentHeight, 300)
       clip: true
 
-      model: ScriptModel{ values: BluetoothService.discovered_devices }
+      model: ScriptModel{ values: root.emptyKey ? [] : BluetoothService.discovered_devices }
       ScrollBar.vertical: ScrollBar {
         policy: ScrollBar.AsNeeded
       }

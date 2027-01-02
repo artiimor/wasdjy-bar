@@ -10,10 +10,12 @@ Singleton {
   property var discovered_devices: Bluetooth.defaultAdapter?.devices.values.filter(d => !d.paired) ?? []
 
   function onOffBluetooth() {
+    if (!Bluetooth.defaultAdapter) return
     Bluetooth.defaultAdapter.enabled = !Bluetooth.defaultAdapter.enabled
   }
 
   function changeDiscoverState() {
+    if (!Bluetooth.defaultAdapter) return
     const on = !Bluetooth.defaultAdapter.discovering
     Bluetooth.defaultAdapter.discovering = on
     Bluetooth.defaultAdapter.pairable = on

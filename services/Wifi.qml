@@ -32,6 +32,7 @@ Singleton {
   }
 
   function change_scanning_state() {
+    if (!wifi_device) return;
     Wifi.wifi_device.scannerEnabled = !Wifi.wifi_device.scannerEnabled;
   }
 

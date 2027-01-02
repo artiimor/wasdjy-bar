@@ -8,6 +8,14 @@ import qs.config
 import Quickshell.Networking
 
 MultiOptionPanel {
+  id: root
+
+  readonly property string emptyKey: {
+    if (!Wifi.wifi_device) return "wifi.noAdapter"
+    if (!Wifi.wifi_enabled) return "wifi.off"
+    return Wifi.wifi_device.networks.values.length === 0 ? "wifi.noNetworks" : ""
+  }
+
   visible_name: "wifi"
   enabledCheck: Wifi.wifi_enabled
   changingFunction: function() { Wifi.onOffWifi() }
@@ -18,14 +26,24 @@ MultiOptionPanel {
   actionActive: Wifi.scannerEnabled ?? false
   actionFunction: function() { Wifi.change_scanning_state() }
 
+  Text {
+    visible: root.emptyKey !== ""
+    text: visible ? I18n.tr(root.emptyKey) : ""
+    font.pointSize: Theme.fontSize
+    font.family: Theme.textFont
+    color: Theme.ui.muted ?? ""
+    Layout.alignment: Qt.AlignHCenter
+  }
+
   KnownDevicesList {
-    devices: Wifi.knownDevices
+    devices: root.emptyKey ? [] : Wifi.knownDevices
     iconFunction: function(device) { return Wifi.getIconBasedOnSignalStrength(device.signalStrength) }
     subtitleFunction: function(device) { return device.connected ? I18n.tr("wifi.connected") : I18n.tr("wifi.saved") }
     toggleFunction: function(device) { device.connected ? device.disconnect() : device.connect() }
   }
 
   ColumnLayout {
+    visible: root.emptyKey === ""
     Layout.fillWidth: true
     spacing: Theme.spaceSm
 
@@ -42,7 +60,7 @@ MultiOptionPanel {
       Layout.fillWidth: true
       Layout.preferredHeight: Math.min(contentHeight, 300)
       clip: true
-      model: ScriptModel { values: Wifi.listAvailableNetworks() ?? [] }
+      model: ScriptModel { values: root.emptyKey ? [] : Wifi.listAvailableNetworks() }
       ScrollBar.vertical: ScrollBar {
         policy: ScrollBar.AsNeeded
       }
